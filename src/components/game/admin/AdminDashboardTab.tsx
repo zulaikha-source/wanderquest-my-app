@@ -19,6 +19,7 @@ export type AdminTabKey =
   | 'challenges'
   | 'hotspots'
   | 'badges'
+  | 'shop'
   | 'users';
 
 interface AdminDashboardTabProps {

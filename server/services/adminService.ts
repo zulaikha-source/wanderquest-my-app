@@ -36,11 +36,13 @@ export const ALLOWED_BADGE_ICONS = [
   'award',
   'stamp',
   'trophy',
+  'eye',
 ] as const;
 export const ALLOWED_BADGE_RULE_TYPES = [
   'points',
   'stamps',
   'correct_answers',
+  'hunts_completed',
 ] as const;
 
 export interface AdminDashboardDTO {

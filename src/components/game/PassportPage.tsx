@@ -19,14 +19,19 @@ import {
   type PassportDataDTO,
 } from '../../utils/authApi';
 import type { LandmarkId } from '../../data/travelData';
-import { LandmarkIllustration, PlayerAvatar } from '../art';
+import { LandmarkIllustration, PlayerAvatar, ShopItemIcon } from '../art';
 import { BadgeMedal, ChunkyButton, PaperCard, RibbonHeader } from '../ui';
 import { getBadgeAccentColor, getBadgeIconNode } from './BadgeIcon';
 import { MelakaSouvenirIllustration, resolveMelakaSceneKey } from './MelakaScenes';
 import { ExtraSouvenirIllustration, resolveExtraSceneKey } from './CityScenes';
-import { NewCitySouvenirIllustration, resolveNewCitySceneKey } from './NewCityScenes';
+import {
+  NewCitySouvenirIllustration,
+  resolveDestinationCardSceneKey,
+  resolveNewCitySceneKey,
+} from './NewCityScenes';
 import {
   EastCoastBorneoSouvenirIllustration,
+  resolveEastCoastBorneoCardKey,
   resolveEastCoastBorneoSceneKey,
 } from './EastCoastBorneoScenes';
 import { audioEngine } from '../../utils/audio';
@@ -68,6 +73,16 @@ const STAMP_INK_PALETTES = [
   'border-[#0f7c8c] text-[#0f7c8c]',
   'border-[#e2552d] text-[#e2552d]',
 ];
+
+// Passport cover colours match the Kedai Kancil cover artwork
+const COVER_COLOURS: Record<string, string> = {
+  'classic-teal-cover': '#0f7c8c',
+  'twin-towers-cover': '#1d2c4d',
+  'petronas-cover': '#1d2c4d',
+  'melaka-red-cover': '#b83b2a',
+  'wau-bulan-cover': '#b83b2a',
+  'rainforest-cover': '#2f8f4e',
+};
 
 export const PassportPage: React.FC<PassportPageProps> = ({
   user,
@@ -240,7 +255,10 @@ export const PassportPage: React.FC<PassportPageProps> = ({
       </div>
 
       {/* Two-Page Passport Book: Profile/Name Editor + Ink Stamp Slots */}
-      <div className="rounded-[32px] border-[3px] border-[#1d2433] bg-[#0f7c8c] p-4 sm:p-6 shadow-[0_9px_0_#1d2433]">
+      <div
+        className="rounded-[32px] border-[3px] border-[#1d2433] p-4 sm:p-6 shadow-[0_9px_0_#1d2433] transition-colors duration-500"
+        style={{ backgroundColor: COVER_COLOURS[user.equipped?.cover ?? ''] ?? '#0f7c8c' }}
+      >
         <div className="relative grid grid-cols-1 lg:grid-cols-12 rounded-3xl border-[3px] border-[#1d2433] paper-grain overflow-hidden">
           {/* Spine Shadow */}
           <div
@@ -256,9 +274,32 @@ export const PassportPage: React.FC<PassportPageProps> = ({
                 MALAYSIA EXPLORER BOOKLET
               </span>
 
-              <div className="rounded-3xl border-[2.5px] border-[#1d2433] bg-[#8fd3f4]/35 p-3 shadow-[0_3px_0_#1d2433]">
-                <PlayerAvatar hatColor="#e8a317" shirtColor="#0f7c8c" size={96} />
+              <div className="relative rounded-3xl border-[2.5px] border-[#1d2433] bg-[#8fd3f4]/35 p-3 shadow-[0_3px_0_#1d2433]">
+                <PlayerAvatar
+                  hatColor="#e8a317"
+                  shirtColor="#0f7c8c"
+                  size={96}
+                  equippedHat={user.equipped?.hat ?? null}
+                  equippedOutfit={user.equipped?.outfit ?? null}
+                />
               </div>
+
+              {(user.equipped?.stickers?.length ?? 0) > 0 && (
+                <div
+                  className="flex flex-wrap items-center justify-center gap-1.5"
+                  aria-label="Passport stickers from Kedai Kancil"
+                >
+                  {user.equipped!.stickers.map((sticker, idx) => (
+                    <span
+                      key={sticker}
+                      className="inline-flex"
+                      style={{ transform: `rotate(${idx % 2 === 0 ? -8 : 7}deg)` }}
+                    >
+                      <ShopItemIcon icon={sticker} size={40} />
+                    </span>
+                  ))}
+                </div>
+              )}
 
               <div className="w-full space-y-2">
                 <h2 className="font-display font-extrabold text-2xl text-[#1d2433]">
@@ -347,6 +388,9 @@ export const PassportPage: React.FC<PassportPageProps> = ({
                 const rotation = STAMP_ROTATIONS[idx % STAMP_ROTATIONS.length];
                 const inkClass = STAMP_INK_PALETTES[idx % STAMP_INK_PALETTES.length];
                 const artwork = resolveStampArtwork(slot.name);
+                // Newer destinations (Langkawi, Ipoh, Borneo...) use their own scene art
+                const stampSceneKey = resolveDestinationCardSceneKey(slot.name);
+                const stampBorneoKey = stampSceneKey ? null : resolveEastCoastBorneoCardKey(slot.name);
 
                 return (
                   <div
@@ -358,7 +402,17 @@ export const PassportPage: React.FC<PassportPageProps> = ({
                         className={`w-36 h-36 rounded-full border-[3.5px] ${inkClass} bg-[#fbf4e4]/95 shadow-[0_3px_0_rgba(29,36,51,0.18)] flex flex-col items-center justify-center p-2 ${rotation}`}
                       >
                         <div className="w-30 h-30 rounded-full border-2 border-dashed border-current flex flex-col items-center justify-center px-1.5">
-                          <LandmarkIllustration id={artwork} size={40} />
+                          {stampSceneKey ? (
+                            <span className="block w-11 h-11 rounded-full overflow-hidden border-2 border-current">
+                              <NewCitySouvenirIllustration sceneKey={stampSceneKey} attractionName={slot.name} />
+                            </span>
+                          ) : stampBorneoKey ? (
+                            <span className="block w-11 h-11 rounded-full overflow-hidden border-2 border-current">
+                              <EastCoastBorneoSouvenirIllustration sceneKey={stampBorneoKey} attractionName={slot.name} />
+                            </span>
+                          ) : (
+                            <LandmarkIllustration id={artwork} size={40} />
+                          )}
                           <span className="font-display font-extrabold text-xs leading-tight mt-0.5">
                             {slot.name}
                           </span>

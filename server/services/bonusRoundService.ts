@@ -10,7 +10,7 @@ import {
 } from '../../src/db/schema.ts';
 import { ensureDatabaseSeeded } from '../db/seed.ts';
 import { AuthValidationError } from './authService.ts';
-import { assertDestinationUnlocked } from './destinationService.ts';
+import { assertDestinationUnlocked, shuffleOptionsForUser } from './destinationService.ts';
 import { FLASH_MODEL, GeminiConfigError, getGeminiClient } from './geminiClient.ts';
 
 export type AdaptiveDifficulty = 'easy' | 'medium' | 'hard';
@@ -339,7 +339,7 @@ export async function generateBonusRound(input: {
         isAiGenerated: insertedChallenge.isAiGenerated,
         solved: false,
         explanation: null,
-        options: insertedOptions,
+        options: shuffleOptionsForUser(insertedOptions, input.userId, insertedChallenge.id),
       });
     }
 

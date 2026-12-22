@@ -34,6 +34,9 @@ import {
   type EquippedCosmeticsDTO,
 } from './shopService.ts';
 
+
+/** Admin (warden) accounts manage the game and are not ranked against players. */
+const playersOnly = sql`${users.roleId} NOT IN (SELECT ${roles.id} FROM ${roles} WHERE ${roles.name} = 'admin')`;
 export interface EarnedBadgeDTO {
   id: number;
   name: string;
@@ -563,9 +566,12 @@ export async function getPassportForUser(userId: number): Promise<PassportDataDT
     })
     .from(users)
     .where(
-      sql`(${users.totalPoints} > ${userRow.totalPoints})
+      and(
+        playersOnly,
+        sql`((${users.totalPoints} > ${userRow.totalPoints})
         OR (${users.totalPoints} = ${userRow.totalPoints} AND ${users.xp} > ${userRow.xp})
-        OR (${users.totalPoints} = ${userRow.totalPoints} AND ${users.xp} = ${userRow.xp} AND ${users.id} < ${userRow.id})`
+        OR (${users.totalPoints} = ${userRow.totalPoints} AND ${users.xp} = ${userRow.xp} AND ${users.id} < ${userRow.id}))`
+      )
     );
 
   const [attemptStats] = await db
@@ -811,6 +817,7 @@ export async function getLeaderboard(
       xp: users.xp,
     })
     .from(users)
+    .where(playersOnly)
     .orderBy(desc(users.totalPoints), desc(users.xp), asc(users.id))
     .limit(20);
 
@@ -843,7 +850,8 @@ export async function getLeaderboard(
 
   const [{ totalExplorers }] = await db
     .select({ totalExplorers: sql<number>`count(*)::int` })
-    .from(users);
+    .from(users)
+    .where(playersOnly);
 
   let currentUserEntry = entries.find((e) => e.isCurrentUser) ?? null;
 
@@ -866,9 +874,12 @@ export async function getLeaderboard(
         .select({ aheadCount: sql<number>`count(*)::int` })
         .from(users)
         .where(
-          sql`(${users.totalPoints} > ${me.totalPoints})
+          and(
+            playersOnly,
+            sql`((${users.totalPoints} > ${me.totalPoints})
             OR (${users.totalPoints} = ${me.totalPoints} AND ${users.xp} > ${me.xp})
-            OR (${users.totalPoints} = ${me.totalPoints} AND ${users.xp} = ${me.xp} AND ${users.id} < ${me.id})`
+            OR (${users.totalPoints} = ${me.totalPoints} AND ${users.xp} = ${me.xp} AND ${users.id} < ${me.id}))`
+          )
         );
       const myEquipped = await getEquippedCosmeticsForUser(me.id);
 

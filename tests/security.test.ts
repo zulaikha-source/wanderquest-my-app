@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
-import { eq, inArray } from 'drizzle-orm';
+import { and, eq, inArray } from 'drizzle-orm';
 import request from 'supertest';
 import { createApp } from '../server/app.ts';
 import { ensureDatabaseSeeded } from '../server/db/seed.ts';
@@ -10,6 +10,7 @@ import {
   challengeOptions,
   challenges,
   destinations,
+  roles,
   users,
 } from '../src/db/schema.ts';
 
@@ -33,7 +34,7 @@ after(async () => {
 });
 
 describe('WanderQuest MY Security & Hardening Test Suite', () => {
-  it('1. Register creates a normal user with HttpOnly SameSite=Strict cookie and hides passwordHash', async () => {
+  it('1. Register creates a normal user with an HttpOnly session cookie (Lax over HTTP, None+Secure+Partitioned over HTTPS) and hides passwordHash', async () => {
     const res = await request(app)
       .post('/api/auth/register')
       .set('X-Forwarded-For', '10.10.1.1')
@@ -174,9 +175,13 @@ describe('WanderQuest MY Security & Hardening Test Suite', () => {
     const draftRes = await userAgent.post('/api/admin/attractions/1/draft-challenges');
     assert.equal(draftRes.status, 403);
 
-    // Verify seeded admin can access dashboard and cannot delete/demote self
-    const adminPassword =
-      process.env['SEED_ADMIN_PASSWORD']?.trim() || 'WanderAdmin2026!';
+    // Verify seeded admin can access dashboard and cannot delete/demote self.
+    // The admin password is a secret, so this part only runs when it is configured.
+    const adminPassword = process.env['SEED_ADMIN_PASSWORD']?.trim();
+    if (!adminPassword) {
+      console.warn('SEED_ADMIN_PASSWORD not set: skipping seeded-admin checks.');
+      return;
+    }
     const adminAgent = request.agent(app);
     const adminLogin = await adminAgent
       .post('/api/auth/login')
@@ -293,8 +298,12 @@ describe('WanderQuest MY Security & Hardening Test Suite', () => {
     assert.equal(csrfRes.status, 403);
 
     // Admin validation rejects javascript: URLs and invalid challenge options
-    const adminPassword =
-      process.env['SEED_ADMIN_PASSWORD']?.trim() || 'WanderAdmin2026!';
+    // (needs the seeded admin, whose password is a secret)
+    const adminPassword = process.env['SEED_ADMIN_PASSWORD']?.trim();
+    if (!adminPassword) {
+      console.warn('SEED_ADMIN_PASSWORD not set: skipping admin validation checks.');
+      return;
+    }
     const adminAgent = request.agent(app);
     await adminAgent
       .post('/api/auth/login')
@@ -433,5 +442,107 @@ describe('WanderQuest MY Security & Hardening Test Suite', () => {
       directAskRes.body.reply.toLowerCase().includes('air itam'),
       false
     );
+  });
+
+  it('9. Answer options are shuffled so the correct answer is not always option A', async () => {
+    const agent = request.agent(app);
+    const login = await agent
+      .post('/api/auth/login')
+      .set('X-Forwarded-For', '10.10.9.1')
+      .send({ identifier: TEST_USERNAME, password: TEST_PASSWORD });
+    assert.equal(login.status, 200);
+
+    const unlocked = await db
+      .select({ id: destinations.id })
+      .from(destinations)
+      .where(eq(destinations.requiredStamps, 0));
+
+    let total = 0;
+    let correctFirst = 0;
+    for (const dest of unlocked) {
+      const res = await agent.get(`/api/destinations/${dest.id}`);
+      assert.equal(res.status, 200);
+      for (const attraction of res.body.destination.attractions) {
+        for (const ch of attraction.challenges) {
+          if (ch.options.length < 2) continue;
+          const [correct] = await db
+            .select({ id: challengeOptions.id })
+            .from(challengeOptions)
+            .where(
+              and(eq(challengeOptions.challengeId, ch.id), eq(challengeOptions.isCorrect, true))
+            )
+            .limit(1);
+          total += 1;
+          if (ch.options[0].id === correct?.id) correctFirst += 1;
+        }
+      }
+    }
+    assert.ok(total >= 6, 'Expected seeded challenges to test');
+    assert.ok(correctFirst < total, 'Correct answer must not always be the first option');
+
+    // Same player sees the same order on reload (no jumping options)
+    const a = await agent.get(`/api/destinations/${unlocked[0].id}`);
+    const b = await agent.get(`/api/destinations/${unlocked[0].id}`);
+    const order = (r: request.Response) =>
+      r.body.destination.attractions[0].challenges[0].options.map((o: { id: number }) => o.id);
+    assert.deepEqual(order(a), order(b));
+  });
+
+  it('10. Leaderboard ranks players only (admin accounts are excluded)', async () => {
+    const agent = request.agent(app);
+    await agent
+      .post('/api/auth/login')
+      .set('X-Forwarded-For', '10.10.10.1')
+      .send({ identifier: TEST_USERNAME, password: TEST_PASSWORD });
+    const res = await agent.get('/api/leaderboard');
+    assert.equal(res.status, 200);
+
+    const adminRows = await db
+      .select({ id: users.id })
+      .from(users)
+      .innerJoin(roles, eq(users.roleId, roles.id))
+      .where(eq(roles.name, 'admin'));
+    const adminIds = new Set(adminRows.map((r) => r.id));
+    for (const entry of res.body.entries) {
+      assert.equal(adminIds.has(entry.id), false, 'Admin must not appear on the leaderboard');
+    }
+  });
+
+  it('11. Shop prices are decided by the server and purchases need enough coins', async () => {
+    const agent = request.agent(app);
+    await agent
+      .post('/api/auth/login')
+      .set('X-Forwarded-For', '10.10.11.1')
+      .send({ identifier: TEST_USERNAME, password: TEST_PASSWORD });
+
+    const catalog = await agent.get('/api/shop/items');
+    assert.equal(catalog.status, 200);
+    const pricey = catalog.body.items.find(
+      (i: { owned: boolean; effectivePrice: number }) =>
+        !i.owned && i.effectivePrice > catalog.body.coins
+    );
+    assert.ok(pricey, 'Expected an item the new player cannot afford yet');
+
+    // Sending a fake price must not make the item free
+    const buy = await agent.post('/api/shop/buy').send({ itemId: pricey.id, price: 0 });
+    assert.equal(buy.status, 400);
+    assert.equal(buy.body.code, 'INSUFFICIENT_COINS');
+
+    // Cannot equip an item you do not own
+    const equip = await agent.post('/api/shop/equip').send({ itemId: pricey.id, equipped: true });
+    assert.equal(equip.status, 403);
+  });
+
+  it('12. Display names containing HTML markup are rejected', async () => {
+    const res = await request(app)
+      .post('/api/auth/register')
+      .set('X-Forwarded-For', '10.10.12.1')
+      .send({
+        username: `xss_${suffix}`.slice(0, 24),
+        email: `xss_${suffix}@example.com`,
+        password: TEST_PASSWORD,
+        displayName: '<img src=x onerror=alert(1)>',
+      });
+    assert.equal(res.status, 400);
   });
 });

@@ -200,9 +200,9 @@ export const MapExplorerPage: React.FC<MapExplorerPageProps> = ({
           </p>
         </PaperCard>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Left: Interactive OpenStreetMap of Malaysia */}
-          <div className="lg:col-span-7 flex flex-col min-w-0">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left: Interactive OpenStreetMap of Malaysia (sticky so it stays in view while the cards scroll) */}
+          <div className="lg:col-span-7 flex flex-col min-w-0 lg:sticky lg:top-24">
             <div className="flex-1 rounded-[26px] border-[3px] border-[#1d2433] bg-[#fbf4e4] shadow-[0_6px_0_#1d2433] overflow-hidden flex flex-col">
               <div className="px-4 py-2.5 border-b-[2.5px] border-[#1d2433] bg-[#e9c893]/45 flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-[#1d2433]">
                 <span className="flex items-center gap-1.5">
@@ -225,7 +225,7 @@ export const MapExplorerPage: React.FC<MapExplorerPageProps> = ({
                 </div>
               </div>
 
-              <div className="flex-1">
+              <div className="h-[460px] lg:h-[min(640px,calc(100vh-170px))]">
                 <RealLeafletMap
                   destinations={destinations}
                   selectedDestinationId={flyToDestination?.id ?? null}

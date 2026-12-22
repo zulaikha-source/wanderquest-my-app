@@ -12,6 +12,7 @@ import { MakanMatchPage } from './components/game/MakanMatchPage';
 import { LevelUpModal } from './components/game/LevelUpModal';
 import { AdminOverviewPage } from './components/game/AdminOverviewPage';
 import { StorybookPage } from './components/game/StorybookPage';
+import { KedaiKancilPage } from './components/game/KedaiKancilPage';
 import { FooterVillageBorder } from './components/art';
 import { Toast, type ToastItem } from './components/ui';
 import { audioEngine } from './utils/audio';
@@ -120,6 +121,7 @@ export default function App() {
       'makan-match',
       'storybook',
       'passport',
+      'shop',
       'leaderboard',
       'admin',
     ];
@@ -265,6 +267,7 @@ export default function App() {
                         ? {
                             ...prev,
                             totalPoints: stats.totalPoints,
+                            coins: stats.coins ?? prev.coins,
                             xp: stats.xp,
                             level: stats.level,
                             levelTitle: stats.levelTitle ?? prev.levelTitle,
@@ -296,6 +299,7 @@ export default function App() {
                         ? {
                             ...prev,
                             totalPoints: stats.totalPoints,
+                            coins: stats.coins ?? prev.coins,
                             xp: stats.xp,
                             level: stats.level,
                             levelTitle: stats.levelTitle,
@@ -324,6 +328,14 @@ export default function App() {
 
               {activePage === 'passport' && user && (
                 <PassportPage
+                  user={user}
+                  onUserUpdated={(updatedUser) => setUser(updatedUser)}
+                  onToast={(title, msg, tone) => pushToast(title, msg, tone)}
+                />
+              )}
+
+              {activePage === 'shop' && user && (
+                <KedaiKancilPage
                   user={user}
                   onUserUpdated={(updatedUser) => setUser(updatedUser)}
                   onToast={(title, msg, tone) => pushToast(title, msg, tone)}

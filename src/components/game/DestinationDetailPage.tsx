@@ -48,6 +48,7 @@ interface DestinationDetailPageProps {
   onFlyToDestination?: (destinationId: number) => void;
   onUserStatsUpdated: (stats: {
     totalPoints: number;
+    coins?: number;
     xp: number;
     level: number;
     levelTitle?: string;
@@ -713,7 +714,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
               <PaperCard
                 awningVariant="teal"
                 awningLabel={`${destination.state} Landmark`}
-                className="w-full flex flex-col justify-between"
+                className="w-full flex flex-col [&>div:last-child]:flex-1 [&>div:last-child]:flex [&>div:last-child]:flex-col [&>div:last-child]:justify-between"
               >
                 <div className="space-y-3">
                   <div className="flex flex-col items-start">
@@ -754,7 +755,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
               <PaperCard
                 awningVariant="orange"
                 awningLabel="Kancil's Field Note"
-                className="w-full flex flex-col justify-between"
+                className="w-full flex flex-col [&>div:last-child]:flex-1 [&>div:last-child]:flex [&>div:last-child]:flex-col [&>div:last-child]:justify-between"
               >
                 <div className="space-y-3">
                   <h2 className="font-display font-extrabold text-2xl text-[#1d2433] flex items-center gap-2">

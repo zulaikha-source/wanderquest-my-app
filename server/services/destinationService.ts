@@ -113,6 +113,30 @@ export interface DestinationDetailDTO {
   }>;
 }
 
+/**
+ * Stable per-player shuffle for multiple-choice options.
+ * Seeded options were authored with the correct answer first, so without this
+ * every answer would be "A". The order is deterministic for a given user +
+ * challenge, so it does not jump around when the page reloads.
+ */
+export function shuffleOptionsForUser<T>(items: T[], userId: number, challengeId: number): T[] {
+  let seed = (Math.imul(userId, 2654435761) ^ Math.imul(challengeId, 40503)) >>> 0 || 1;
+  const next = () => {
+    seed ^= seed << 13;
+    seed >>>= 0;
+    seed ^= seed >>> 17;
+    seed ^= seed << 5;
+    seed >>>= 0;
+    return seed / 4294967296;
+  };
+  const copy = items.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(next() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 function escapeLikePattern(raw: string): string {
   return raw.replace(/[\\%_]/g, '\\$&');
 }
@@ -451,7 +475,7 @@ export async function getDestinationDetailForUser(
       explanation: isSolved
         ? ch.explanation ?? attrFunFactMap.get(ch.attractionId) ?? null
         : null,
-      options: optionsByChallenge.get(ch.id) || [],
+      options: shuffleOptionsForUser(optionsByChallenge.get(ch.id) || [], userId, ch.id),
     });
     challengesByAttr.set(ch.attractionId, bucket);
   }
