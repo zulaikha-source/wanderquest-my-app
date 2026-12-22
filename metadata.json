@@ -1,0 +1,6 @@
+{
+  "name": "Kancil's Travel Trail",
+  "description": "A cozy, illustrated Malaysian travel adventure game with Kancil the mousedeer, landmark quests, collectible badges, and a souvenir shop.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
