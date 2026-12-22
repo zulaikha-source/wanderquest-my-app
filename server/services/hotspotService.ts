@@ -355,6 +355,8 @@ export async function requestHotspotHint(input: {
       pointsDeducted,
       userStats: {
         totalPoints: newTotalPoints,
+        coins: lockedUser.coins,
+        coinsEarned: 0,
         xp: lockedUser.xp,
         level,
         levelTitle: getLevelTitle(level),
@@ -375,6 +377,7 @@ export async function findAttractionHotspot(input: {
       .select({
         id: users.id,
         totalPoints: users.totalPoints,
+        coins: users.coins,
         xp: users.xp,
         level: users.level,
       })

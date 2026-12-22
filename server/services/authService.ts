@@ -89,6 +89,11 @@ export function validateDisplayName(raw: string | undefined, fallbackUsername: s
   if (/[\u0000-\u001F\u007F]/.test(cleaned)) {
     throw new AuthValidationError('Display name contains invalid control characters.');
   }
+  // Defence in depth against stored XSS: React escapes output, but names are also
+  // shown in places like map labels and postcards, so markup characters are refused.
+  if (/[<>]/.test(cleaned)) {
+    throw new AuthValidationError('Display name cannot contain < or > characters.');
+  }
   if (cleaned.length < 2 || cleaned.length > 40) {
     throw new AuthValidationError('Display name must be between 2 and 40 characters.');
   }

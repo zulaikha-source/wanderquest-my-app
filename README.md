@@ -37,9 +37,12 @@ SQL_PASSWORD="your-database-password"
 SQL_ADMIN_USER="postgres"
 SQL_ADMIN_PASSWORD="your-database-admin-password"
 
-# Optional overrides for initial seeded accounts
-SEED_ADMIN_PASSWORD=""
-SEED_EXPLORER_PASSWORD=""
+# Required: passwords for the seeded 'admin' and 'explorer' accounts (no built-in defaults).
+# Quote them, especially if they contain #.
+SEED_ADMIN_PASSWORD="choose-a-strong-secret-1"
+SEED_EXPLORER_PASSWORD="choose-another-secret-2"
+# Optional: set to "true" for one restart to reset those accounts to the values above
+RESET_SEED_PASSWORDS=""
 ```
 
 ### Install & Run
@@ -70,7 +73,7 @@ SEED_EXPLORER_PASSWORD=""
 WanderQuest MY uses a **React + TypeScript + Tailwind CSS** client served alongside an **Express + Drizzle ORM + PostgreSQL** backend on a single origin (port 3000):
 
 - **Frontend (`/src`)**
-  - **Entry & Routing**: React 19 + Vite SPA (`src/App.tsx`) managing authenticated explorer views (`Map`, `Destination`, `Makan Match`, `Storybook`, `Passport`, `Leaderboard`, `Admin Panel`) and the public explorer/auth landing flow.
+  - **Entry & Routing**: React 19 + Vite SPA (`src/App.tsx`) managing authenticated explorer views (`Map`, `Destination`, `Makan Match`, `Storybook`, `Passport`, `Kedai Kancil` shop, `Leaderboard`, `Admin Panel`) and the public explorer/auth landing flow.
   - **Interactive Map**: `RealLeafletMap.tsx` + `MapExplorerPage.tsx` using **Leaflet** and OpenStreetMap tiles with custom stamped/unstamped destination markers, fly-to transitions, and a travelling plane animation.
   - **360° Panoramas & Hotspots**: `PannellumViewer.tsx` wrapping **Pannellum** for equirectangular 360° scenes, illustrated fallback scenes when an attraction lacks a panorama, and clickable hidden-object hotspots.
   - **Game UI & Audio**: Sound effects synthesized via Web Audio API, floating score/combo feedback, confetti & ink-stamp animations, Kancil floating chat + TTS playback (`KancilChatWidget.tsx`), Storybook page-flip view (`StorybookPage.tsx`), Postcard Studio (`PostcardStudioModal.tsx`), and Real-Trip Planner (`TripPlannerSection.tsx`).
@@ -141,7 +144,10 @@ Defined in `src/db/schema.ts`:
 | `POST` | `/api/makan-match/submit` | Auth | Verifies matches server-side, computes score + time bonus, updates personal best. |
 | `GET` | `/api/passport` | Auth | Returns stats, rank, accuracy, passport stamps, and locked/unlocked badges. |
 | `PATCH` | `/api/passport/profile` | Auth | Updates player's `displayName` after validation. |
-| `GET` | `/api/leaderboard` | Auth | Returns top 20 explorers by points plus the current user's rank. |
+| `GET` | `/api/leaderboard` | Auth | Returns top 20 players by points plus the current user's rank (admin accounts are not ranked). |
+| `GET` | `/api/shop/items` | Auth | Kedai Kancil catalogue with the player's coins, owned/equipped flags and the daily deal. |
+| `POST` | `/api/shop/buy` | Auth | Buys an item; the price is always looked up on the server and coins are deducted in a transaction. |
+| `POST` | `/api/shop/equip` | Auth | Equips/unequips an owned hat, outfit, sticker or passport cover. |
 
 ### Kancil AI Tour Guide (`/api/kancil`)
 | Method | Path | Auth | Description |
@@ -168,7 +174,8 @@ Defined in `src/db/schema.ts`:
 | Attractions | `GET`, `POST`, `PUT /:id`, `DELETE /:id`, `POST /:id/draft-challenges` | AI challenge drafting returns editable drafts (never auto-published). |
 | Challenges | `GET`, `POST`, `PUT /:id`, `DELETE /:id` | Enforces 2–6 options with exactly 1 correct option. |
 | Hotspots | `GET`, `POST`, `PUT /:id`, `DELETE /:id` | Enforces `pitch` in `[-90, 90]`, `yaw` in `[-180, 180]`. |
-| Badges | `GET`, `POST`, `PUT /:id`, `DELETE /:id` | Validates rule type (`points`, `stamps`, `correct_answers`) and threshold. |
+| Badges | `GET`, `POST`, `PUT /:id`, `DELETE /:id` | Validates rule type (`points`, `stamps`, `correct_answers`, `hunts_completed`) and threshold. |
+| Shop items | `GET /shop-items`, `POST /shop-items`, `PUT /shop-items/:id`, `DELETE /shop-items/:id` | Kedai Kancil catalogue: validates name, category, price (0–10,000 coins), artwork key and description; items can be hidden instead of deleted. |
 | Users | `GET`, `POST`, `PATCH /:id`, `PUT /:id`, `DELETE /:id` | Blocks self-deletion and self-role changes (`403`); revokes target user sessions when role changes. |
 
 ---
@@ -179,13 +186,15 @@ Defined in `src/db/schema.ts`:
   - Passwords hashed with `bcryptjs` (cost factor 12) and validated for length/character complexity on registration.
   - Cryptographically random 256-bit (`crypto.randomBytes(32)`) session tokens stored in PostgreSQL (`sessions`), never JWTs in `localStorage`.
   - Session cookies set with `HttpOnly`, `Secure`, `SameSite=None`, and `Partitioned` over HTTPS (so both production and cross-site preview iframes work securely), falling back to `HttpOnly; SameSite=Lax` on plain HTTP local dev.
-  - Session IDs are rotated on login/registration, expire after 24h idle / 7d max lifetime, and are revoked immediately on logout or admin role change.
+  - Session IDs are rotated on login/registration, expire after 30 minutes of inactivity (sliding window), and are revoked immediately on logout, admin role change, or seeded-password rotation.
+  - Seeded `admin`/`explorer` accounts have no hard-coded passwords: they are created only from the `SEED_ADMIN_PASSWORD` / `SEED_EXPLORER_PASSWORD` secrets, and accounts still on an old public default are rotated automatically on startup.
 - **Role-Based Access Control (RBAC)**:
   - `requireAuth` + `requireRole('admin')` applied globally to `/api/admin/*`.
   - Admins cannot change their own role or delete their own account (`403`).
   - Role checks are always resolved from PostgreSQL (`users` joined with `roles`), never trusted from client payloads.
 - **Server-Side Scoring & Transactional Integrity**:
   - `isCorrect` / `is_correct` is never transmitted to the browser on destination or bonus-round payloads.
+  - Answer options are shuffled per player (stable across reloads), so the correct answer's position cannot be guessed.
   - Challenge submissions verify option ownership, lock the challenge attempt flow inside a Drizzle DB transaction (`db.transaction`), and award points strictly on the first solve.
   - Hint point deductions (`-5`, floored at `0`), hotspot completion bonuses (`+15`), Makan Match timers/scores, passport stamps, and badge awards are computed exclusively server-side.
 - **SQL Injection & Input Validation**:

@@ -7,6 +7,7 @@ import {
   MapPin,
   RefreshCw,
   Sparkles,
+  Store,
   Users,
 } from 'lucide-react';
 import {
@@ -16,6 +17,7 @@ import {
   fetchAdminDashboard,
   fetchAdminDestinations,
   fetchAdminHotspots,
+  fetchAdminShopItems,
   fetchAdminUsers,
   type AdminAttractionDTO,
   type AdminBadgeDTO,
@@ -23,6 +25,7 @@ import {
   type AdminDashboardDTO,
   type AdminDestinationDTO,
   type AdminHotspotDTO,
+  type AdminShopItemDTO,
   type AdminUserDTO,
 } from '../../utils/adminApi';
 import { ChunkyButton, PaperCard, RibbonHeader } from '../ui';
@@ -32,6 +35,7 @@ import { AdminChallengesTab } from './admin/AdminChallengesTab';
 import { AdminDashboardTab, type AdminTabKey } from './admin/AdminDashboardTab';
 import { AdminDestinationsTab } from './admin/AdminDestinationsTab';
 import { AdminHotspotsTab } from './admin/AdminHotspotsTab';
+import { AdminShopItemsTab } from './admin/AdminShopItemsTab';
 import { AdminUsersTab } from './admin/AdminUsersTab';
 
 interface AdminOverviewPageProps {
@@ -50,6 +54,7 @@ const ADMIN_TABS: Array<{
   { key: 'challenges', label: 'Challenges', icon: <HelpCircle className="w-4 h-4" /> },
   { key: 'hotspots', label: 'Hotspots', icon: <Compass className="w-4 h-4" /> },
   { key: 'badges', label: 'Badges', icon: <Award className="w-4 h-4" /> },
+  { key: 'shop', label: 'Shop Items', icon: <Store className="w-4 h-4" /> },
   { key: 'users', label: 'Users', icon: <Users className="w-4 h-4" /> },
 ];
 
@@ -69,6 +74,7 @@ export const AdminOverviewPage: React.FC<AdminOverviewPageProps> = ({
   const [hotspots, setHotspots] = useState<AdminHotspotDTO[]>([]);
   const [badges, setBadges] = useState<AdminBadgeDTO[]>([]);
   const [users, setUsers] = useState<AdminUserDTO[]>([]);
+  const [shopItems, setShopItems] = useState<AdminShopItemDTO[]>([]);
 
   const loadAll = useCallback(async (isInitial = false) => {
     if (isInitial) setLoading(true);
@@ -76,7 +82,7 @@ export const AdminOverviewPage: React.FC<AdminOverviewPageProps> = ({
     setError(null);
 
     try {
-      const [dash, dests, attrs, chs, hs, bdgs, usrs] = await Promise.all([
+      const [dash, dests, attrs, chs, hs, bdgs, usrs, shop] = await Promise.all([
         fetchAdminDashboard(),
         fetchAdminDestinations(),
         fetchAdminAttractions(),
@@ -84,6 +90,7 @@ export const AdminOverviewPage: React.FC<AdminOverviewPageProps> = ({
         fetchAdminHotspots(),
         fetchAdminBadges(),
         fetchAdminUsers(),
+        fetchAdminShopItems(),
       ]);
       setDashboard(dash);
       setDestinations(dests);
@@ -92,6 +99,7 @@ export const AdminOverviewPage: React.FC<AdminOverviewPageProps> = ({
       setHotspots(hs);
       setBadges(bdgs);
       setUsers(usrs);
+      setShopItems(shop);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : 'Unable to load admin console data.'
@@ -115,7 +123,7 @@ export const AdminOverviewPage: React.FC<AdminOverviewPageProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <RibbonHeader
           title="Admin Warden Console"
-          subtitle="Manage destinations, attractions, AI-assisted challenges, hotspots, badges, and explorer roles."
+          subtitle="Manage destinations, attractions, AI-assisted challenges, hotspots, badges, shop items, and explorer roles."
           tone="orange"
         />
 
@@ -221,6 +229,10 @@ export const AdminOverviewPage: React.FC<AdminOverviewPageProps> = ({
               onRefresh={refreshAll}
               onToast={onToast}
             />
+          )}
+
+          {activeTab === 'shop' && (
+            <AdminShopItemsTab items={shopItems} onRefresh={refreshAll} onToast={onToast} />
           )}
 
           {activeTab === 'users' && (

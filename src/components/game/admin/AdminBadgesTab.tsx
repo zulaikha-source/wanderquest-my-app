@@ -23,19 +23,23 @@ const BADGE_ICON_OPTIONS = [
   { key: 'award', label: 'Award' },
   { key: 'stamp', label: 'Stamp' },
   { key: 'trophy', label: 'Trophy' },
+  { key: 'eye', label: 'Eagle Eye' },
 ] as const;
 
 const RULE_TYPE_LABELS: Record<string, string> = {
   points: 'Total Points ≥',
   stamps: 'Passport Stamps ≥',
   correct_answers: 'Unique Correct Answers ≥',
+  hunts_completed: 'Hidden-Object Hunts ≥',
 };
+
+type BadgeRuleType = 'points' | 'stamps' | 'correct_answers' | 'hunts_completed';
 
 interface BadgeFormState {
   name: string;
   description: string;
   icon: string;
-  ruleType: 'points' | 'stamps' | 'correct_answers';
+  ruleType: BadgeRuleType;
   ruleValue: string;
 }
 
@@ -88,7 +92,9 @@ export const AdminBadgesTab: React.FC<AdminBadgesTabProps> = ({
       description: badge.description,
       icon: badge.icon,
       ruleType:
-        badge.ruleType === 'stamps' || badge.ruleType === 'correct_answers'
+        badge.ruleType === 'stamps' ||
+        badge.ruleType === 'correct_answers' ||
+        badge.ruleType === 'hunts_completed'
           ? badge.ruleType
           : 'points',
       ruleValue: String(badge.ruleValue),
@@ -225,7 +231,7 @@ export const AdminBadgesTab: React.FC<AdminBadgesTabProps> = ({
                   onChange={(e) =>
                     setForm((f) => ({
                       ...f,
-                      ruleType: e.target.value as 'points' | 'stamps' | 'correct_answers',
+                      ruleType: e.target.value as BadgeRuleType,
                     }))
                   }
                   className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
@@ -233,6 +239,7 @@ export const AdminBadgesTab: React.FC<AdminBadgesTabProps> = ({
                   <option value="points">Total Points</option>
                   <option value="stamps">Passport Stamps</option>
                   <option value="correct_answers">Unique Correct Answers</option>
+                  <option value="hunts_completed">Hidden-Object Hunts Completed</option>
                 </select>
               </label>
 

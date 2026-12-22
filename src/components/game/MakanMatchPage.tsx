@@ -28,6 +28,7 @@ type GameState = 'TITLE_MENU' | 'PLAYING' | 'ROUND_SUMMARY';
 interface MakanMatchPageProps {
   onUserStatsUpdated: (stats: {
     totalPoints: number;
+    coins?: number;
     xp: number;
     level: number;
     levelTitle: string;

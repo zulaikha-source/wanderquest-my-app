@@ -9,6 +9,7 @@ import {
   destinations,
   hotspots,
   roles,
+  sessions,
   shopItems,
   userItems,
   users,
@@ -19,12 +20,89 @@ const BCRYPT_COST = 12;
 export const SEEDED_ADMIN_USERNAME = 'admin';
 export const SEEDED_EXPLORER_USERNAME = 'explorer';
 
-function getSeedAdminPassword(): string {
-  return process.env['SEED_ADMIN_PASSWORD']?.trim() || 'WanderAdmin2026!';
+// Seeded account passwords come ONLY from environment secrets (never hard-coded).
+// Older builds shipped with publicly known fallback passwords; these are kept
+// here solely so the seed can detect and rotate accounts still using them.
+const LEGACY_DEFAULT_PASSWORDS: Record<string, string> = {
+  admin: 'WanderAdmin2026!',
+  explorer: 'ExplorerMY2026!',
+};
+
+function readSeedPassword(envKey: 'SEED_ADMIN_PASSWORD' | 'SEED_EXPLORER_PASSWORD'): string | null {
+  const value = process.env[envKey]?.trim() ?? '';
+  if (!value) return null;
+  if (value.length < 8 || !/[A-Za-z]/.test(value) || !/\d/.test(value)) {
+    console.warn(
+      `[seed] ${envKey} is too weak (needs 8+ characters with a letter and a number). Ignoring it.`
+    );
+    return null;
+  }
+  return value;
 }
 
-function getSeedExplorerPassword(): string {
-  return process.env['SEED_EXPLORER_PASSWORD']?.trim() || 'ExplorerMY2026!';
+/**
+ * Creates a seeded account if it is missing, or rotates its password when
+ * (a) RESET_SEED_PASSWORDS=true, or (b) it still uses an old public default.
+ */
+async function ensureSeededAccount(
+  tx: Parameters<Parameters<typeof db.transaction>[0]>[0],
+  account: {
+    username: string;
+    email: string;
+    displayName: string;
+    roleId: number;
+    envKey: 'SEED_ADMIN_PASSWORD' | 'SEED_EXPLORER_PASSWORD';
+  }
+): Promise<void> {
+  const password = readSeedPassword(account.envKey);
+  const [existing] = await tx
+    .select({ id: users.id, passwordHash: users.passwordHash })
+    .from(users)
+    .where(eq(users.username, account.username))
+    .limit(1);
+
+  if (!existing) {
+    if (!password) {
+      console.warn(
+        `[seed] ${account.envKey} is not set, so the '${account.username}' account was not created. ` +
+          'Add it as a secret / in .env and restart.'
+      );
+      return;
+    }
+    await tx.insert(users).values({
+      username: account.username,
+      email: account.email,
+      passwordHash: await bcrypt.hash(password, BCRYPT_COST),
+      displayName: account.displayName,
+      roleId: account.roleId,
+      xp: 0,
+      level: 1,
+      totalPoints: 0,
+      streakDays: 0,
+    });
+    return;
+  }
+
+  const legacyDefault = LEGACY_DEFAULT_PASSWORDS[account.username];
+  const usesLegacyDefault = legacyDefault
+    ? await bcrypt.compare(legacyDefault, existing.passwordHash)
+    : false;
+  const forceReset = process.env['RESET_SEED_PASSWORDS'] === 'true';
+
+  if ((forceReset || usesLegacyDefault) && password) {
+    await tx
+      .update(users)
+      .set({ passwordHash: await bcrypt.hash(password, BCRYPT_COST) })
+      .where(eq(users.id, existing.id));
+    // Sign out any sessions that were opened with the old password
+    await tx.delete(sessions).where(eq(sessions.userId, existing.id));
+    console.info(`[seed] Password for '${account.username}' was updated from ${account.envKey}.`);
+  } else if (usesLegacyDefault) {
+    console.warn(
+      `[seed] SECURITY: '${account.username}' still uses the old public default password. ` +
+        `Set ${account.envKey} to a new secret and restart to rotate it.`
+    );
+  }
 }
 
 interface ChallengeSeedItem {
@@ -569,13 +647,13 @@ const DESTINATION_SEEDS: DestinationSeedItem[] = [
         description:
           'Historic green padang and 95-metre flagpole facing an 1897 brick landmark with copper domes and a 41-metre clock tower.',
         funFact:
-          'Malaysia’s independence flag was first raised on Merdeka Square at the stroke of midnight on 31 August 1957.',
+          'The Federation of Malaya’s flag was first raised on Merdeka Square (then the Selangor Club Padang) at the stroke of midnight on 31 August 1957. Malaysia itself was formed later, on 16 September 1963.',
         panoramaUrl: null,
         sortOrder: 2,
         challenges: [
           {
             type: 'history',
-            question: 'On what historic date was Malaysia’s independence flag first raised at Merdeka Square?',
+            question: 'On what historic date was the Federation of Malaya’s flag first raised at Merdeka Square to mark independence?',
             explanation:
               'At midnight on 31 August 1957, the Malayan flag was raised on Merdeka Square (then Selangor Club Padang) to mark independence.',
             points: 20,
@@ -1408,7 +1486,7 @@ const DESTINATION_SEEDS: DestinationSeedItem[] = [
         description:
           'Kuala Terengganu’s lively central market by the river, brimming with hand-drawn batik, brassware, woven songket, and savoury snacks.',
         funFact:
-          'Pasar Payang takes its name from the traditional Terengganu fishing boat (perahu payang) that once unloaded daily catches right beside the market.',
+          'Pasar Payang is widely said to take its name from the perahu payang, a traditional Terengganu fishing boat that once landed its catch near the market.',
         panoramaUrl: null,
         sortOrder: 2,
         challenges: [
@@ -1550,7 +1628,7 @@ const DESTINATION_SEEDS: DestinationSeedItem[] = [
         description:
           'A towering granite massif rising above Kinabalu Park’s mossy cloud forests and misty valleys in Sabah.',
         funFact:
-          'At 4,095 metres above sea level, Mount Kinabalu is Malaysia’s highest peak, and Kinabalu Park became Malaysia’s first UNESCO World Heritage Site in 2000.',
+          'At 4,095 metres above sea level, Mount Kinabalu is Malaysia’s highest peak. In 2000, Kinabalu Park and Sarawak’s Gunung Mulu National Park became Malaysia’s first two UNESCO World Heritage Sites.',
         panoramaUrl: null,
         sortOrder: 1,
         challenges: [
@@ -1570,9 +1648,9 @@ const DESTINATION_SEEDS: DestinationSeedItem[] = [
           },
           {
             type: 'history',
-            question: 'In what year was Kinabalu Park named Malaysia’s first UNESCO World Heritage Site?',
+            question: 'In what year did Kinabalu Park become one of Malaysia’s first two UNESCO World Heritage Sites?',
             explanation:
-              'Kinabalu Park was inscribed as Malaysia’s very first UNESCO World Heritage Site in 2000 for its extraordinary plant and wildlife diversity.',
+              'Kinabalu Park was inscribed in 2000, alongside Gunung Mulu National Park in Sarawak, for its extraordinary plant and wildlife diversity.',
             points: 25,
             difficulty: 'medium',
             options: [
@@ -1988,11 +2066,18 @@ const BADGE_SEEDS: BadgeSeedItem[] = [
     ruleValue: 1,
   },
   {
-    name: 'Grand Malaysia Stamper',
-    description: 'Earn official passport stamps in all 3 Malaysian heritage cities.',
-    icon: 'trophy',
+    name: 'Jalan-Jalan Trio',
+    description: 'Earn passport stamps in 3 different destinations.',
+    icon: 'compass',
     ruleType: 'stamps',
     ruleValue: 3,
+  },
+  {
+    name: 'Grand Malaysia Stamper',
+    description: 'Earn official passport stamps in all 9 WanderQuest destinations across Malaysia.',
+    icon: 'trophy',
+    ruleType: 'stamps',
+    ruleValue: 9,
   },
   {
     name: 'Mata Helang',
@@ -2133,47 +2218,21 @@ async function runSeed(): Promise<void> {
     }
 
     // 2. Seeded accounts ('admin' and 'explorer')
-    const [existingAdmin] = await tx
-      .select({ id: users.id })
-      .from(users)
-      .where(eq(users.username, SEEDED_ADMIN_USERNAME))
-      .limit(1);
+    await ensureSeededAccount(tx, {
+      username: SEEDED_ADMIN_USERNAME,
+      email: 'admin@wanderquest.my',
+      displayName: 'Kancil Warden',
+      roleId: adminRole.id,
+      envKey: 'SEED_ADMIN_PASSWORD',
+    });
 
-    if (!existingAdmin) {
-      const adminHash = await bcrypt.hash(getSeedAdminPassword(), BCRYPT_COST);
-      await tx.insert(users).values({
-        username: SEEDED_ADMIN_USERNAME,
-        email: 'admin@wanderquest.my',
-        passwordHash: adminHash,
-        displayName: 'Kancil Warden',
-        roleId: adminRole.id,
-        xp: 0,
-        level: 1,
-        totalPoints: 0,
-        streakDays: 0,
-      });
-    }
-
-    const [existingExplorer] = await tx
-      .select({ id: users.id })
-      .from(users)
-      .where(eq(users.username, SEEDED_EXPLORER_USERNAME))
-      .limit(1);
-
-    if (!existingExplorer) {
-      const explorerHash = await bcrypt.hash(getSeedExplorerPassword(), BCRYPT_COST);
-      await tx.insert(users).values({
-        username: SEEDED_EXPLORER_USERNAME,
-        email: 'explorer@wanderquest.my',
-        passwordHash: explorerHash,
-        displayName: 'Aina Explorer',
-        roleId: userRole.id,
-        xp: 0,
-        level: 1,
-        totalPoints: 0,
-        streakDays: 0,
-      });
-    }
+    await ensureSeededAccount(tx, {
+      username: SEEDED_EXPLORER_USERNAME,
+      email: 'explorer@wanderquest.my',
+      displayName: 'Aina Explorer',
+      roleId: userRole.id,
+      envKey: 'SEED_EXPLORER_PASSWORD',
+    });
 
     // 3. Seeded Malaysian destinations, 3 attractions each, and attraction challenges + options
     for (const destSeed of DESTINATION_SEEDS) {
@@ -2362,7 +2421,10 @@ async function runSeed(): Promise<void> {
       }
     }
 
-    // 4. Seed 6 badges (points, stamps, correct_answers rules)
+    // 3b. Correct facts in rows created by older seed versions
+    await applyContentCorrections(tx);
+
+    // 4. Seed badges (points, stamps, correct_answers, hunts_completed rules)
     await tx
       .insert(badges)
       .values(
@@ -2430,6 +2492,79 @@ async function runSeed(): Promise<void> {
       }
     }
   });
+}
+
+// Fixes for facts in earlier seed versions. Each update only runs when the row
+// still holds the exact old text, so any admin edits are left untouched.
+const CONTENT_CORRECTIONS: Array<{
+  table: 'attractions.funFact' | 'challenges.question' | 'challenges.explanation';
+  from: string;
+  to: string;
+}> = [
+  {
+    table: 'attractions.funFact',
+    from: 'Malaysia’s independence flag was first raised on Merdeka Square at the stroke of midnight on 31 August 1957.',
+    to: 'The Federation of Malaya’s flag was first raised on Merdeka Square (then the Selangor Club Padang) at the stroke of midnight on 31 August 1957. Malaysia itself was formed later, on 16 September 1963.',
+  },
+  {
+    table: 'challenges.question',
+    from: 'On what historic date was Malaysia’s independence flag first raised at Merdeka Square?',
+    to: 'On what historic date was the Federation of Malaya’s flag first raised at Merdeka Square to mark independence?',
+  },
+  {
+    table: 'attractions.funFact',
+    from: 'At 4,095 metres above sea level, Mount Kinabalu is Malaysia’s highest peak, and Kinabalu Park became Malaysia’s first UNESCO World Heritage Site in 2000.',
+    to: 'At 4,095 metres above sea level, Mount Kinabalu is Malaysia’s highest peak. In 2000, Kinabalu Park and Sarawak’s Gunung Mulu National Park became Malaysia’s first two UNESCO World Heritage Sites.',
+  },
+  {
+    table: 'challenges.question',
+    from: 'In what year was Kinabalu Park named Malaysia’s first UNESCO World Heritage Site?',
+    to: 'In what year did Kinabalu Park become one of Malaysia’s first two UNESCO World Heritage Sites?',
+  },
+  {
+    table: 'challenges.explanation',
+    from: 'Kinabalu Park was inscribed as Malaysia’s very first UNESCO World Heritage Site in 2000 for its extraordinary plant and wildlife diversity.',
+    to: 'Kinabalu Park was inscribed in 2000, alongside Gunung Mulu National Park in Sarawak, for its extraordinary plant and wildlife diversity.',
+  },
+  {
+    table: 'attractions.funFact',
+    from: 'Pasar Payang takes its name from the traditional Terengganu fishing boat (perahu payang) that once unloaded daily catches right beside the market.',
+    to: 'Pasar Payang is widely said to take its name from the perahu payang, a traditional Terengganu fishing boat that once landed its catch near the market.',
+  },
+];
+
+async function applyContentCorrections(
+  tx: Parameters<Parameters<typeof db.transaction>[0]>[0]
+): Promise<void> {
+  for (const fix of CONTENT_CORRECTIONS) {
+    if (fix.table === 'attractions.funFact') {
+      await tx.update(attractions).set({ funFact: fix.to }).where(eq(attractions.funFact, fix.from));
+    } else if (fix.table === 'challenges.question') {
+      await tx
+        .update(challenges)
+        .set({ question: fix.to })
+        .where(and(eq(challenges.question, fix.from), eq(challenges.isAiGenerated, false)));
+    } else {
+      await tx
+        .update(challenges)
+        .set({ explanation: fix.to })
+        .where(and(eq(challenges.explanation, fix.from), eq(challenges.isAiGenerated, false)));
+    }
+  }
+
+  // "Grand Malaysia Stamper" originally said "all 3 cities"; there are now 9 destinations.
+  await tx
+    .update(badges)
+    .set({
+      description: 'Earn official passport stamps in all 9 WanderQuest destinations across Malaysia.',
+      ruleValue: 9,
+    })
+    .where(
+      and(
+        eq(badges.name, 'Grand Malaysia Stamper'),
+        eq(badges.description, 'Earn official passport stamps in all 3 Malaysian heritage cities.')
+      )
+    );
 }
 
 export async function ensureDatabaseSeeded(): Promise<void> {

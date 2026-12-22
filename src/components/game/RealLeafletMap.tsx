@@ -193,10 +193,10 @@ export const RealLeafletMap: React.FC<RealLeafletMapProps> = ({
   };
 
   return (
-    <div className="relative w-full h-full min-h-[460px] lg:min-h-[560px] overflow-hidden overscroll-none touch-none">
+    <div className="relative w-full h-full min-h-[420px] overflow-hidden overscroll-none touch-none">
       <div
         ref={containerRef}
-        className="w-full h-full min-h-[460px] lg:min-h-[560px] z-0 overflow-hidden overscroll-none touch-none"
+        className="w-full h-full min-h-[420px] z-0 overflow-hidden overscroll-none touch-none"
         aria-label="Interactive OpenStreetMap of Malaysia destinations"
       />
 

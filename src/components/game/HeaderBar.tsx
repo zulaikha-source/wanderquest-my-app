@@ -12,12 +12,14 @@ import {
   ScrollText,
   Shield,
   Sparkles,
+  Store,
   Trophy,
   UserPlus,
   UtensilsCrossed,
   Volume2,
   VolumeX,
   X,
+  Coins,
 } from 'lucide-react';
 import { PlayerAvatar } from '../art';
 import { audioEngine } from '../../utils/audio';
@@ -33,6 +35,7 @@ export type FoundationPage =
   | 'makan-match'
   | 'storybook'
   | 'passport'
+  | 'shop'
   | 'leaderboard'
   | 'admin';
 
@@ -94,6 +97,12 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
           label: 'Passport',
           icon: <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />,
           active: activePage === 'passport',
+        },
+        {
+          id: 'shop',
+          label: 'Kedai Kancil',
+          icon: <Store className="w-3.5 h-3.5" aria-hidden="true" />,
+          active: activePage === 'shop',
         },
         {
           id: 'leaderboard',
@@ -228,7 +237,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                 type="button"
                 aria-haspopup="menu"
                 aria-expanded={playerMenuOpen}
-                aria-label={`Player menu for ${user.displayName}: Level ${xpInfo.level}, ${user.totalPoints} points, ${user.streakDays} day streak`}
+                aria-label={`Player menu for ${user.displayName}: Level ${xpInfo.level}, ${user.totalPoints} points, ${user.coins ?? 0} coins, ${user.streakDays} day streak`}
                 onClick={() => {
                   audioEngine.playClick();
                   setMobileMenuOpen(false);
@@ -244,17 +253,26 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                     size={36}
                     hatColor="#e8a317"
                     shirtColor="#0f7c8c"
+                    equippedHat={user.equipped?.hat ?? null}
+                    equippedOutfit={user.equipped?.outfit ?? null}
                     className="translate-y-[5px] scale-[1.18] pointer-events-none"
                   />
                 </span>
 
                 {/* Level + thin XP bar, Points, Streak */}
-                <span className="flex flex-col justify-center min-w-[88px] sm:min-w-[116px] text-left">
+                <span className="flex flex-col justify-center min-w-[118px] sm:min-w-[150px] text-left">
                   <span className="flex items-center justify-between gap-1.5 text-[11px] font-extrabold text-[#1d2433] leading-none whitespace-nowrap tabular-nums">
                     <span>Lv.{xpInfo.level}</span>
                     <span className="inline-flex items-center gap-0.5 text-[#9a5e00]">
                       <Sparkles className="w-2.5 h-2.5 text-[#e8a317] fill-[#e8a317]" aria-hidden="true" />
                       {user.totalPoints}
+                    </span>
+                    <span
+                      className="inline-flex items-center gap-0.5 text-[#7a5a00]"
+                      title={`${user.coins ?? 0} coins to spend at Kedai Kancil`}
+                    >
+                      <Coins className="w-2.5 h-2.5 text-[#b8860b]" aria-hidden="true" />
+                      {user.coins ?? 0}
                     </span>
                     <span className="inline-flex items-center gap-0.5 text-[#c94621]">
                       <Flame
