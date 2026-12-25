@@ -13,7 +13,12 @@ import { ensureDatabaseSeeded } from '../db/seed.ts';
 import { AuthValidationError } from './authService.ts';
 import { assertDestinationUnlocked } from './destinationService.ts';
 import type { EarnedBadgeDTO } from './gameService.ts';
-import { awardQualifiedBadgesTx, computeCoinsEarned } from './progressionHelpers.ts';
+import {
+  applyPointsReward,
+  awardQualifiedBadgesTx,
+  deductPoints,
+} from './progressionHelpers.ts';
+import { runAtomic } from '../db/atomic.ts';
 
 export const HOTSPOT_HUNT_REWARD_POINTS = 15;
 export const HOTSPOT_SPEED_BONUS_POINTS = 5;
@@ -254,7 +259,7 @@ export async function requestHotspotHint(input: {
 }): Promise<HotspotHintResultDTO> {
   await ensureDatabaseSeeded();
 
-  return db.transaction(async (tx) => {
+  return runAtomic(async (tx) => {
     const [lockedUser] = await tx
       .select({
         id: users.id,
@@ -264,8 +269,7 @@ export async function requestHotspotHint(input: {
         level: users.level,
       })
       .from(users)
-      .where(eq(users.id, input.userId))
-      .for('update');
+      .where(eq(users.id, input.userId));
 
     if (!lockedUser) {
       throw new AuthValidationError('User account not found.', 404);
@@ -322,20 +326,12 @@ export async function requestHotspotHint(input: {
       throw new AuthValidationError('You already found every hidden object here!', 400);
     }
 
-    const pointsDeducted = isReplay
-      ? 0
-      : Math.min(HOTSPOT_HINT_COST_POINTS, Math.max(0, lockedUser.totalPoints));
-    const newTotalPoints = lockedUser.totalPoints - pointsDeducted;
-
-    if (pointsDeducted > 0) {
-      await tx
-        .update(users)
-        .set({
-          totalPoints: newTotalPoints,
-          lastActiveDate: new Date(),
-        })
-        .where(eq(users.id, input.userId));
-    }
+    // Atomic "never below zero" deduction (replays are free)
+    const { pointsDeducted, totalPoints: newTotalPoints } = await deductPoints(
+      tx,
+      input.userId,
+      isReplay ? 0 : HOTSPOT_HINT_COST_POINTS
+    );
 
     const direction: 'left' | 'centre' | 'right' =
       unfound.yaw < -25 ? 'left' : unfound.yaw > 25 ? 'right' : 'centre';
@@ -372,7 +368,7 @@ export async function findAttractionHotspot(input: {
 }): Promise<FindHotspotResultDTO> {
   await ensureDatabaseSeeded();
 
-  return db.transaction(async (tx) => {
+  return runAtomic(async (tx) => {
     const [lockedUser] = await tx
       .select({
         id: users.id,
@@ -382,8 +378,7 @@ export async function findAttractionHotspot(input: {
         level: users.level,
       })
       .from(users)
-      .where(eq(users.id, input.userId))
-      .for('update');
+      .where(eq(users.id, input.userId));
 
     if (!lockedUser) {
       throw new AuthValidationError('User account not found.', 404);
@@ -503,9 +498,9 @@ export async function findAttractionHotspot(input: {
           speedBonusAwarded = true;
           speedBonusPoints = HOTSPOT_SPEED_BONUS_POINTS;
         }
-        pointsAwarded = HOTSPOT_HUNT_REWARD_POINTS + speedBonusPoints;
-
-        await tx
+        // The (user_id, attraction_id) PRIMARY KEY guarantees the completion reward
+        // is only paid when THIS request created the completion row.
+        const insertedCompletion = await tx
           .insert(hotspotHuntCompletions)
           .values({
             userId: input.userId,
@@ -515,7 +510,15 @@ export async function findAttractionHotspot(input: {
             bestDecoysClicked: timing.decoysClicked,
             completedCount: 1,
           })
-          .onConflictDoNothing();
+          .onConflictDoNothing()
+          .returning({ attractionId: hotspotHuntCompletions.attractionId });
+
+        if (insertedCompletion.length > 0) {
+          pointsAwarded = HOTSPOT_HUNT_REWARD_POINTS + speedBonusPoints;
+        } else {
+          speedBonusAwarded = false;
+          speedBonusPoints = 0;
+        }
       } else {
         // Replay: never award points again; update personal best time/stars if improved
         const improvedTime = timeTakenSec < existingCompletion.bestTimeSec;
@@ -607,27 +610,25 @@ export async function findAttractionHotspot(input: {
     }
 
     const xpAwarded = pointsAwarded;
-    const previousLevel = computeLevelFromXp(lockedUser.xp);
-    const newTotalPoints = lockedUser.totalPoints + pointsAwarded;
-    const coinsEarned = computeCoinsEarned(lockedUser.totalPoints, pointsAwarded);
-    const newCoins = lockedUser.coins + coinsEarned;
-    const newXp = lockedUser.xp + xpAwarded;
-    const newLevel = computeLevelFromXp(newXp);
-    const levelTitle = getLevelTitle(newLevel);
-    const leveledUp = newLevel > previousLevel;
+    let newTotalPoints = lockedUser.totalPoints;
+    let newCoins = lockedUser.coins;
+    let newXp = lockedUser.xp;
+    let coinsEarned = 0;
+    let newLevel = computeLevelFromXp(lockedUser.xp);
+    let leveledUp = false;
 
     if (pointsAwarded > 0) {
-      await tx
-        .update(users)
-        .set({
-          totalPoints: newTotalPoints,
-          coins: newCoins,
-          xp: newXp,
-          level: newLevel,
-          lastActiveDate: new Date(),
-        })
-        .where(eq(users.id, input.userId));
+      const reward = await applyPointsReward(tx, input.userId, pointsAwarded, {
+        extra: { lastActiveDate: new Date() },
+      });
+      newTotalPoints = reward.totalPoints;
+      newCoins = reward.coins;
+      newXp = reward.xp;
+      coinsEarned = reward.coinsEarned;
+      newLevel = reward.level;
+      leveledUp = reward.leveledUp;
     }
+    const levelTitle = getLevelTitle(newLevel);
 
     // Check badges on completion (awards Mata Helang at 3 completed hunts, plus points/stamps rules)
     if (completionSummary) {

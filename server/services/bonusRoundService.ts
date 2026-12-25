@@ -12,6 +12,7 @@ import { ensureDatabaseSeeded } from '../db/seed.ts';
 import { AuthValidationError } from './authService.ts';
 import { assertDestinationUnlocked, shuffleOptionsForUser } from './destinationService.ts';
 import { FLASH_MODEL, GeminiConfigError, getGeminiClient } from './geminiClient.ts';
+import { runAtomic } from '../db/atomic.ts';
 
 export type AdaptiveDifficulty = 'easy' | 'medium' | 'hard';
 
@@ -287,7 +288,7 @@ export async function generateBonusRound(input: {
 
   const bonusPoints = BONUS_POINTS_BY_DIFFICULTY[adaptiveLevel.difficulty];
 
-  const createdChallenges = await db.transaction(async (tx) => {
+  const createdChallenges = await runAtomic(async (tx) => {
     const saved: BonusChallengeDTO[] = [];
 
     for (const q of validatedQuestions) {
@@ -314,19 +315,26 @@ export async function generateBonusRound(input: {
           isAiGenerated: challenges.isAiGenerated,
         });
 
-      const insertedOptions = await tx
-        .insert(challengeOptions)
-        .values(
-          q.options.map((optText, idx) => ({
-            challengeId: insertedChallenge.id,
-            optionText: optText,
-            isCorrect: idx === q.correctIndex,
-          }))
-        )
-        .returning({
-          id: challengeOptions.id,
-          optionText: challengeOptions.optionText,
-        });
+      let insertedOptions: Array<{ id: number; optionText: string }>;
+      try {
+        insertedOptions = await tx
+          .insert(challengeOptions)
+          .values(
+            q.options.map((optText, idx) => ({
+              challengeId: insertedChallenge.id,
+              optionText: optText,
+              isCorrect: idx === q.correctIndex,
+            }))
+          )
+          .returning({
+            id: challengeOptions.id,
+            optionText: challengeOptions.optionText,
+          });
+      } catch (err) {
+        // No transactions on D1: never leave a bonus question without options
+        await tx.delete(challenges).where(eq(challenges.id, insertedChallenge.id));
+        throw err;
+      }
 
       // Never send isCorrect, correctIndex, or explanation for unsolved questions
       saved.push({

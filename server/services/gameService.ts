@@ -1,5 +1,5 @@
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm';
-import { db } from '../../src/db/index.ts';
+import { db, isUniqueViolation } from '../../src/db/index.ts';
 import {
   attempts,
   attractions,
@@ -22,6 +22,7 @@ import {
 } from './bonusRoundService.ts';
 import { assertDestinationUnlocked } from './destinationService.ts';
 import {
+  applyPointsReward,
   awardQualifiedBadgesTx,
   computeCoinsEarned,
   computeUpdatedDailyStreak,
@@ -33,6 +34,7 @@ import {
   getEquippedCosmeticsForUsers,
   type EquippedCosmeticsDTO,
 } from './shopService.ts';
+import { runAtomic } from '../db/atomic.ts';
 
 
 /** Admin (warden) accounts manage the game and are not ranked against players. */
@@ -186,7 +188,7 @@ export async function submitChallengeAnswer(input: {
 }): Promise<ChallengeAnswerResultDTO> {
   await ensureDatabaseSeeded();
 
-  return db.transaction(async (tx) => {
+  return runAtomic(async (tx) => {
     // Serialize concurrent submissions for the same user to prevent double-awarding points
     const [lockedUser] = await tx
       .select({
@@ -200,8 +202,7 @@ export async function submitChallengeAnswer(input: {
         lastCorrectDate: users.lastCorrectDate,
       })
       .from(users)
-      .where(eq(users.id, input.userId))
-      .for('update');
+      .where(eq(users.id, input.userId));
 
     if (!lockedUser) {
       throw new AuthValidationError('User account not found.', 404);
@@ -305,36 +306,68 @@ export async function submitChallengeAnswer(input: {
       }
     }
 
-    await tx.insert(attempts).values({
-      userId: input.userId,
-      challengeId: challengeRow.id,
-      optionId: selectedOption.id,
-      isCorrect,
-      pointsAwarded,
-    });
+    let alreadySolvedFinal = alreadySolved;
 
-    const previousLevel = computeLevelFromXp(lockedUser.xp);
-    const newTotalPoints = lockedUser.totalPoints + pointsAwarded;
-    const coinsEarned = computeCoinsEarned(lockedUser.totalPoints, pointsAwarded);
-    const newCoins = lockedUser.coins + coinsEarned;
-    const newXp = lockedUser.xp + xpAwarded;
-    const newLevel = computeLevelFromXp(newXp);
+    if (isCorrect && !alreadySolved) {
+      // The partial UNIQUE index (one correct attempt per user + challenge) makes
+      // this insert the single source of truth: if two identical submissions race,
+      // only one can succeed, so points can never be awarded twice.
+      try {
+        await tx.insert(attempts).values({
+          userId: input.userId,
+          challengeId: challengeRow.id,
+          optionId: selectedOption.id,
+          isCorrect: true,
+          pointsAwarded,
+        });
+      } catch (err) {
+        if (!isUniqueViolation(err)) throw err;
+        alreadySolvedFinal = true;
+        pointsAwarded = 0;
+        xpAwarded = 0;
+        comboMultiplier = 1;
+        newComboStreak = lockedUser.comboStreak;
+      }
+    } else if (!isCorrect) {
+      await tx.insert(attempts).values({
+        userId: input.userId,
+        challengeId: challengeRow.id,
+        optionId: selectedOption.id,
+        isCorrect: false,
+        pointsAwarded: 0,
+      });
+    }
+    // (A repeat correct answer on an already-solved challenge is not stored again.)
+
+    const progressFields = {
+      streakDays: newStreakDays,
+      comboStreak: newComboStreak,
+      lastCorrectDate: newLastCorrectDate,
+      lastActiveDate: now,
+    };
+
+    let newTotalPoints = lockedUser.totalPoints;
+    let newCoins = lockedUser.coins;
+    let newXp = lockedUser.xp;
+    let coinsEarned = 0;
+    let newLevel = computeLevelFromXp(lockedUser.xp);
+    let leveledUp = false;
+
+    if (pointsAwarded > 0) {
+      const reward = await applyPointsReward(tx, input.userId, pointsAwarded, {
+        xp: xpAwarded,
+        extra: progressFields,
+      });
+      newTotalPoints = reward.totalPoints;
+      newCoins = reward.coins;
+      newXp = reward.xp;
+      coinsEarned = reward.coinsEarned;
+      newLevel = reward.level;
+      leveledUp = reward.leveledUp;
+    } else {
+      await tx.update(users).set(progressFields).where(eq(users.id, input.userId));
+    }
     const levelTitle = getLevelTitle(newLevel);
-    const leveledUp = newLevel > previousLevel;
-
-    await tx
-      .update(users)
-      .set({
-        totalPoints: newTotalPoints,
-        coins: newCoins,
-        xp: newXp,
-        level: newLevel,
-        streakDays: newStreakDays,
-        comboStreak: newComboStreak,
-        lastCorrectDate: newLastCorrectDate,
-        lastActiveDate: now,
-      })
-      .where(eq(users.id, input.userId));
 
     // Compute progress across all challenges in this destination
     const destChallengeRows = await tx
@@ -486,7 +519,7 @@ export async function submitChallengeAnswer(input: {
 
     const feedbackMessage = !isCorrect
       ? 'Not quite! Read Kancil’s Did You Know note above and try another option.'
-      : alreadySolved
+      : alreadySolvedFinal
         ? 'Betul! You already solved this challenge earlier.'
         : comboMultiplier === 2
           ? `COMBO x2! Betul! You earned +${pointsAwarded} points!`
@@ -498,7 +531,7 @@ export async function submitChallengeAnswer(input: {
 
     return {
       correct: isCorrect,
-      alreadySolved,
+      alreadySolved: alreadySolvedFinal,
       pointsAwarded,
       xpAwarded,
       comboStreak: newComboStreak,
@@ -562,7 +595,7 @@ export async function getPassportForUser(userId: number): Promise<PassportDataDT
   // Deterministic rank: higher totalPoints, then higher xp, then lower user id
   const [{ aheadCount }] = await db
     .select({
-      aheadCount: sql<number>`count(*)::int`,
+      aheadCount: sql<number>`count(*)`,
     })
     .from(users)
     .where(
@@ -576,8 +609,8 @@ export async function getPassportForUser(userId: number): Promise<PassportDataDT
 
   const [attemptStats] = await db
     .select({
-      totalAttempts: sql<number>`count(*)::int`,
-      correctAttempts: sql<number>`coalesce(sum(case when ${attempts.isCorrect} then 1 else 0 end), 0)::int`,
+      totalAttempts: sql<number>`count(*)`,
+      correctAttempts: sql<number>`coalesce(sum(case when ${attempts.isCorrect} then 1 else 0 end), 0)`,
     })
     .from(attempts)
     .where(eq(attempts.userId, userId));
@@ -824,7 +857,7 @@ export async function getLeaderboard(
   const stampCounts = await db
     .select({
       userId: passportStamps.userId,
-      stampCount: sql<number>`count(*)::int`,
+      stampCount: sql<number>`count(*)`,
     })
     .from(passportStamps)
     .groupBy(passportStamps.userId);
@@ -849,7 +882,7 @@ export async function getLeaderboard(
   });
 
   const [{ totalExplorers }] = await db
-    .select({ totalExplorers: sql<number>`count(*)::int` })
+    .select({ totalExplorers: sql<number>`count(*)` })
     .from(users)
     .where(playersOnly);
 
@@ -871,7 +904,7 @@ export async function getLeaderboard(
 
     if (me) {
       const [{ aheadCount }] = await db
-        .select({ aheadCount: sql<number>`count(*)::int` })
+        .select({ aheadCount: sql<number>`count(*)` })
         .from(users)
         .where(
           and(

@@ -17,6 +17,8 @@ import {
   getGeminiClient,
   getGeminiTtsClient,
 } from './geminiClient.ts';
+import { runAtomic } from '../db/atomic.ts';
+import { deductPoints } from './progressionHelpers.ts';
 
 export interface KancilChatResultDTO {
   reply: string;
@@ -368,8 +370,8 @@ export async function askKancilHint(input: {
     mapGeminiError(err);
   }
 
-  // Deduct 5 points inside a transaction (clamped at 0, never negative)
-  return db.transaction(async (tx) => {
+  // Deduct 5 points atomically (clamped at 0, never negative)
+  return runAtomic(async (tx) => {
     const [lockedUser] = await tx
       .select({
         id: users.id,
@@ -378,20 +380,17 @@ export async function askKancilHint(input: {
         level: users.level,
       })
       .from(users)
-      .where(eq(users.id, input.userId))
-      .for('update');
+      .where(eq(users.id, input.userId));
 
     if (!lockedUser) {
       throw new AuthValidationError('User account not found.', 404);
     }
 
-    const pointsDeducted = Math.min(5, Math.max(0, lockedUser.totalPoints));
-    const newTotalPoints = Math.max(0, lockedUser.totalPoints - 5);
-
-    await tx
-      .update(users)
-      .set({ totalPoints: newTotalPoints })
-      .where(eq(users.id, input.userId));
+    const { pointsDeducted, totalPoints: newTotalPoints } = await deductPoints(
+      tx,
+      input.userId,
+      5
+    );
 
     return {
       hint: hintText,

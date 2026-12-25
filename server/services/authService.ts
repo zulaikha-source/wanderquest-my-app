@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
-import { and, eq, gt, isNull, lt, ne, or } from 'drizzle-orm';
+import { and, eq, gt, isNull, lt, ne, or, sql } from 'drizzle-orm';
 import { db } from '../../src/db/index.ts';
 import { roles, sessions, users } from '../../src/db/schema.ts';
 import { computeLevelFromXp, getLevelTitle } from '../../src/utils/levelProgress.ts';
@@ -15,9 +15,11 @@ import {
   getEquippedCosmeticsForUser,
   type EquippedCosmeticsDTO,
 } from './shopService.ts';
+import { runAtomic } from '../db/atomic.ts';
 
 export const SESSION_COOKIE_NAME = 'wq_session';
 export const SESSION_IDLE_TIMEOUT_MS = 30 * 60 * 1000;
+const SESSION_REFRESH_INTERVAL_MS = 60 * 1000;
 const BCRYPT_COST = 12;
 export const DAILY_LOGIN_BONUS_POINTS = 10;
 
@@ -140,12 +142,11 @@ export async function claimDailyLoginBonusIfEligible(
 ): Promise<{ user: typeof users.$inferSelect; bonusAwarded: number }> {
   const todayKey = getMalaysiaDateKey();
 
-  return db.transaction(async (tx) => {
+  return runAtomic(async (tx) => {
     const [locked] = await tx
       .select()
       .from(users)
-      .where(eq(users.id, userId))
-      .for('update');
+      .where(eq(users.id, userId));
 
     if (!locked) {
       throw new AuthValidationError('User account not found.', 404);
@@ -155,20 +156,17 @@ export async function claimDailyLoginBonusIfEligible(
       return { user: locked, bonusAwarded: 0 };
     }
 
-    const newXp = locked.xp + DAILY_LOGIN_BONUS_POINTS;
-    const newTotalPoints = locked.totalPoints + DAILY_LOGIN_BONUS_POINTS;
-    const coinsEarned = computeCoinsEarned(locked.totalPoints, DAILY_LOGIN_BONUS_POINTS);
-    const newCoins = locked.coins + coinsEarned;
-    const newLevel = computeLevelFromXp(newXp);
+    const bonus = DAILY_LOGIN_BONUS_POINTS;
     const now = new Date();
 
+    // One statement: the WHERE clause makes the bonus claimable once per day,
+    // and the relative increments mean no concurrent update can be lost.
     const [updated] = await tx
       .update(users)
       .set({
-        totalPoints: newTotalPoints,
-        coins: newCoins,
-        xp: newXp,
-        level: newLevel,
+        totalPoints: sql`${users.totalPoints} + ${bonus}`,
+        coins: sql`${users.coins} + (CAST((max(${users.totalPoints}, 0) + ${bonus}) / 10 AS INTEGER) - CAST(max(${users.totalPoints}, 0) / 10 AS INTEGER))`,
+        xp: sql`${users.xp} + ${bonus}`,
         lastDailyBonusDate: todayKey,
         lastActiveDate: now,
       })
@@ -187,7 +185,13 @@ export async function claimDailyLoginBonusIfEligible(
       return { user: locked, bonusAwarded: 0 };
     }
 
-    return { user: updated, bonusAwarded: DAILY_LOGIN_BONUS_POINTS };
+    const correctLevel = computeLevelFromXp(updated.xp);
+    if (correctLevel !== updated.level) {
+      await tx.update(users).set({ level: correctLevel }).where(eq(users.id, userId));
+      updated.level = correctLevel;
+    }
+
+    return { user: updated, bonusAwarded: bonus };
   });
 }
 
@@ -199,7 +203,7 @@ async function createFreshSession(
   const now = new Date();
   const expiresAt = new Date(now.getTime() + SESSION_IDLE_TIMEOUT_MS);
 
-  await db.transaction(async (tx) => {
+  await runAtomic(async (tx) => {
     // Prune expired sessions and invalidate any prior session ID held by this browser
     await tx.delete(sessions).where(lt(sessions.expiresAt, now));
     if (previousSessionId) {
@@ -383,15 +387,19 @@ export async function resolveAndRefreshSession(
     return null;
   }
 
-  // Sliding 30-minute idle timeout update
-  const newExpiresAt = new Date(now.getTime() + SESSION_IDLE_TIMEOUT_MS);
-  await db
-    .update(sessions)
-    .set({
-      lastActivityAt: now,
-      expiresAt: newExpiresAt,
-    })
-    .where(eq(sessions.id, sessionId));
+  // Sliding 30-minute idle timeout. Refreshing at most once a minute keeps the
+  // timeout accurate while saving a database round trip on most requests
+  // (each query is an HTTPS call when running on Cloudflare D1).
+  if (idleMs > SESSION_REFRESH_INTERVAL_MS) {
+    const newExpiresAt = new Date(now.getTime() + SESSION_IDLE_TIMEOUT_MS);
+    await db
+      .update(sessions)
+      .set({
+        lastActivityAt: now,
+        expiresAt: newExpiresAt,
+      })
+      .where(eq(sessions.id, sessionId));
+  }
 
   if (options?.claimDailyBonus) {
     const { user: updatedUser, bonusAwarded } = await claimDailyLoginBonusIfEligible(user.id);

@@ -5,8 +5,9 @@ import { and, eq, inArray } from 'drizzle-orm';
 import request from 'supertest';
 import { createApp } from '../server/app.ts';
 import { ensureDatabaseSeeded } from '../server/db/seed.ts';
-import { db, pool } from '../src/db/index.ts';
+import { closeDatabase, db } from '../src/db/index.ts';
 import {
+  attractions,
   challengeOptions,
   challenges,
   destinations,
@@ -30,7 +31,7 @@ after(async () => {
   if (createdUserIds.length > 0) {
     await db.delete(users).where(inArray(users.id, createdUserIds));
   }
-  await pool.end();
+  await closeDatabase();
 });
 
 describe('WanderQuest MY Security & Hardening Test Suite', () => {
@@ -544,5 +545,71 @@ describe('WanderQuest MY Security & Hardening Test Suite', () => {
         displayName: '<img src=x onerror=alert(1)>',
       });
     assert.equal(res.status, 400);
+  });
+
+  it('13. Concurrent duplicate requests cannot double-award points or double-spend coins', async () => {
+    const raceUser = `race_${suffix}`.slice(0, 24);
+    const agent = request.agent(app);
+    const reg = await agent
+      .post('/api/auth/register')
+      .set('X-Forwarded-For', '10.10.13.1')
+      .send({
+        username: raceUser,
+        email: `race_${suffix}@example.com`,
+        password: TEST_PASSWORD,
+        displayName: 'Race Tester',
+      });
+    assert.equal(reg.status, 201);
+    createdUserIds.push(reg.body.user.id);
+
+    // Pick an unlocked challenge and its correct option straight from the DB
+    const [target] = await db
+      .select({ challengeId: challenges.id, optionId: challengeOptions.id })
+      .from(challenges)
+      .innerJoin(challengeOptions, eq(challengeOptions.challengeId, challenges.id))
+      .innerJoin(attractions, eq(challenges.attractionId, attractions.id))
+      .innerJoin(destinations, eq(attractions.destinationId, destinations.id))
+      .where(
+        and(
+          eq(destinations.requiredStamps, 0),
+          eq(challenges.isAiGenerated, false),
+          eq(challengeOptions.isCorrect, true)
+        )
+      )
+      .limit(1);
+    assert.ok(target);
+
+    const before = (await agent.get('/api/auth/me')).body.user.totalPoints as number;
+    const answers = await Promise.all(
+      Array.from({ length: 10 }, () =>
+        agent.post(`/api/challenges/${target.challengeId}/answer`).send({ optionId: target.optionId })
+      )
+    );
+    const awarded = answers.reduce((sum, r) => sum + (r.body.pointsAwarded ?? 0), 0);
+    const after = (await agent.get('/api/auth/me')).body.user.totalPoints as number;
+    assert.ok(awarded > 0, 'One submission should earn points');
+    assert.equal(after - before, awarded, 'Stored points must match what was reported');
+    assert.equal(
+      answers.filter((r) => (r.body.pointsAwarded ?? 0) > 0).length,
+      1,
+      'Only ONE of the 10 identical submissions may award points'
+    );
+
+    // Give exactly enough coins for one item, then try to buy it 8 times at once
+    const catalog = await agent.get('/api/shop/items');
+    const item = catalog.body.items.find(
+      (i: { owned: boolean; effectivePrice: number }) => !i.owned && i.effectivePrice > 0
+    );
+    assert.ok(item);
+    await db.update(users).set({ coins: item.effectivePrice }).where(eq(users.id, reg.body.user.id));
+    const buys = await Promise.all(
+      Array.from({ length: 8 }, () => agent.post('/api/shop/buy').send({ itemId: item.id }))
+    );
+    assert.equal(buys.filter((r) => r.status === 200).length, 1, 'Item can only be bought once');
+    const [coinsRow] = await db
+      .select({ coins: users.coins })
+      .from(users)
+      .where(eq(users.id, reg.body.user.id));
+    assert.equal(coinsRow.coins, 0, 'Coins must be spent exactly once');
   });
 });

@@ -1,4 +1,5 @@
-import { and, asc, eq, ilike, inArray, isNull, or, sql } from 'drizzle-orm';
+import { and, asc, eq, inArray, isNull, or, sql, type SQL } from 'drizzle-orm';
+import type { SQLiteColumn } from 'drizzle-orm/sqlite-core';
 import { db } from '../../src/db/index.ts';
 import {
   attempts,
@@ -137,6 +138,12 @@ export function shuffleOptionsForUser<T>(items: T[], userId: number, challengeId
   return copy;
 }
 
+// SQLite needs an explicit ESCAPE clause for backslash-escaped % and _ (LIKE is
+// case-insensitive for ASCII, like Postgres ILIKE).
+function likeEscaped(column: SQLiteColumn, pattern: string): SQL {
+  return sql`${column} LIKE ${pattern} ESCAPE '\\'`;
+}
+
 function escapeLikePattern(raw: string): string {
   return raw.replace(/[\\%_]/g, '\\$&');
 }
@@ -161,7 +168,7 @@ export async function assertDestinationUnlocked(
   }
 
   const [{ stampCount }] = await txOrDb
-    .select({ stampCount: sql<number>`count(*)::int` })
+    .select({ stampCount: sql<number>`count(*)` })
     .from(passportStamps)
     .where(eq(passportStamps.userId, userId));
 
@@ -190,14 +197,14 @@ export async function listPublicDestinations(filters?: {
     const pattern = `%${escapeLikePattern(q)}%`;
     conditions.push(
       or(
-        ilike(destinations.name, pattern),
-        ilike(destinations.state, pattern),
-        ilike(destinations.description, pattern)
+        likeEscaped(destinations.name, pattern),
+        likeEscaped(destinations.state, pattern),
+        likeEscaped(destinations.description, pattern)
       )
     );
   }
   if (state && state.toLowerCase() !== 'all') {
-    conditions.push(ilike(destinations.state, escapeLikePattern(state)));
+    conditions.push(likeEscaped(destinations.state, escapeLikePattern(state)));
   }
 
   const destRows = await db
@@ -601,13 +608,13 @@ export async function getAdminOverviewStats() {
   await ensureDatabaseSeeded();
 
   const [{ userCount }] = await db
-    .select({ userCount: sql<number>`count(*)::int` })
+    .select({ userCount: sql<number>`count(*)` })
     .from(users);
   const [{ destinationCount }] = await db
-    .select({ destinationCount: sql<number>`count(*)::int` })
+    .select({ destinationCount: sql<number>`count(*)` })
     .from(destinations);
   const [{ attractionCount }] = await db
-    .select({ attractionCount: sql<number>`count(*)::int` })
+    .select({ attractionCount: sql<number>`count(*)` })
     .from(attractions);
 
   const destinationRows = await db

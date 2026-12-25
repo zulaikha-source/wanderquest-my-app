@@ -3,31 +3,40 @@ import * as dotenv from 'dotenv';
 
 dotenv.config();
 
-const sqlHost = process.env['SQL_HOST'];
-const sqlDbName = process.env['SQL_DB_NAME'];
-const user = process.env['SQL_ADMIN_USER'];
-const password = process.env['SQL_ADMIN_PASSWORD'];
-const port = Number(process.env['SQL_PORT']) || 5432;
-const useSsl = process.env['SQL_SSL'] === 'true';
+/*
+ * `npx drizzle-kit push --config=src/db/drizzle.config.ts` creates/updates the
+ * tables from src/db/schema.ts.
+ *
+ *   DB_DRIVER="d1"    -> pushes to Cloudflare D1 (via the Cloudflare API)
+ *   DB_DRIVER="local" -> pushes to the local SQLite file (default ./local.db)
+ */
+const driver = process.env['DB_DRIVER']?.trim().toLowerCase() === 'd1' ? 'd1' : 'local';
 
-if (!sqlHost) throw new Error('SQL_HOST must be set in environment variables.');
-if (!sqlDbName) throw new Error('SQL_DB_NAME must be set in environment variables.');
-if (!user) throw new Error('SQL_ADMIN_USER must be set in environment variables.');
-if (!password) throw new Error('SQL_ADMIN_PASSWORD must be set in environment variables.');
+function required(key: string): string {
+  const value = process.env[key]?.trim();
+  if (!value) throw new Error(`${key} must be set in .env when DB_DRIVER="d1".`);
+  return value;
+}
 
-export default defineConfig({
-  schema: './src/db/schema.ts',
-  out: './drizzle',
-  dialect: 'postgresql',
-  schemaFilter: ['public'],
-  dbCredentials: {
-    host: sqlHost,
-    port,
-    user,
-    password,
-    database: sqlDbName,
-    // Supabase and other hosted databases need SSL: set SQL_SSL="true"
-    ssl: useSsl ? { rejectUnauthorized: false } : false,
-  },
-  verbose: true,
-});
+export default driver === 'd1'
+  ? defineConfig({
+      schema: './src/db/schema.ts',
+      out: './drizzle',
+      dialect: 'sqlite',
+      driver: 'd1-http',
+      dbCredentials: {
+        accountId: required('CLOUDFLARE_ACCOUNT_ID'),
+        databaseId: required('CLOUDFLARE_D1_DATABASE_ID'),
+        token: required('CLOUDFLARE_D1_TOKEN'),
+      },
+      verbose: true,
+    })
+  : defineConfig({
+      schema: './src/db/schema.ts',
+      out: './drizzle',
+      dialect: 'sqlite',
+      dbCredentials: {
+        url: process.env['LOCAL_DB_URL']?.trim() || 'file:local.db',
+      },
+      verbose: true,
+    });

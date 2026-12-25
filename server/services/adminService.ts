@@ -25,6 +25,7 @@ import {
   validateUsername,
 } from './authService.ts';
 import { getMalaysiaDateKey } from './progressionHelpers.ts';
+import { runAtomic } from '../db/atomic.ts';
 
 const BCRYPT_COST = 12;
 
@@ -268,7 +269,7 @@ export async function getAdminDashboardMetrics(): Promise<AdminDashboardDTO> {
   const roleCounts = await db
     .select({
       roleName: roles.name,
-      count: sql<number>`count(*)::int`,
+      count: sql<number>`count(*)`,
     })
     .from(users)
     .innerJoin(roles, eq(users.roleId, roles.id))
@@ -286,8 +287,8 @@ export async function getAdminDashboardMetrics(): Promise<AdminDashboardDTO> {
 
   const [todayAttempts] = await db
     .select({
-      total: sql<number>`count(*)::int`,
-      correct: sql<number>`coalesce(sum(case when ${attempts.isCorrect} then 1 else 0 end), 0)::int`,
+      total: sql<number>`count(*)`,
+      correct: sql<number>`coalesce(sum(case when ${attempts.isCorrect} then 1 else 0 end), 0)`,
     })
     .from(attempts)
     .where(gte(attempts.attemptedAt, startOfTodayMalaysia));
@@ -297,8 +298,8 @@ export async function getAdminDashboardMetrics(): Promise<AdminDashboardDTO> {
       id: destinations.id,
       name: destinations.name,
       state: destinations.state,
-      attemptCount: sql<number>`count(distinct ${attempts.id})::int`,
-      stampCount: sql<number>`count(distinct ${passportStamps.userId})::int`,
+      attemptCount: sql<number>`count(distinct ${attempts.id})`,
+      stampCount: sql<number>`count(distinct ${passportStamps.userId})`,
     })
     .from(destinations)
     .leftJoin(attractions, eq(attractions.destinationId, destinations.id))
@@ -326,8 +327,8 @@ export async function getAdminDashboardMetrics(): Promise<AdminDashboardDTO> {
       difficulty: challenges.difficulty,
       attractionName: attractions.name,
       destinationName: destinations.name,
-      attemptsCount: sql<number>`count(${attempts.id})::int`,
-      correctCount: sql<number>`coalesce(sum(case when ${attempts.isCorrect} then 1 else 0 end), 0)::int`,
+      attemptsCount: sql<number>`count(${attempts.id})`,
+      correctCount: sql<number>`coalesce(sum(case when ${attempts.isCorrect} then 1 else 0 end), 0)`,
     })
     .from(challenges)
     .innerJoin(attractions, eq(challenges.attractionId, attractions.id))
@@ -342,7 +343,7 @@ export async function getAdminDashboardMetrics(): Promise<AdminDashboardDTO> {
     )
     .orderBy(
       asc(
-        sql`(coalesce(sum(case when ${attempts.isCorrect} then 1 else 0 end), 0)::float / count(${attempts.id})::float)`
+        sql`(coalesce(sum(case when ${attempts.isCorrect} then 1 else 0 end), 0) * 1.0 / count(${attempts.id}))`
       ),
       desc(sql`count(${attempts.id})`),
       asc(challenges.id)
@@ -366,11 +367,11 @@ export async function getAdminDashboardMetrics(): Promise<AdminDashboardDTO> {
     [{ hsCount }],
     [{ badgeCount }],
   ] = await Promise.all([
-    db.select({ destCount: sql<number>`count(*)::int` }).from(destinations),
-    db.select({ attrCount: sql<number>`count(*)::int` }).from(attractions),
-    db.select({ chCount: sql<number>`count(*)::int` }).from(challenges),
-    db.select({ hsCount: sql<number>`count(*)::int` }).from(hotspots),
-    db.select({ badgeCount: sql<number>`count(*)::int` }).from(badges),
+    db.select({ destCount: sql<number>`count(*)` }).from(destinations),
+    db.select({ attrCount: sql<number>`count(*)` }).from(attractions),
+    db.select({ chCount: sql<number>`count(*)` }).from(challenges),
+    db.select({ hsCount: sql<number>`count(*)` }).from(hotspots),
+    db.select({ badgeCount: sql<number>`count(*)` }).from(badges),
   ]);
 
   return {
@@ -408,9 +409,9 @@ export async function listAdminDestinations(): Promise<AdminDestinationDTO[]> {
       latitude: destinations.latitude,
       longitude: destinations.longitude,
       imageUrl: destinations.imageUrl,
-      attractionCount: sql<number>`count(distinct ${attractions.id})::int`,
-      challengeCount: sql<number>`count(distinct ${challenges.id})::int`,
-      stampCount: sql<number>`count(distinct ${passportStamps.userId})::int`,
+      attractionCount: sql<number>`count(distinct ${attractions.id})`,
+      challengeCount: sql<number>`count(distinct ${challenges.id})`,
+      stampCount: sql<number>`count(distinct ${passportStamps.userId})`,
     })
     .from(destinations)
     .leftJoin(attractions, eq(attractions.destinationId, destinations.id))
@@ -551,8 +552,8 @@ export async function listAdminAttractions(): Promise<AdminAttractionDTO[]> {
       funFact: attractions.funFact,
       panoramaUrl: attractions.panoramaUrl,
       sortOrder: attractions.sortOrder,
-      challengeCount: sql<number>`count(distinct ${challenges.id})::int`,
-      hotspotCount: sql<number>`count(distinct ${hotspots.id})::int`,
+      challengeCount: sql<number>`count(distinct ${challenges.id})`,
+      hotspotCount: sql<number>`count(distinct ${hotspots.id})`,
     })
     .from(attractions)
     .innerJoin(destinations, eq(attractions.destinationId, destinations.id))
@@ -802,8 +803,8 @@ export async function listAdminChallenges(): Promise<AdminChallengeDTO[]> {
       difficulty: challenges.difficulty,
       isAiGenerated: challenges.isAiGenerated,
       explanation: challenges.explanation,
-      attemptCount: sql<number>`count(${attempts.id})::int`,
-      correctCount: sql<number>`coalesce(sum(case when ${attempts.isCorrect} then 1 else 0 end), 0)::int`,
+      attemptCount: sql<number>`count(${attempts.id})`,
+      correctCount: sql<number>`coalesce(sum(case when ${attempts.isCorrect} then 1 else 0 end), 0)`,
     })
     .from(challenges)
     .innerJoin(attractions, eq(challenges.attractionId, attractions.id))
@@ -855,7 +856,7 @@ export async function createAdminChallenge(
   await ensureDatabaseSeeded();
   const parsed = await parseChallengePayload(raw);
 
-  const createdId = await db.transaction(async (tx) => {
+  const createdId = await runAtomic(async (tx) => {
     const [inserted] = await tx
       .insert(challenges)
       .values({
@@ -871,13 +872,20 @@ export async function createAdminChallenge(
       })
       .returning({ id: challenges.id });
 
-    await tx.insert(challengeOptions).values(
-      parsed.options.map((opt) => ({
-        challengeId: inserted.id,
-        optionText: opt.optionText,
-        isCorrect: opt.isCorrect,
-      }))
-    );
+    try {
+      await tx.insert(challengeOptions).values(
+        parsed.options.map((opt) => ({
+          challengeId: inserted.id,
+          optionText: opt.optionText,
+          isCorrect: opt.isCorrect,
+        }))
+      );
+    } catch (err) {
+      // No transactions on D1: remove the half-created challenge so no
+      // question is ever left without answer options.
+      await tx.delete(challenges).where(eq(challenges.id, inserted.id));
+      throw err;
+    }
 
     return inserted.id;
   });
@@ -904,7 +912,7 @@ export async function updateAdminChallenge(
 
   const parsed = await parseChallengePayload(raw);
 
-  await db.transaction(async (tx) => {
+  await runAtomic(async (tx) => {
     await tx
       .update(challenges)
       .set({
@@ -998,7 +1006,7 @@ export async function listAdminHotspots(): Promise<AdminHotspotDTO[]> {
       pitch: hotspots.pitch,
       yaw: hotspots.yaw,
       sortOrder: hotspots.sortOrder,
-      foundCount: sql<number>`count(${userHotspotFinds.userId})::int`,
+      foundCount: sql<number>`count(${userHotspotFinds.userId})`,
     })
     .from(hotspots)
     .innerJoin(attractions, eq(hotspots.attractionId, attractions.id))
@@ -1134,7 +1142,7 @@ export async function listAdminBadges(): Promise<AdminBadgeDTO[]> {
       icon: badges.icon,
       ruleType: badges.ruleType,
       ruleValue: badges.ruleValue,
-      earnedCount: sql<number>`count(${userBadges.userId})::int`,
+      earnedCount: sql<number>`count(${userBadges.userId})`,
     })
     .from(badges)
     .leftJoin(userBadges, eq(userBadges.badgeId, badges.id))
@@ -1422,7 +1430,7 @@ export async function updateAdminUser(
     throw new Error('Target role not found.');
   }
 
-  await db.transaction(async (tx) => {
+  await runAtomic(async (tx) => {
     await tx
       .update(users)
       .set({

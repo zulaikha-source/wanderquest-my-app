@@ -1,9 +1,10 @@
-import { and, asc, eq, inArray, sql } from 'drizzle-orm';
+import { and, asc, eq, gte, inArray, sql } from 'drizzle-orm';
 import { db } from '../../src/db/index.ts';
 import { shopItems, userItems, users } from '../../src/db/schema.ts';
 import { DEFAULT_FREE_COVER_NAME, ensureDatabaseSeeded } from '../db/seed.ts';
 import { AuthValidationError } from './authService.ts';
 import { getMalaysiaDateKey } from './progressionHelpers.ts';
+import { runAtomic } from '../db/atomic.ts';
 
 export type ShopCategory = 'hat' | 'outfit' | 'sticker' | 'cover';
 
@@ -348,13 +349,12 @@ export async function purchaseShopItem(input: {
 }> {
   await ensureDatabaseSeeded();
 
-  return db.transaction(async (tx) => {
+  return runAtomic(async (tx) => {
     // Lock user row to prevent concurrent double-spends or duplicate purchases
     const [lockedUser] = await tx
       .select({ id: users.id, coins: users.coins })
       .from(users)
-      .where(eq(users.id, input.userId))
-      .for('update');
+      .where(eq(users.id, input.userId));
 
     if (!lockedUser) {
       throw new AuthValidationError('User account not found.', 404);
@@ -398,29 +398,54 @@ export async function purchaseShopItem(input: {
     const wasDeal = item.id === dealItemId && item.price > 0;
     const authoritativePrice = wasDeal ? computeDealPrice(item.price) : item.price;
 
-    if (lockedUser.coins < authoritativePrice) {
-      const coinsNeeded = authoritativePrice - lockedUser.coins;
+    const insufficient = (currentCoins: number) => {
+      const coinsNeeded = Math.max(1, authoritativePrice - currentCoins);
       const noun = coinsNeeded === 1 ? 'coin' : 'coins';
-      throw new ShopActionError(
+      return new ShopActionError(
         `You need ${coinsNeeded} more ${noun}. Finish a destination to earn more!`,
         400,
         'INSUFFICIENT_COINS',
         coinsNeeded
       );
+    };
+
+    if (lockedUser.coins < authoritativePrice) {
+      throw insufficient(lockedUser.coins);
     }
 
-    const newCoins = lockedUser.coins - authoritativePrice;
+    // 1) Claim the item. The (user_id, item_id) PRIMARY KEY means a double-click
+    //    or a replayed request can only ever create ONE ownership row.
+    const claimed = await tx
+      .insert(userItems)
+      .values({ userId: input.userId, itemId: item.id, equipped: false })
+      .onConflictDoNothing()
+      .returning({ itemId: userItems.itemId });
+    if (claimed.length === 0) {
+      throw new ShopActionError('You already own this item!', 409, 'ALREADY_OWNED');
+    }
 
-    await tx
+    // 2) Pay in a single conditional statement: coins can never go negative and
+    //    two purchases racing each other cannot both spend the same coins.
+    const [paid] = await tx
       .update(users)
-      .set({ coins: newCoins })
-      .where(eq(users.id, input.userId));
+      .set({ coins: sql`${users.coins} - ${authoritativePrice}` })
+      .where(and(eq(users.id, input.userId), gte(users.coins, authoritativePrice)))
+      .returning({ coins: users.coins });
 
-    await tx.insert(userItems).values({
-      userId: input.userId,
-      itemId: item.id,
-      equipped: false,
-    });
+    if (!paid) {
+      // Not enough coins after all: undo the claim so the item stays buyable.
+      await tx
+        .delete(userItems)
+        .where(and(eq(userItems.userId, input.userId), eq(userItems.itemId, item.id)));
+      const [fresh] = await tx
+        .select({ coins: users.coins })
+        .from(users)
+        .where(eq(users.id, input.userId))
+        .limit(1);
+      throw insufficient(fresh?.coins ?? 0);
+    }
+
+    const newCoins = paid.coins;
 
     const equippedRows = await tx
       .select({ category: shopItems.category, icon: shopItems.icon })
@@ -467,7 +492,7 @@ export async function equipShopItem(input: {
 }> {
   await ensureDatabaseSeeded();
 
-  return db.transaction(async (tx) => {
+  return runAtomic(async (tx) => {
     const [owned] = await tx
       .select({
         itemId: userItems.itemId,
@@ -561,7 +586,7 @@ export async function listAdminShopItems(): Promise<AdminShopItemDTO[]> {
       icon: shopItems.icon,
       description: shopItems.description,
       isActive: shopItems.isActive,
-      ownedCount: sql<number>`count(${userItems.userId})::int`,
+      ownedCount: sql<number>`count(${userItems.userId})`,
     })
     .from(shopItems)
     .leftJoin(userItems, eq(shopItems.id, userItems.itemId))
@@ -640,7 +665,7 @@ export async function updateAdminShopItem(
     .returning();
 
   const [{ ownedCount }] = await db
-    .select({ ownedCount: sql<number>`count(*)::int` })
+    .select({ ownedCount: sql<number>`count(*)` })
     .from(userItems)
     .where(eq(userItems.itemId, id));
 

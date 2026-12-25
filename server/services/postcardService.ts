@@ -11,6 +11,7 @@ import { ensureDatabaseSeeded } from '../db/seed.ts';
 import { AuthValidationError } from './authService.ts';
 import { FLASH_MODEL, GeminiConfigError, getGeminiClient } from './geminiClient.ts';
 import { getMalaysiaDateKey } from './progressionHelpers.ts';
+import { runAtomic } from '../db/atomic.ts';
 
 export const DAILY_POSTCARD_LIMIT = 3;
 const IMAGE_MODEL = 'gemini-3.1-flash-lite-image';
@@ -128,7 +129,7 @@ export async function getPostcardsForUser(
 
   const [{ usedToday }] = await db
     .select({
-      usedToday: sql<number>`count(*)::int`,
+      usedToday: sql<number>`count(*)`,
     })
     .from(postcards)
     .where(and(eq(postcards.userId, userId), eq(postcards.createdDateKey, dateKey)));
@@ -200,7 +201,7 @@ export async function generatePostcardForUser(
 
   const dateKey = getMalaysiaDateKey();
   const [{ usedBefore }] = await db
-    .select({ usedBefore: sql<number>`count(*)::int` })
+    .select({ usedBefore: sql<number>`count(*)` })
     .from(postcards)
     .where(and(eq(postcards.userId, userId), eq(postcards.createdDateKey, dateKey)));
 
@@ -276,15 +277,14 @@ export async function generatePostcardForUser(
   }
 
   // 3. Re-verify daily limit atomically in a transaction before saving
-  const saved = await db.transaction(async (tx) => {
+  const saved = await runAtomic(async (tx) => {
     await tx
       .select({ id: users.id })
       .from(users)
-      .where(eq(users.id, userId))
-      .for('update');
+      .where(eq(users.id, userId));
 
     const [{ countNow }] = await tx
-      .select({ countNow: sql<number>`count(*)::int` })
+      .select({ countNow: sql<number>`count(*)` })
       .from(postcards)
       .where(and(eq(postcards.userId, userId), eq(postcards.createdDateKey, dateKey)));
 

@@ -1,11 +1,12 @@
-import { and, desc, eq } from 'drizzle-orm';
+import { and, desc, eq, isNull } from 'drizzle-orm';
 import { db } from '../../src/db/index.ts';
 import { makanMatchRuns, users } from '../../src/db/schema.ts';
 import { computeLevelFromXp, getLevelTitle } from '../../src/utils/levelProgress.ts';
 import { ensureDatabaseSeeded } from '../db/seed.ts';
 import { AuthValidationError } from './authService.ts';
 import type { EarnedBadgeDTO } from './gameService.ts';
-import { awardQualifiedBadgesTx, computeCoinsEarned } from './progressionHelpers.ts';
+import { applyPointsReward, awardQualifiedBadgesTx } from './progressionHelpers.ts';
+import { runAtomic } from '../db/atomic.ts';
 
 export const MAKAN_MATCH_TIME_LIMIT_SEC = 60;
 const POINTS_PER_CORRECT_DISH = 15;
@@ -223,7 +224,7 @@ export async function submitMakanMatchRun(input: {
     }
   }
 
-  return db.transaction(async (tx) => {
+  return runAtomic(async (tx) => {
     const [lockedUser] = await tx
       .select({
         id: users.id,
@@ -234,8 +235,7 @@ export async function submitMakanMatchRun(input: {
         makanMatchBestScore: users.makanMatchBestScore,
       })
       .from(users)
-      .where(eq(users.id, input.userId))
-      .for('update');
+      .where(eq(users.id, input.userId));
 
     if (!lockedUser) {
       throw new AuthValidationError('User account not found.', 404);
@@ -249,8 +249,7 @@ export async function submitMakanMatchRun(input: {
           eq(makanMatchRuns.id, input.runId),
           eq(makanMatchRuns.userId, input.userId)
         )
-      )
-      .for('update');
+      );
 
     if (!runRow) {
       throw new AuthValidationError('Makan Match round not found.', 404);
@@ -290,7 +289,9 @@ export async function submitMakanMatchRun(input: {
     const speedBonus = correctCount === CANONICAL_DISHES.length ? timeRemainingSec : 0;
     const score = correctCount * POINTS_PER_CORRECT_DISH + speedBonus;
 
-    await tx
+    // Claim the round atomically: only the first submission can flip
+    // submitted_at from NULL, so a round can never be scored twice.
+    const claimedRun = await tx
       .update(makanMatchRuns)
       .set({
         submittedAt: now,
@@ -298,36 +299,61 @@ export async function submitMakanMatchRun(input: {
         correctCount,
         timeRemainingSec,
       })
-      .where(eq(makanMatchRuns.id, runRow.id));
+      .where(and(eq(makanMatchRuns.id, runRow.id), isNull(makanMatchRuns.submittedAt)))
+      .returning({ id: makanMatchRuns.id });
+
+    if (claimedRun.length === 0) {
+      throw new AuthValidationError('This Makan Match round has already been scored.', 409);
+    }
 
     const previousBest = lockedUser.makanMatchBestScore;
-    const isNewBest = score > previousBest;
-    const personalBest = Math.max(previousBest, score);
+    let isNewBest = score > previousBest;
+    let personalBest = Math.max(previousBest, score);
 
-    // Award WanderQuest points & XP only for personal-best improvement (capped by max score 150)
-    const pointsAwarded = isNewBest ? score - previousBest : 0;
+    // Award WanderQuest points & XP only for personal-best improvement (capped by max score 150).
+    // Compare-and-swap on the stored best score, so two rounds finishing at the
+    // same moment cannot both claim the same improvement.
+    let pointsAwarded = 0;
+    if (isNewBest) {
+      const swapped = await tx
+        .update(users)
+        .set({ makanMatchBestScore: score })
+        .where(and(eq(users.id, input.userId), eq(users.makanMatchBestScore, previousBest)))
+        .returning({ id: users.id });
+      if (swapped.length > 0) {
+        pointsAwarded = score - previousBest;
+      } else {
+        const [fresh] = await tx
+          .select({ best: users.makanMatchBestScore })
+          .from(users)
+          .where(eq(users.id, input.userId))
+          .limit(1);
+        personalBest = Math.max(fresh?.best ?? previousBest, score);
+        isNewBest = false;
+      }
+    }
     const xpAwarded = pointsAwarded;
 
-    const previousLevel = computeLevelFromXp(lockedUser.xp);
-    const newTotalPoints = lockedUser.totalPoints + pointsAwarded;
-    const coinsEarned = computeCoinsEarned(lockedUser.totalPoints, pointsAwarded);
-    const newCoins = lockedUser.coins + coinsEarned;
-    const newXp = lockedUser.xp + xpAwarded;
-    const newLevel = computeLevelFromXp(newXp);
+    let newTotalPoints = lockedUser.totalPoints;
+    let newCoins = lockedUser.coins;
+    let newXp = lockedUser.xp;
+    let coinsEarned = 0;
+    let newLevel = computeLevelFromXp(lockedUser.xp);
+    let leveledUp = false;
+    if (pointsAwarded > 0) {
+      const reward = await applyPointsReward(tx, input.userId, pointsAwarded, {
+        extra: { lastActiveDate: now },
+      });
+      newTotalPoints = reward.totalPoints;
+      newCoins = reward.coins;
+      newXp = reward.xp;
+      coinsEarned = reward.coinsEarned;
+      newLevel = reward.level;
+      leveledUp = reward.leveledUp;
+    } else {
+      await tx.update(users).set({ lastActiveDate: now }).where(eq(users.id, input.userId));
+    }
     const levelTitle = getLevelTitle(newLevel);
-    const leveledUp = newLevel > previousLevel;
-
-    await tx
-      .update(users)
-      .set({
-        totalPoints: newTotalPoints,
-        coins: newCoins,
-        xp: newXp,
-        level: newLevel,
-        makanMatchBestScore: personalBest,
-        lastActiveDate: now,
-      })
-      .where(eq(users.id, input.userId));
 
     const newlyEarnedBadges =
       pointsAwarded > 0

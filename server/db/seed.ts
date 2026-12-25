@@ -1,7 +1,8 @@
 import bcrypt from 'bcryptjs';
 import { and, eq, isNull, sql } from 'drizzle-orm';
-import { db } from '../../src/db/index.ts';
+import { db, getDbDriver, prepareDatabase } from '../../src/db/index.ts';
 import {
+  appMeta,
   attractions,
   badges,
   challengeOptions,
@@ -14,6 +15,7 @@ import {
   userItems,
   users,
 } from '../../src/db/schema.ts';
+import { runAtomic, type Tx } from './atomic.ts';
 
 const BCRYPT_COST = 12;
 
@@ -45,7 +47,7 @@ function readSeedPassword(envKey: 'SEED_ADMIN_PASSWORD' | 'SEED_EXPLORER_PASSWOR
  * (a) RESET_SEED_PASSWORDS=true, or (b) it still uses an old public default.
  */
 async function ensureSeededAccount(
-  tx: Parameters<Parameters<typeof db.transaction>[0]>[0],
+  tx: Tx,
   account: {
     username: string;
     email: string;
@@ -2202,8 +2204,12 @@ const SHOP_ITEM_SEEDS: Array<{
 
 let seedPromise: Promise<void> | null = null;
 
+// Bump when seeded content changes so existing databases receive the update.
+const SEED_VERSION = '2026-12-22.d1-1';
+
 async function runSeed(): Promise<void> {
-  await db.transaction(async (tx) => {
+  await prepareDatabase();
+  await runAtomic(async (tx) => {
     // 1. Roles ('user', 'admin')
     await tx
       .insert(roles)
@@ -2218,11 +2224,40 @@ async function runSeed(): Promise<void> {
     }
 
     // 2. Seeded accounts ('admin' and 'explorer')
+    await ensureSeededAccounts(tx, userRole.id, adminRole.id);
+
+    // Fast path: content for this SEED_VERSION was already written. On D1 every
+    // query is an HTTPS round trip, so skipping ~450 idempotent queries keeps
+    // server start-up quick after the first run.
+    const [seedMeta] = await tx
+      .select({ value: appMeta.value })
+      .from(appMeta)
+      .where(eq(appMeta.key, 'seed_version'))
+      .limit(1);
+    if (seedMeta?.value === SEED_VERSION) {
+      return;
+    }
+    console.info(
+      `[seed] Writing WanderQuest content (version ${SEED_VERSION})` +
+        (getDbDriver() === 'd1' ? ' to Cloudflare D1. First run can take 1-2 minutes...' : '...')
+    );
+
+    await runContentSeed(tx);
+
+    await tx
+      .insert(appMeta)
+      .values({ key: 'seed_version', value: SEED_VERSION })
+      .onConflictDoUpdate({ target: appMeta.key, set: { value: SEED_VERSION } });
+    console.info('[seed] Done.');
+  });
+}
+
+async function ensureSeededAccounts(tx: Tx, userRoleId: number, adminRoleId: number) {
     await ensureSeededAccount(tx, {
       username: SEEDED_ADMIN_USERNAME,
       email: 'admin@wanderquest.my',
       displayName: 'Kancil Warden',
-      roleId: adminRole.id,
+      roleId: adminRoleId,
       envKey: 'SEED_ADMIN_PASSWORD',
     });
 
@@ -2230,10 +2265,12 @@ async function runSeed(): Promise<void> {
       username: SEEDED_EXPLORER_USERNAME,
       email: 'explorer@wanderquest.my',
       displayName: 'Aina Explorer',
-      roleId: userRole.id,
+      roleId: userRoleId,
       envKey: 'SEED_EXPLORER_PASSWORD',
     });
+}
 
+async function runContentSeed(tx: Tx): Promise<void> {
     // 3. Seeded Malaysian destinations, 3 attractions each, and attraction challenges + options
     for (const destSeed of DESTINATION_SEEDS) {
       await tx
@@ -2258,7 +2295,7 @@ async function runSeed(): Promise<void> {
       if (!destRow) continue;
 
       const [{ count }] = await tx
-        .select({ count: sql<number>`count(*)::int` })
+        .select({ count: sql<number>`count(*)` })
         .from(attractions)
         .where(eq(attractions.destinationId, destRow.id));
 
@@ -2330,7 +2367,7 @@ async function runSeed(): Promise<void> {
         if (!attrRow) continue;
 
         const [{ challengeCount }] = await tx
-          .select({ challengeCount: sql<number>`count(*)::int` })
+          .select({ challengeCount: sql<number>`count(*)` })
           .from(challenges)
           .where(eq(challenges.attractionId, attrRow.id));
 
@@ -2379,7 +2416,7 @@ async function runSeed(): Promise<void> {
 
         // Seed 3 hidden panorama hotspots idempotently per attraction
         const [{ hotspotCount }] = await tx
-          .select({ hotspotCount: sql<number>`count(*)::int` })
+          .select({ hotspotCount: sql<number>`count(*)` })
           .from(hotspots)
           .where(eq(hotspots.attractionId, attrRow.id));
 
@@ -2491,7 +2528,6 @@ async function runSeed(): Promise<void> {
         }
       }
     }
-  });
 }
 
 // Fixes for facts in earlier seed versions. Each update only runs when the row
@@ -2534,7 +2570,7 @@ const CONTENT_CORRECTIONS: Array<{
 ];
 
 async function applyContentCorrections(
-  tx: Parameters<Parameters<typeof db.transaction>[0]>[0]
+  tx: Tx
 ): Promise<void> {
   for (const fix of CONTENT_CORRECTIONS) {
     if (fix.table === 'attractions.funFact') {

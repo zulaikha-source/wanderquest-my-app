@@ -20,7 +20,7 @@
 
 ### Prerequisites
 - **Node.js 22+** and **npm**
-- **PostgreSQL / Cloud SQL** instance (provisioned in `asia-southeast1` or local PostgreSQL)
+- **Database**: a **Cloudflare D1** (SQLite) database for the shared/cloud setup, or nothing at all for local development (a SQLite file `local.db` is created automatically)
 - **Gemini API key** (`GEMINI_API_KEY`) for Kancil chat/TTS, bonus rounds, admin challenge drafting, story chapters, postcard generation, and real-trip planning
 
 ### Environment Configuration
@@ -30,12 +30,11 @@ Copy `.env.example` to `.env` and populate the required values (never commit `.e
 GEMINI_API_KEY="your-server-side-gemini-api-key"
 APP_URL="http://localhost:3000"
 
-SQL_HOST="127.0.0.1"
-SQL_DB_NAME="postgres"
-SQL_USER="postgres"
-SQL_PASSWORD="your-database-password"
-SQL_ADMIN_USER="postgres"
-SQL_ADMIN_PASSWORD="your-database-admin-password"
+# "d1" = Cloudflare D1 in the cloud, "local" = SQLite file local.db
+DB_DRIVER="d1"
+CLOUDFLARE_ACCOUNT_ID="your-cloudflare-account-id"
+CLOUDFLARE_D1_DATABASE_ID="your-d1-database-id"
+CLOUDFLARE_D1_TOKEN="api-token-with-D1-edit-permission"
 
 # Required: passwords for the seeded 'admin' and 'explorer' accounts (no built-in defaults).
 # Quote them, especially if they contain #.
@@ -51,11 +50,11 @@ RESET_SEED_PASSWORDS=""
    ```bash
    npm install
    ```
-2. **Push database schema** (if starting from a fresh database):
+2. **Create the tables** with Drizzle ORM (first time, and whenever `src/db/schema.ts` changes):
    ```bash
    npx drizzle-kit push --config=src/db/drizzle.config.ts
    ```
-3. **Start the development server** (automatically seeds destinations, attractions, challenges, hotspots, badges, and starter accounts on startup):
+3. **Start the development server** (automatically seeds destinations, attractions, challenges, hotspots, badges, shop items and starter accounts on the first start; on D1 the first start takes about 1-2 minutes):
    ```bash
    npm run dev
    ```
@@ -70,7 +69,7 @@ RESET_SEED_PASSWORDS=""
 
 ## Architecture
 
-WanderQuest MY uses a **React + TypeScript + Tailwind CSS** client served alongside an **Express + Drizzle ORM + PostgreSQL** backend on a single origin (port 3000):
+WanderQuest MY uses a **React + TypeScript + Tailwind CSS** client served alongside an **Express + Drizzle ORM + SQLite (Cloudflare D1)** backend on a single origin (port 3000):
 
 - **Frontend (`/src`)**
   - **Entry & Routing**: React 19 + Vite SPA (`src/App.tsx`) managing authenticated explorer views (`Map`, `Destination`, `Makan Match`, `Storybook`, `Passport`, `Kedai Kancil` shop, `Leaderboard`, `Admin Panel`) and the public explorer/auth landing flow.
@@ -85,7 +84,7 @@ WanderQuest MY uses a **React + TypeScript + Tailwind CSS** client served alongs
     - `kancilService.ts`, `storyService.ts`, `postcardService.ts`, `tripPlannerService.ts`
     - `adminService.ts`, `adminAiService.ts`, `geminiClient.ts`
 - **Database Schema (`/src/db`)**
-  - `src/db/schema.ts` defines the Drizzle PostgreSQL schema; `src/db/index.ts` configures the `pg` connection pool.
+  - `src/db/schema.ts` defines the Drizzle SQLite schema (19 tables); `src/db/index.ts` connects Drizzle either to **Cloudflare D1** over its HTTPS API (`drizzle-orm/sqlite-proxy`) or to a local SQLite file (`drizzle-orm/libsql`), selected by `DB_DRIVER`.
 
 ---
 
@@ -136,7 +135,7 @@ Defined in `src/db/schema.ts`:
 ### Core Game Loop, Mini-Games & Progression (`/api`)
 | Method | Path | Auth | Description |
 | :--- | :--- | :--- | :--- |
-| `POST` | `/api/challenges/:id/answer` | Auth | Validates option ownership, evaluates correctness inside a DB transaction, awards points once (+ combo x2 / XP / level / streak / stamp / badges). |
+| `POST` | `/api/challenges/:id/answer` | Auth | Validates option ownership, evaluates correctness server-side, awards points once (enforced by a unique index) (+ combo x2 / XP / level / streak / stamp / badges). |
 | `POST` | `/api/attractions/:id/bonus-round` | Auth | Generates 3 adaptive-difficulty Gemini bonus questions (max 5/hour/user). |
 | `POST` | `/api/hotspots/:id/find` | Auth | Records a found panorama hotspot and awards +15 pts when all 3 in an attraction are found. |
 | `GET` | `/api/makan-match` | Auth | Returns dishes, Malaysian states, and user's personal best score. |
@@ -146,7 +145,7 @@ Defined in `src/db/schema.ts`:
 | `PATCH` | `/api/passport/profile` | Auth | Updates player's `displayName` after validation. |
 | `GET` | `/api/leaderboard` | Auth | Returns top 20 players by points plus the current user's rank (admin accounts are not ranked). |
 | `GET` | `/api/shop/items` | Auth | Kedai Kancil catalogue with the player's coins, owned/equipped flags and the daily deal. |
-| `POST` | `/api/shop/buy` | Auth | Buys an item; the price is always looked up on the server and coins are deducted in a transaction. |
+| `POST` | `/api/shop/buy` | Auth | Buys an item; the price is always looked up on the server; ownership is claimed via the primary key and coins are deducted with a single conditional `UPDATE ... WHERE coins >= price`. |
 | `POST` | `/api/shop/equip` | Auth | Equips/unequips an owned hat, outfit, sticker or passport cover. |
 
 ### Kancil AI Tour Guide (`/api/kancil`)
@@ -184,18 +183,19 @@ Defined in `src/db/schema.ts`:
 
 - **Authentication & Sessions**:
   - Passwords hashed with `bcryptjs` (cost factor 12) and validated for length/character complexity on registration.
-  - Cryptographically random 256-bit (`crypto.randomBytes(32)`) session tokens stored in PostgreSQL (`sessions`), never JWTs in `localStorage`.
+  - Cryptographically random 256-bit (`crypto.randomBytes(32)`) session tokens stored in the database (`sessions` table), never JWTs in `localStorage`.
   - Session cookies set with `HttpOnly`, `Secure`, `SameSite=None`, and `Partitioned` over HTTPS (so both production and cross-site preview iframes work securely), falling back to `HttpOnly; SameSite=Lax` on plain HTTP local dev.
   - Session IDs are rotated on login/registration, expire after 30 minutes of inactivity (sliding window), and are revoked immediately on logout, admin role change, or seeded-password rotation.
   - Seeded `admin`/`explorer` accounts have no hard-coded passwords: they are created only from the `SEED_ADMIN_PASSWORD` / `SEED_EXPLORER_PASSWORD` secrets, and accounts still on an old public default are rotated automatically on startup.
 - **Role-Based Access Control (RBAC)**:
   - `requireAuth` + `requireRole('admin')` applied globally to `/api/admin/*`.
   - Admins cannot change their own role or delete their own account (`403`).
-  - Role checks are always resolved from PostgreSQL (`users` joined with `roles`), never trusted from client payloads.
-- **Server-Side Scoring & Transactional Integrity**:
+  - Role checks are always resolved from the database (`users` joined with `roles`), never trusted from client payloads.
+- **Server-Side Scoring & Data Integrity (without transactions)**:
+  - Cloudflare D1's HTTP API has no interactive transactions, so every rule is enforced by the database itself: a partial UNIQUE index allows only one correct attempt per player per challenge; primary keys stop duplicate stamps, items, hidden-object finds and hunt completions; conditional single-statement updates stop double-spending (`coins >= price`), double-scoring Makan Match rounds (`submitted_at IS NULL`) and double daily bonuses; rewards use relative increments (`total_points = total_points + n`) so concurrent requests cannot lose updates. These are covered by concurrency tests (10 identical requests at once).
   - `isCorrect` / `is_correct` is never transmitted to the browser on destination or bonus-round payloads.
   - Answer options are shuffled per player (stable across reloads), so the correct answer's position cannot be guessed.
-  - Challenge submissions verify option ownership, lock the challenge attempt flow inside a Drizzle DB transaction (`db.transaction`), and award points strictly on the first solve.
+  - Challenge submissions verify option ownership and award points strictly on the first solve.
   - Hint point deductions (`-5`, floored at `0`), hotspot completion bonuses (`+15`), Makan Match timers/scores, passport stamps, and badge awards are computed exclusively server-side.
 - **SQL Injection & Input Validation**:
   - Every database query uses Drizzle ORM query builders or parameterized queries (no dynamic string interpolation or `sql.raw`).
@@ -207,14 +207,14 @@ Defined in `src/db/schema.ts`:
   - Helmet configures security headers and a Content Security Policy (`object-src 'none'`, `base-uri 'self'`, constrained `frame-ancestors`).
   - `verifySameOriginCsrf` rejects cross-origin `POST`/`PUT`/`PATCH`/`DELETE` requests to `/api` (`403`), paired with `HttpOnly` / `Partitioned` session cookies.
 - **Secret Isolation & AI Safety**:
-  - `GEMINI_API_KEY` and Cloud SQL credentials exist strictly on the server and never appear in `src/`, Vite client configs, or API responses.
+  - `GEMINI_API_KEY` and Cloudflare D1 credentials exist strictly on the server and never appear in `src/`, Vite client configs, or API responses.
   - Kancil enforces a 300-character limit, per-user rate limiting (20/10 min), prompt-injection/spoiler phrase interception, ownership checks on AI bonus hints, and output filtering to prevent leaking correct answers.
 
 ---
 
 ## How to Run the Tests
 
-An automated **Supertest** security and integration test suite is located at `tests/security.test.ts` and runs directly against the Express app (`server/app.ts`) and Cloud SQL database (cleaning up any test accounts afterward).
+An automated **Supertest** security and integration test suite is located at `tests/security.test.ts` and runs directly against the Express app (`server/app.ts`) and the configured database (D1 or local SQLite) (cleaning up any test accounts afterward).
 
 Run the test suite:
 
