@@ -176,7 +176,7 @@ export const AdminBadgesTab: React.FC<AdminBadgesTabProps> = ({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search badges..."
               aria-label="Search badges"
-              className="w-full rounded-xl border-2 border-[#1d2433] bg-white pl-9 pr-3 py-1.5 text-sm font-bold text-[#1d2433]"
+              className="w-full rounded-xl border border-[#1d2433]/15 bg-white pl-9 pr-3 py-1.5 text-sm font-bold text-[#1d2433]"
             />
           </div>
 
@@ -205,7 +205,7 @@ export const AdminBadgesTab: React.FC<AdminBadgesTabProps> = ({
                 type="button"
                 onClick={() => setShowForm(false)}
                 aria-label="Close badge form"
-                className="w-8 h-8 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -220,7 +220,7 @@ export const AdminBadgesTab: React.FC<AdminBadgesTabProps> = ({
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                   placeholder="e.g. Borneo Voyager"
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
                 />
               </label>
 
@@ -234,7 +234,7 @@ export const AdminBadgesTab: React.FC<AdminBadgesTabProps> = ({
                       ruleType: e.target.value as BadgeRuleType,
                     }))
                   }
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
                 >
                   <option value="points">Total Points</option>
                   <option value="stamps">Passport Stamps</option>
@@ -253,7 +253,7 @@ export const AdminBadgesTab: React.FC<AdminBadgesTabProps> = ({
                   max={100000}
                   value={form.ruleValue}
                   onChange={(e) => setForm((f) => ({ ...f, ruleValue: e.target.value }))}
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433] tabular-nums"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433] tabular-nums"
                 />
               </label>
             </div>
@@ -270,9 +270,9 @@ export const AdminBadgesTab: React.FC<AdminBadgesTabProps> = ({
                       key={opt.key}
                       type="button"
                       onClick={() => setForm((f) => ({ ...f, icon: opt.key }))}
-                      className={`inline-flex items-center gap-2 rounded-2xl border-2 border-[#1d2433] px-3 py-2 text-xs font-extrabold cursor-pointer transition-transform ${
+                      className={`inline-flex items-center gap-2 rounded-2xl border border-[#1d2433]/15 px-3 py-2 text-xs font-extrabold cursor-pointer transition-transform ${
                         selected
-                          ? 'bg-[#e8a317] shadow-[0_3px_0_#1d2433] -translate-y-0.5'
+                          ? 'bg-[#e8a317] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] -translate-y-0.5'
                           : 'bg-white hover:bg-[#fff9ec]'
                       }`}
                     >
@@ -294,7 +294,7 @@ export const AdminBadgesTab: React.FC<AdminBadgesTabProps> = ({
                   setForm((f) => ({ ...f, description: e.target.value }))
                 }
                 placeholder="Explain how explorers unlock this badge..."
-                className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-semibold text-[#1d2433]"
+                className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-semibold text-[#1d2433]"
               />
             </label>
 
@@ -350,7 +350,7 @@ export const AdminBadgesTab: React.FC<AdminBadgesTabProps> = ({
                     <td className="py-3 px-3">
                       <div className="flex items-center gap-3">
                         <div
-                          className="w-10 h-10 rounded-2xl border-2 border-[#1d2433] flex items-center justify-center shrink-0"
+                          className="w-10 h-10 rounded-2xl border border-[#1d2433]/15 flex items-center justify-center shrink-0"
                           style={{ backgroundColor: getBadgeAccentColor(badge.icon) }}
                         >
                           {getBadgeIconNode(badge.icon, 'w-5 h-5')}
@@ -379,7 +379,7 @@ export const AdminBadgesTab: React.FC<AdminBadgesTabProps> = ({
                           title="Edit badge"
                           aria-label={`Edit ${badge.name}`}
                           onClick={() => openEdit(badge)}
-                          className="p-2 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#8fd3f4]/40 cursor-pointer"
+                          className="p-2 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#8fd3f4]/40 cursor-pointer"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                         </button>
@@ -391,7 +391,7 @@ export const AdminBadgesTab: React.FC<AdminBadgesTabProps> = ({
                             setDeleteError(null);
                             setDeleteTarget(badge);
                           }}
-                          className="p-2 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#e2552d]/20 cursor-pointer"
+                          className="p-2 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#e2552d]/20 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5 text-[#e2552d]" />
                         </button>

@@ -202,7 +202,7 @@ export default function App() {
         <main className="flex-1 min-w-0 w-full pt-3 scroll-mt-24">
           {!authChecked ? (
             <div className="flex items-center justify-center py-24">
-              <div className="rounded-3xl border-[2.5px] border-[#1d2433] bg-[#fbf4e4] px-6 py-4 shadow-[0_4px_0_#1d2433] font-display font-bold text-lg">
+              <div className="rounded-3xl border border-[#1d2433]/15 bg-[#fbf4e4] px-6 py-4 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] font-display font-bold text-lg">
                 Checking your travel passport...
               </div>
             </div>
@@ -315,14 +315,14 @@ export default function App() {
                       });
                     }
                   }}
-                  onErrorToast={(title, msg) => pushToast(title, msg, 'sunset')}
+                  onErrorToast={handleMapErrorToast}
                 />
               )}
 
               {activePage === 'storybook' && user && (
                 <StorybookPage
                   onGoToMap={() => setActivePage('map')}
-                  onToast={(title, msg, tone) => pushToast(title, msg, tone)}
+                  onToast={pushToast}
                 />
               )}
 

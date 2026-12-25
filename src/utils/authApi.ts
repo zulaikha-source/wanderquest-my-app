@@ -79,6 +79,15 @@ export interface AttractionHuntCompletionDTO {
   firstCompletedAt: string;
 }
 
+export interface AttractionVisitInfoDTO {
+  openingHours: string | null;
+  entryFee: string | null;
+  gettingThere: string | null;
+  bestTime: string | null;
+  officialUrl: string | null;
+  checkedAt: string | null;
+}
+
 export interface DestinationAttractionDTO {
   id: number;
   name: string;
@@ -86,6 +95,7 @@ export interface DestinationAttractionDTO {
   funFact: string;
   panoramaUrl: string | null;
   sortOrder: number;
+  visitInfo?: AttractionVisitInfoDTO | null;
   huntCompletion?: AttractionHuntCompletionDTO | null;
   hotspots: AttractionHotspotDTO[];
   challenges: Array<{

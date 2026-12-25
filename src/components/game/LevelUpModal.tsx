@@ -56,17 +56,17 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
         ))}
       </div>
 
-      <div className="relative z-10 w-full max-w-md rounded-[30px] border-[3px] border-[#1d2433] paper-grain p-6 sm:p-7 shadow-[0_10px_0_#1d2433] text-center space-y-4">
+      <div className="relative z-10 w-full max-w-md rounded-[30px] border border-[#1d2433]/15 paper-grain p-6 sm:p-7 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] text-center space-y-4">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close level up celebration"
-          className="absolute top-4 right-4 w-9 h-9 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] flex items-center justify-center hover:bg-[#f2e8cf] cursor-pointer"
+          className="absolute top-4 right-4 w-9 h-9 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] flex items-center justify-center hover:bg-[#f2e8cf] cursor-pointer"
         >
           <X className="w-4 h-4 text-[#1d2433]" />
         </button>
 
-        <div className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#1d2433] bg-[#e8a317] px-3.5 py-1 text-xs font-extrabold text-[#1d2433] shadow-[0_2px_0_#1d2433]">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-[#1d2433]/15 bg-[#e8a317] px-3.5 py-1 text-xs font-extrabold text-[#1d2433] shadow-[0_1px_3px_rgba(29,36,51,0.12)]">
           <Sparkles className="w-4 h-4" aria-hidden="true" />
           <span>LEVEL UP!</span>
         </div>
@@ -76,7 +76,7 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
         </div>
 
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 rounded-2xl border-[2.5px] border-[#1d2433] bg-[#2f8f4e] px-4 py-1.5 text-[#fbf4e4] font-display font-extrabold text-sm shadow-[0_3px_0_#1d2433]">
+          <div className="inline-flex items-center gap-2 rounded-2xl border border-[#1d2433]/15 bg-[#2f8f4e] px-4 py-1.5 text-[#fbf4e4] font-display font-extrabold text-sm shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)]">
             <Award className="w-4 h-4 text-[#e8a317]" aria-hidden="true" />
             <span>Level {level}</span>
           </div>

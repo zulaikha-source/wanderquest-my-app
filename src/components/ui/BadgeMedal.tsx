@@ -34,7 +34,7 @@ export const BadgeMedal: React.FC<BadgeMedalProps> = ({
         {!compact && (
           <div
             aria-hidden="true"
-            className={`w-7 h-3 -mb-1 rounded-t-md border-2 border-[#1d2433] ${
+            className={`w-7 h-3 -mb-1 rounded-t-md border border-[#1d2433]/15 ${
               unlocked ? 'bg-[#e2552d]' : 'bg-[#d4cbb8]'
             }`}
           />
@@ -42,7 +42,7 @@ export const BadgeMedal: React.FC<BadgeMedalProps> = ({
 
         <div
           style={{ backgroundColor: unlocked ? accentColor : '#e6decb' }}
-          className={`relative flex items-center justify-center rounded-full border-[2.5px] border-[#1d2433] shadow-[0_3px_0_#1d2433] transition-transform duration-200 group-hover:rotate-3 ${
+          className={`relative flex items-center justify-center rounded-full border border-[#1d2433]/15 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] transition-transform duration-200 group-hover:rotate-3 ${
             compact ? 'w-11 h-11' : 'w-16 h-16'
           } ${unlocked ? '' : 'opacity-65 grayscale'}`}
         >

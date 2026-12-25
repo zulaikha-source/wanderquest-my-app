@@ -148,7 +148,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
                 exit={{ opacity: 0 }}
                 transition={{ duration: 1.25, delay: drop.delay, ease: 'easeIn' }}
                 style={{ left: drop.left }}
-                className="absolute top-0 w-9 h-9 rounded-full border-[2.5px] border-[#1d2433] bg-[#e8a317] shadow-[0_3px_0_#1d2433] flex items-center justify-center font-display font-extrabold text-sm text-[#1d2433]"
+                className="absolute top-0 w-9 h-9 rounded-full border border-[#1d2433]/15 bg-[#e8a317] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] flex items-center justify-center font-display font-extrabold text-sm text-[#1d2433]"
               >
                 $
               </motion.div>
@@ -167,11 +167,11 @@ export const ShopView: React.FC<ShopViewProps> = ({
       </div>
 
       {/* Cartoon Striped-Awning Shopfront + Shopkeeper + Daily Deal Chalkboard */}
-      <section className="rounded-[28px] border-[3px] border-[#1d2433] bg-[#fbf4e4] shadow-[0_8px_0_#1d2433] overflow-hidden">
+      <section className="rounded-[28px] border border-[#1d2433]/15 bg-[#fbf4e4] shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] overflow-hidden">
         {/* Striped Shop Awning & Scalloped Valance */}
-        <div className="border-b-[3px] border-[#1d2433]">
+        <div className="border-b border-[#1d2433]/10">
           <div className="h-9 w-full awning-stripes-teal flex items-center justify-center">
-            <span className="px-4 py-0.5 rounded-full border-2 border-[#1d2433] bg-[#fbf4e4] font-display font-extrabold text-xs text-[#1d2433] shadow-[0_2px_0_#1d2433]">
+            <span className="px-4 py-0.5 rounded-full border border-[#1d2433]/15 bg-[#fbf4e4] font-display font-extrabold text-xs text-[#1d2433] shadow-[0_1px_3px_rgba(29,36,51,0.12)]">
               KEDAI KANCIL · SOUVENIR BAZAAR
             </span>
           </div>
@@ -203,7 +203,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
                 className="transition-transform group-hover:scale-105"
               />
               {/* Wooden Shop Counter Ledge */}
-              <div className="w-32 h-4 -mt-2 rounded-xl border-2 border-[#1d2433] bg-[#d9b27c] shadow-[0_3px_0_#1d2433]" />
+              <div className="w-32 h-4 -mt-2 rounded-xl border border-[#1d2433]/15 bg-[#d9b27c] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)]" />
             </button>
 
             <div className="flex-1 space-y-3 w-full">
@@ -212,7 +212,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
               </SpeechBubble>
 
               <div className="flex flex-wrap items-center gap-3">
-                <div className="inline-flex items-center gap-2 rounded-2xl border-[2.5px] border-[#1d2433] bg-[#e8a317] px-4 py-2 shadow-[0_3px_0_#1d2433]">
+                <div className="inline-flex items-center gap-2 rounded-2xl border border-[#1d2433]/15 bg-[#e8a317] px-4 py-2 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)]">
                   <Coins className="w-5 h-5 text-[#1d2433]" />
                   <span className="font-display font-extrabold text-lg text-[#1d2433] tabular-nums">
                     {animatedCoins} Coins
@@ -237,7 +237,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
 
           {/* Right: Little Wooden-Framed Chalkboard with Today's Discounted Item */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border-[6px] border-[#9c6b3b] outline outline-[2.5px] outline-[#1d2433] bg-[#243731] text-[#fbf4e4] p-4 shadow-[0_6px_0_#1d2433] relative">
+            <div className="rounded-2xl border-[6px] border-[#9c6b3b] outline outline-[2.5px] outline-[#1d2433] bg-[#243731] text-[#fbf4e4] p-4 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] relative">
               <div className="flex items-center justify-between gap-2 pb-2 border-b border-dashed border-[#fbf4e4]/30">
                 <span className="inline-flex items-center gap-1.5 font-display font-extrabold text-sm text-[#e8a317]">
                   <Tag className="w-4 h-4" />
@@ -343,10 +343,10 @@ export const ShopView: React.FC<ShopViewProps> = ({
                   className="flex-1 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="relative flex items-center justify-center h-28 rounded-2xl bg-[#8fd3f4]/25 border-2 border-[#1d2433] mb-3.5 overflow-hidden">
+                    <div className="relative flex items-center justify-center h-28 rounded-2xl bg-[#8fd3f4]/25 border border-[#1d2433]/15 mb-3.5 overflow-hidden">
                       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-[#2f8f4e]/15" />
                       {item.isDailyDeal && (
-                        <span className="absolute top-2 right-2 px-2 py-0.5 rounded-lg border-2 border-[#1d2433] bg-[#e2552d] text-[#fbf4e4] font-display font-extrabold text-[11px] shadow-[0_2px_0_#1d2433]">
+                        <span className="absolute top-2 right-2 px-2 py-0.5 rounded-lg border border-[#1d2433]/15 bg-[#e2552d] text-[#fbf4e4] font-display font-extrabold text-[11px] shadow-[0_1px_3px_rgba(29,36,51,0.12)]">
                           Deal -{item.discountPercent}%
                         </span>
                       )}
@@ -370,7 +370,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
                     <div className="flex items-center gap-1.5 font-display font-extrabold text-base text-[#1d2433] tabular-nums">
                       <span
                         aria-hidden="true"
-                        className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#e8a317] border-2 border-[#1d2433] text-[10px]"
+                        className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#e8a317] border border-[#1d2433]/15 text-[10px]"
                       >
                         ★
                       </span>
@@ -411,7 +411,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
                 {/* Wooden Shelf Plank Accent under each card */}
                 <div
                   aria-hidden="true"
-                  className="mx-3 h-2.5 rounded-b-xl border-x-[2.5px] border-b-[2.5px] border-[#1d2433] bg-[#d9b27c] shadow-[0_3px_0_rgba(29,36,51,0.2)]"
+                  className="mx-3 h-2.5 rounded-b-xl border-x-[2.5px] border-b border-[#1d2433]/10 bg-[#d9b27c] shadow-[0_3px_0_rgba(29,36,51,0.2)]"
                 />
               </div>
             );

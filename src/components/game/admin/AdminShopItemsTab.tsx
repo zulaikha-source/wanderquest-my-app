@@ -243,14 +243,14 @@ export const AdminShopItemsTab: React.FC<AdminShopItemsTabProps> = ({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search shop items..."
                 aria-label="Search shop items"
-                className="w-full rounded-xl border-2 border-[#1d2433] bg-white pl-9 pr-3 py-1.5 text-sm font-bold text-[#1d2433]"
+                className="w-full rounded-xl border border-[#1d2433]/15 bg-white pl-9 pr-3 py-1.5 text-sm font-bold text-[#1d2433]"
               />
             </div>
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value as 'all' | ShopCategory)}
               aria-label="Filter by category"
-              className="rounded-xl border-2 border-[#1d2433] bg-white px-3 py-1.5 text-sm font-bold text-[#1d2433]"
+              className="rounded-xl border border-[#1d2433]/15 bg-white px-3 py-1.5 text-sm font-bold text-[#1d2433]"
             >
               <option value="all">All categories</option>
               {(Object.keys(CATEGORY_LABELS) as ShopCategory[]).map((c) => (
@@ -286,7 +286,7 @@ export const AdminShopItemsTab: React.FC<AdminShopItemsTabProps> = ({
                 type="button"
                 onClick={() => setShowForm(false)}
                 aria-label="Close shop item form"
-                className="w-8 h-8 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -301,7 +301,7 @@ export const AdminShopItemsTab: React.FC<AdminShopItemsTabProps> = ({
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                   placeholder="e.g. Sarawak Terendak"
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
                 />
               </label>
 
@@ -310,7 +310,7 @@ export const AdminShopItemsTab: React.FC<AdminShopItemsTabProps> = ({
                 <select
                   value={form.category}
                   onChange={(e) => handleCategoryChange(e.target.value as ShopCategory)}
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
                 >
                   {(Object.keys(CATEGORY_LABELS) as ShopCategory[]).map((c) => (
                     <option key={c} value={c}>
@@ -328,7 +328,7 @@ export const AdminShopItemsTab: React.FC<AdminShopItemsTabProps> = ({
                   max={10000}
                   value={form.price}
                   onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))}
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433] tabular-nums"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433] tabular-nums"
                 />
               </label>
             </div>
@@ -344,9 +344,9 @@ export const AdminShopItemsTab: React.FC<AdminShopItemsTabProps> = ({
                       type="button"
                       aria-pressed={selected}
                       onClick={() => setForm((f) => ({ ...f, icon: opt.key }))}
-                      className={`flex flex-col items-center gap-1 rounded-2xl border-2 border-[#1d2433] px-3 py-2 text-[11px] font-extrabold cursor-pointer transition-transform ${
+                      className={`flex flex-col items-center gap-1 rounded-2xl border border-[#1d2433]/15 px-3 py-2 text-[11px] font-extrabold cursor-pointer transition-transform ${
                         selected
-                          ? 'bg-[#e8a317] shadow-[0_3px_0_#1d2433] -translate-y-0.5'
+                          ? 'bg-[#e8a317] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] -translate-y-0.5'
                           : 'bg-white hover:bg-[#fff9ec]'
                       }`}
                     >
@@ -366,7 +366,7 @@ export const AdminShopItemsTab: React.FC<AdminShopItemsTabProps> = ({
                 value={form.description}
                 onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
                 placeholder="What Tok Penyu says about this item..."
-                className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-semibold text-[#1d2433]"
+                className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-semibold text-[#1d2433]"
               />
             </label>
 
@@ -431,7 +431,7 @@ export const AdminShopItemsTab: React.FC<AdminShopItemsTabProps> = ({
                   <tr key={item.id} className="hover:bg-[#fff9ec]/60">
                     <td className="py-3 px-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-11 h-11 rounded-2xl border-2 border-[#1d2433] bg-[#fbf4e4] flex items-center justify-center shrink-0 overflow-hidden">
+                        <div className="w-11 h-11 rounded-2xl border border-[#1d2433]/15 bg-[#fbf4e4] flex items-center justify-center shrink-0 overflow-hidden">
                           <ShopItemIcon icon={item.icon} size={38} />
                         </div>
                         <div className="min-w-0">
@@ -471,7 +471,7 @@ export const AdminShopItemsTab: React.FC<AdminShopItemsTabProps> = ({
                           aria-label={item.isActive ? `Hide ${item.name}` : `Put ${item.name} on sale`}
                           disabled={togglingId === item.id}
                           onClick={() => void handleToggleActive(item)}
-                          className="p-2 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#e8a317]/30 cursor-pointer disabled:opacity-50"
+                          className="p-2 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#e8a317]/30 cursor-pointer disabled:opacity-50"
                         >
                           {item.isActive ? (
                             <EyeOff className="w-3.5 h-3.5" />
@@ -484,7 +484,7 @@ export const AdminShopItemsTab: React.FC<AdminShopItemsTabProps> = ({
                           title="Edit shop item"
                           aria-label={`Edit ${item.name}`}
                           onClick={() => openEdit(item)}
-                          className="p-2 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#8fd3f4]/40 cursor-pointer"
+                          className="p-2 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#8fd3f4]/40 cursor-pointer"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                         </button>
@@ -496,7 +496,7 @@ export const AdminShopItemsTab: React.FC<AdminShopItemsTabProps> = ({
                             setDeleteError(null);
                             setDeleteTarget(item);
                           }}
-                          className="p-2 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#e2552d]/20 cursor-pointer"
+                          className="p-2 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#e2552d]/20 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5 text-[#e2552d]" />
                         </button>

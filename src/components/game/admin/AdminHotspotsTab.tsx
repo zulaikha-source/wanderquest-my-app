@@ -183,7 +183,7 @@ export const AdminHotspotsTab: React.FC<AdminHotspotsTabProps> = ({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search hotspots..."
                 aria-label="Search hotspots"
-                className="w-full rounded-xl border-2 border-[#1d2433] bg-white pl-9 pr-3 py-1.5 text-sm font-bold text-[#1d2433]"
+                className="w-full rounded-xl border border-[#1d2433]/15 bg-white pl-9 pr-3 py-1.5 text-sm font-bold text-[#1d2433]"
               />
             </div>
 
@@ -191,7 +191,7 @@ export const AdminHotspotsTab: React.FC<AdminHotspotsTabProps> = ({
               value={attrFilter}
               onChange={(e) => setAttrFilter(e.target.value)}
               aria-label="Filter hotspots by attraction"
-              className="rounded-xl border-2 border-[#1d2433] bg-white px-3 py-1.5 text-sm font-bold text-[#1d2433]"
+              className="rounded-xl border border-[#1d2433]/15 bg-white px-3 py-1.5 text-sm font-bold text-[#1d2433]"
             >
               <option value="all">All Attractions</option>
               {attractions.map((a) => (
@@ -228,7 +228,7 @@ export const AdminHotspotsTab: React.FC<AdminHotspotsTabProps> = ({
                 type="button"
                 onClick={() => setShowForm(false)}
                 aria-label="Close hotspot form"
-                className="w-8 h-8 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -242,7 +242,7 @@ export const AdminHotspotsTab: React.FC<AdminHotspotsTabProps> = ({
                   onChange={(e) =>
                     setForm((f) => ({ ...f, attractionId: e.target.value }))
                   }
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
                 >
                   {attractions.map((a) => (
                     <option key={a.id} value={String(a.id)}>
@@ -260,7 +260,7 @@ export const AdminHotspotsTab: React.FC<AdminHotspotsTabProps> = ({
                   value={form.label}
                   onChange={(e) => setForm((f) => ({ ...f, label: e.target.value }))}
                   placeholder="e.g. Bronze Dragon Plaque"
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
                 />
               </label>
             </div>
@@ -275,7 +275,7 @@ export const AdminHotspotsTab: React.FC<AdminHotspotsTabProps> = ({
                   step="any"
                   value={form.pitch}
                   onChange={(e) => setForm((f) => ({ ...f, pitch: e.target.value }))}
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433] tabular-nums"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433] tabular-nums"
                 />
               </label>
 
@@ -288,7 +288,7 @@ export const AdminHotspotsTab: React.FC<AdminHotspotsTabProps> = ({
                   step="any"
                   value={form.yaw}
                   onChange={(e) => setForm((f) => ({ ...f, yaw: e.target.value }))}
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433] tabular-nums"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433] tabular-nums"
                 />
               </label>
 
@@ -300,7 +300,7 @@ export const AdminHotspotsTab: React.FC<AdminHotspotsTabProps> = ({
                   max={99}
                   value={form.sortOrder}
                   onChange={(e) => setForm((f) => ({ ...f, sortOrder: e.target.value }))}
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433] tabular-nums"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433] tabular-nums"
                 />
               </label>
             </div>
@@ -315,7 +315,7 @@ export const AdminHotspotsTab: React.FC<AdminHotspotsTabProps> = ({
                   setForm((f) => ({ ...f, description: e.target.value }))
                 }
                 placeholder="What explorers discover when they click this hidden spot..."
-                className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-semibold text-[#1d2433]"
+                className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-semibold text-[#1d2433]"
               />
             </label>
 
@@ -400,7 +400,7 @@ export const AdminHotspotsTab: React.FC<AdminHotspotsTabProps> = ({
                           title="Edit hotspot"
                           aria-label={`Edit ${hs.label}`}
                           onClick={() => openEdit(hs)}
-                          className="p-2 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#8fd3f4]/40 cursor-pointer"
+                          className="p-2 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#8fd3f4]/40 cursor-pointer"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                         </button>
@@ -412,7 +412,7 @@ export const AdminHotspotsTab: React.FC<AdminHotspotsTabProps> = ({
                             setDeleteError(null);
                             setDeleteTarget(hs);
                           }}
-                          className="p-2 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#e2552d]/20 cursor-pointer"
+                          className="p-2 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#e2552d]/20 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5 text-[#e2552d]" />
                         </button>

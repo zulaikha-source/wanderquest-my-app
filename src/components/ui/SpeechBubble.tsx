@@ -15,7 +15,7 @@ export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
 }) => {
   return (
     <div
-      className={`relative rounded-2xl border-[2.5px] border-[#1d2433] bg-[#fbf4e4] px-4 py-3 shadow-[0_3px_0_#1d2433] ${className}`}
+      className={`relative rounded-2xl border border-[#1d2433]/15 bg-[#fbf4e4] px-4 py-3 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] ${className}`}
     >
       {speaker && (
         <p className="font-display font-extrabold text-xs text-[#e2552d] mb-0.5">

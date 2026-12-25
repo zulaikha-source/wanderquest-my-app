@@ -85,6 +85,13 @@ export const attractions = sqliteTable('attractions', {
   funFact: text('fun_fact').notNull(),
   panoramaUrl: text('panorama_url'),
   sortOrder: integer('sort_order').notNull().default(1),
+  // Real-world "Plan your visit" info (nullable: admin-created stops may not have it yet)
+  openingHours: text('opening_hours'),
+  entryFee: text('entry_fee'),
+  gettingThere: text('getting_there'),
+  bestTime: text('best_time'),
+  officialUrl: text('official_url'),
+  visitInfoCheckedAt: text('visit_info_checked_at'),
 });
 
 export const challenges = sqliteTable('challenges', {

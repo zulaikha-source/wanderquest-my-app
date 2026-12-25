@@ -46,7 +46,7 @@ export const ChunkyButton: React.FC<ChunkyButtonProps> = ({
       type={type}
       disabled={disabled}
       onClick={handleClick}
-      className={`relative inline-flex items-center justify-center gap-2 font-display font-bold border-[2.5px] border-[#1d2433] shadow-[0_4px_0_#1d2433] transition-all duration-100 ease-out whitespace-nowrap shrink-0 select-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fbf4e4] active:translate-y-[3px] active:scale-[0.97] active:shadow-[0_1px_0_#1d2433] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-y-0 disabled:active:scale-100 disabled:active:shadow-[0_4px_0_#1d2433] ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+      className={`relative inline-flex items-center justify-center gap-2 font-display font-bold border border-[#1d2433]/15 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] transition-all duration-100 ease-out whitespace-nowrap shrink-0 select-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fbf4e4] active:translate-y-[1px] active:scale-[0.97] active:shadow-[0_1px_3px_rgba(29,36,51,0.12)] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-y-0 disabled:active:scale-100 disabled:active:shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
       {...rest}
     >
       <span

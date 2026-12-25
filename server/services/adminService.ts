@@ -104,6 +104,12 @@ export interface AdminAttractionDTO {
   funFact: string;
   panoramaUrl: string | null;
   sortOrder: number;
+  openingHours: string | null;
+  entryFee: string | null;
+  gettingThere: string | null;
+  bestTime: string | null;
+  officialUrl: string | null;
+  visitInfoCheckedAt: string | null;
   challengeCount: number;
   hotspotCount: number;
 }
@@ -229,6 +235,51 @@ function requireTextRange(
     );
   }
   return trimmed;
+}
+
+function optionalTextRange(
+  raw: unknown,
+  fieldLabel: string,
+  maxLen: number
+): string | null {
+  if (raw === null || raw === undefined) return null;
+  if (typeof raw !== 'string') {
+    throw new AuthValidationError(`${fieldLabel} must be text.`);
+  }
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  return requireTextRange(trimmed, fieldLabel, 2, maxLen);
+}
+
+function optionalHttpsUrl(raw: unknown, fieldLabel: string): string | null {
+  const value = validateSafeUrl(raw, fieldLabel, false);
+  if (value === null) return null;
+  let parsed: URL;
+  try {
+    parsed = new URL(value);
+  } catch {
+    throw new AuthValidationError(`${fieldLabel} must be a full https:// link.`);
+  }
+  if (parsed.protocol !== 'https:') {
+    throw new AuthValidationError(`${fieldLabel} must be a full https:// link.`);
+  }
+  return value;
+}
+
+/** "Plan your visit" fields: all optional; any edit stamps today's date. */
+function parseVisitInfo(raw: Record<string, unknown>) {
+  const info = {
+    openingHours: optionalTextRange(raw['openingHours'], 'Opening hours', 300),
+    entryFee: optionalTextRange(raw['entryFee'], 'Entry fee', 300),
+    gettingThere: optionalTextRange(raw['gettingThere'], 'Getting there', 300),
+    bestTime: optionalTextRange(raw['bestTime'], 'Best time to visit', 300),
+    officialUrl: optionalHttpsUrl(raw['officialUrl'], 'Official website'),
+  };
+  const hasAny = Object.values(info).some((v) => v !== null);
+  return {
+    ...info,
+    visitInfoCheckedAt: hasAny ? new Date().toISOString().slice(0, 10) : null,
+  };
 }
 
 function requireFiniteRange(
@@ -552,6 +603,12 @@ export async function listAdminAttractions(): Promise<AdminAttractionDTO[]> {
       funFact: attractions.funFact,
       panoramaUrl: attractions.panoramaUrl,
       sortOrder: attractions.sortOrder,
+      openingHours: attractions.openingHours,
+      entryFee: attractions.entryFee,
+      gettingThere: attractions.gettingThere,
+      bestTime: attractions.bestTime,
+      officialUrl: attractions.officialUrl,
+      visitInfoCheckedAt: attractions.visitInfoCheckedAt,
       challengeCount: sql<number>`count(distinct ${challenges.id})`,
       hotspotCount: sql<number>`count(distinct ${hotspots.id})`,
     })
@@ -592,6 +649,7 @@ export async function createAdminAttraction(
     999,
     true
   );
+  const visitInfo = parseVisitInfo(raw);
 
   const [created] = await db
     .insert(attractions)
@@ -602,6 +660,7 @@ export async function createAdminAttraction(
       funFact,
       panoramaUrl,
       sortOrder,
+      ...visitInfo,
     })
     .returning();
 
@@ -616,7 +675,15 @@ export async function updateAdminAttraction(
   await ensureDatabaseSeeded();
 
   const [existing] = await db
-    .select({ id: attractions.id })
+    .select({
+      id: attractions.id,
+      openingHours: attractions.openingHours,
+      entryFee: attractions.entryFee,
+      gettingThere: attractions.gettingThere,
+      bestTime: attractions.bestTime,
+      officialUrl: attractions.officialUrl,
+      visitInfoCheckedAt: attractions.visitInfoCheckedAt,
+    })
     .from(attractions)
     .where(eq(attractions.id, id))
     .limit(1);
@@ -647,6 +714,17 @@ export async function updateAdminAttraction(
     999,
     true
   );
+  const visitInfo = parseVisitInfo(raw);
+  const visitInfoUnchanged =
+    visitInfo.openingHours === existing.openingHours &&
+    visitInfo.entryFee === existing.entryFee &&
+    visitInfo.gettingThere === existing.gettingThere &&
+    visitInfo.bestTime === existing.bestTime &&
+    visitInfo.officialUrl === existing.officialUrl;
+  if (visitInfoUnchanged) {
+    // Editing other fields must not pretend the travel info was re-checked.
+    visitInfo.visitInfoCheckedAt = existing.visitInfoCheckedAt;
+  }
 
   await db
     .update(attractions)
@@ -657,6 +735,7 @@ export async function updateAdminAttraction(
       funFact,
       panoramaUrl,
       sortOrder,
+      ...visitInfo,
     })
     .where(eq(attractions.id, id));
 

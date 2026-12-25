@@ -53,9 +53,9 @@ const SingleToast: React.FC<{ toast: ToastItem; onDismiss: (id: string) => void 
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 12, scale: 0.96 }}
       transition={{ duration: 0.18 }}
-      className="pointer-events-auto paper-grain rounded-2xl border-[2.5px] border-[#1d2433] shadow-[0_4px_0_#1d2433] overflow-hidden flex items-stretch"
+      className="pointer-events-auto paper-grain rounded-2xl border border-[#1d2433]/15 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] overflow-hidden flex items-stretch"
     >
-      <div className={`px-3 flex items-center justify-center font-display font-extrabold text-base border-r-2 border-[#1d2433] ${toneClass}`}>
+      <div className={`px-3 flex items-center justify-center font-display font-extrabold text-base border-r border-[#1d2433]/10 ${toneClass}`}>
         ★
       </div>
       <div className="p-3 flex-1 min-w-0">

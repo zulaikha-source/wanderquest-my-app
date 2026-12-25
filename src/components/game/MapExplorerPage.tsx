@@ -3,7 +3,8 @@ import { Check, Compass, Lock, MapPin, Plane, Sparkles } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import type { LandmarkId } from '../../data/travelData';
 import { LandmarkIllustration } from '../art';
-import { PaperCard, RibbonHeader } from '../ui';
+import { PaperCard, PlacePhotoImage, RibbonHeader } from '../ui';
+import { usePlacePhotos } from '../../hooks/usePlacePhotos';
 import { RealLeafletMap } from './RealLeafletMap';
 import {
   NewCitySouvenirIllustration,
@@ -48,6 +49,7 @@ export const MapExplorerPage: React.FC<MapExplorerPageProps> = ({
   onErrorToast,
 }) => {
   const reducedMotion = useReducedMotion();
+  const placePhotos = usePlacePhotos();
   const [destinations, setDestinations] = useState<DestinationWithProgressDTO[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -203,8 +205,8 @@ export const MapExplorerPage: React.FC<MapExplorerPageProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left: Interactive OpenStreetMap of Malaysia (sticky so it stays in view while the cards scroll) */}
           <div className="lg:col-span-7 flex flex-col min-w-0 lg:sticky lg:top-24">
-            <div className="flex-1 rounded-[26px] border-[3px] border-[#1d2433] bg-[#fbf4e4] shadow-[0_6px_0_#1d2433] overflow-hidden flex flex-col">
-              <div className="px-4 py-2.5 border-b-[2.5px] border-[#1d2433] bg-[#e9c893]/45 flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-[#1d2433]">
+            <div className="flex-1 rounded-[26px] border border-[#1d2433]/15 bg-[#fbf4e4] shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] overflow-hidden flex flex-col">
+              <div className="px-4 py-2.5 border-b border-[#1d2433]/10 bg-[#e9c893]/45 flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-[#1d2433]">
                 <span className="flex items-center gap-1.5">
                   <MapPin className="w-4 h-4 text-[#e2552d]" aria-hidden="true" />
                   Interactive Malaysia Map (OpenStreetMap)
@@ -280,20 +282,27 @@ export const MapExplorerPage: React.FC<MapExplorerPageProps> = ({
                     }`}
                   >
                     <div className="flex items-start gap-4">
-                      <div className="relative w-20 h-20 rounded-2xl border-2 border-[#1d2433] bg-[#8fd3f4]/25 flex items-center justify-center shrink-0 overflow-hidden">
-                        {cardSceneKey ? (
-                          <NewCitySouvenirIllustration
-                            sceneKey={cardSceneKey}
-                            attractionName={dest.name}
-                          />
-                        ) : borneoCardKey ? (
-                          <EastCoastBorneoSouvenirIllustration
-                            sceneKey={borneoCardKey}
-                            attractionName={dest.name}
-                          />
-                        ) : (
-                          <LandmarkIllustration id={artworkId} size={62} />
-                        )}
+                      <div className="relative w-24 h-24 rounded-2xl border border-[#1d2433]/15 bg-[#8fd3f4]/25 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                        <PlacePhotoImage
+                          photo={placePhotos.destinations[String(dest.id)]}
+                          alt={`Photo of ${dest.name}, ${dest.state}`}
+                          className="absolute inset-0"
+                          fallback={
+                            cardSceneKey ? (
+                              <NewCitySouvenirIllustration
+                                sceneKey={cardSceneKey}
+                                attractionName={dest.name}
+                              />
+                            ) : borneoCardKey ? (
+                              <EastCoastBorneoSouvenirIllustration
+                                sceneKey={borneoCardKey}
+                                attractionName={dest.name}
+                              />
+                            ) : (
+                              <LandmarkIllustration id={artworkId} size={62} />
+                            )
+                          }
+                        />
                         {isLocked && (
                           <div className="absolute inset-0 bg-[#1d2433]/40 flex items-center justify-center">
                             <span className="w-8 h-8 rounded-full border-2 border-[#fbf4e4] bg-[#1d2433]/80 flex items-center justify-center">
@@ -371,7 +380,7 @@ export const MapExplorerPage: React.FC<MapExplorerPageProps> = ({
                               aria-valuemin={0}
                               aria-valuemax={Math.max(1, dest.challengesTotal)}
                               aria-label={`${dest.name} challenges solved: ${dest.challengesSolved} of ${dest.challengesTotal}`}
-                              className="h-3 w-full rounded-full bg-[#e6dcc4] border-2 border-[#1d2433] overflow-hidden"
+                              className="h-3 w-full rounded-full bg-[#e6dcc4] border border-[#1d2433]/15 overflow-hidden"
                             >
                               <div
                                 style={{ width: `${progressPercent}%` }}
@@ -502,13 +511,13 @@ export const MapExplorerPage: React.FC<MapExplorerPageProps> = ({
                         : 'left-0'
                     }`}
                   >
-                    <div className="rounded-2xl border-[2.5px] border-[#1d2433] bg-[#e8a317] p-3 shadow-[0_4px_0_#1d2433] text-[#1d2433]">
+                    <div className="rounded-2xl border border-[#1d2433]/15 bg-[#e8a317] p-3 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] text-[#1d2433]">
                       <Plane className="w-7 h-7" aria-hidden="true" />
                     </div>
                   </motion.div>
                 </div>
 
-                <div className="rounded-3xl border-[3px] border-[#1d2433] bg-[#fbf4e4] px-7 py-4 shadow-[0_7px_0_#1d2433] text-center">
+                <div className="rounded-3xl border border-[#1d2433]/15 bg-[#fbf4e4] px-7 py-4 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] text-center">
                   <p className="text-xs font-extrabold uppercase tracking-wide text-[#0f7c8c]">
                     {isBorneoFlight
                       ? `Crossing the South China Sea · ${travellingDest.state}`

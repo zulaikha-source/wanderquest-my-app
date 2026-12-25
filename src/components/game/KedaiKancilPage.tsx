@@ -249,7 +249,7 @@ export const KedaiKancilPage: React.FC<KedaiKancilPageProps> = ({
                   ease: [0.22, 0.8, 0.35, 1],
                 }}
                 style={{ left: coin.left }}
-                className="absolute top-0 w-8 h-8 rounded-full border-[2.5px] border-[#1d2433] bg-[#f7c948] shadow-[0_3px_0_#b37400] flex items-center justify-center"
+                className="absolute top-0 w-8 h-8 rounded-full border border-[#1d2433]/15 bg-[#f7c948] shadow-[0_3px_0_#b37400] flex items-center justify-center"
               >
                 <span className="font-display font-extrabold text-[11px] text-[#7a4b00]">
                   $
@@ -261,7 +261,7 @@ export const KedaiKancilPage: React.FC<KedaiKancilPageProps> = ({
       </AnimatePresence>
 
       {/* Cartoon Shop Front with Striped Awning */}
-      <div className="rounded-[34px] border-[3.5px] border-[#1d2433] bg-[#f7ebd0] shadow-[0_9px_0_#1d2433] overflow-hidden">
+      <div className="rounded-[34px] border border-[#1d2433]/15 bg-[#f7ebd0] shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] overflow-hidden">
         {/* Striped Scalloped Awning */}
         <div className="relative bg-[#e2552d] border-b-[3.5px] border-[#1d2433]">
           <div
@@ -274,7 +274,7 @@ export const KedaiKancilPage: React.FC<KedaiKancilPageProps> = ({
           />
           {/* Wooden Shop Signboard */}
           <div className="absolute inset-0 flex items-center justify-center px-4">
-            <div className="rounded-2xl border-[3px] border-[#1d2433] bg-[#7a4e26] px-6 py-2 shadow-[0_4px_0_#1d2433] flex items-center gap-2.5 text-[#fff6dc]">
+            <div className="rounded-2xl border border-[#1d2433]/15 bg-[#7a4e26] px-6 py-2 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] flex items-center gap-2.5 text-[#fff6dc]">
               <Store className="w-6 h-6 text-[#f7c948]" aria-hidden="true" />
               <h1 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight leading-none">
                 Kedai Kancil
@@ -297,10 +297,10 @@ export const KedaiKancilPage: React.FC<KedaiKancilPageProps> = ({
           {/* Tok Penyu Shopkeeper & Speech Bubble */}
           <div className="lg:col-span-7 flex flex-col sm:flex-row items-center gap-4">
             <div className="shrink-0 flex flex-col items-center">
-              <div className="rounded-3xl border-[3px] border-[#1d2433] bg-[#8fd3f4]/40 p-2 shadow-[0_4px_0_#1d2433]">
+              <div className="rounded-3xl border border-[#1d2433]/15 bg-[#8fd3f4]/40 p-2 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)]">
                 <TokPenyuSVG size={118} mood={tokMood} />
               </div>
-              <span className="mt-1.5 rounded-lg border-2 border-[#1d2433] bg-[#2f8f4e] px-2.5 py-0.5 font-display font-extrabold text-xs text-[#fbf4e4]">
+              <span className="mt-1.5 rounded-lg border border-[#1d2433]/15 bg-[#2f8f4e] px-2.5 py-0.5 font-display font-extrabold text-xs text-[#fbf4e4]">
                 Tok Penyu
               </span>
             </div>
@@ -309,7 +309,7 @@ export const KedaiKancilPage: React.FC<KedaiKancilPageProps> = ({
               <div
                 role="status"
                 aria-live="polite"
-                className={`relative rounded-3xl border-[3px] border-[#1d2433] p-4 shadow-[0_4px_0_#1d2433] ${
+                className={`relative rounded-3xl border border-[#1d2433]/15 p-4 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] ${
                   tokMood === 'sorry'
                     ? 'bg-[#ffe8dc]'
                     : tokMood === 'happy'
@@ -323,7 +323,7 @@ export const KedaiKancilPage: React.FC<KedaiKancilPageProps> = ({
               </div>
 
               <div className="flex flex-wrap items-center gap-3 text-sm font-extrabold text-[#1d2433]">
-                <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#1d2433] bg-[#f7c948] px-3 py-1 shadow-[0_2px_0_#1d2433] tabular-nums">
+                <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#1d2433]/15 bg-[#f7c948] px-3 py-1 shadow-[0_1px_3px_rgba(29,36,51,0.12)] tabular-nums">
                   <Coins className="w-4 h-4 text-[#7a4b00]" aria-hidden="true" />
                   <span>{currentCoins} coins available</span>
                 </span>
@@ -336,7 +336,7 @@ export const KedaiKancilPage: React.FC<KedaiKancilPageProps> = ({
 
           {/* Chalkboard: Today's Deal (20% off) */}
           <div className="lg:col-span-5">
-            <div className="rounded-3xl border-[6px] border-[#7a4e26] bg-[#223d31] p-4 shadow-[0_6px_0_#1d2433] text-[#fbf4e4] space-y-3">
+            <div className="rounded-3xl border-[6px] border-[#7a4e26] bg-[#223d31] p-4 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] text-[#fbf4e4] space-y-3">
               <div className="flex items-center justify-between gap-2 border-b border-dashed border-[#fbf4e4]/35 pb-2">
                 <span className="inline-flex items-center gap-1.5 font-display font-extrabold text-lg text-[#f7c948]">
                   <Tag className="w-4 h-4" aria-hidden="true" />
@@ -375,7 +375,7 @@ export const KedaiKancilPage: React.FC<KedaiKancilPageProps> = ({
                           type="button"
                           onClick={() => void handleToggleEquip(dealItem)}
                           disabled={busyItemId === dealItem.id}
-                          className="rounded-xl border-2 border-[#1d2433] bg-[#2f8f4e] px-3 py-1 font-display font-extrabold text-xs text-[#fbf4e4] cursor-pointer hover:bg-[#38a45b]"
+                          className="rounded-xl border border-[#1d2433]/15 bg-[#2f8f4e] px-3 py-1 font-display font-extrabold text-xs text-[#fbf4e4] cursor-pointer hover:bg-[#38a45b]"
                         >
                           {dealItem.equipped ? 'Equipped' : 'Equip'}
                         </button>
@@ -384,7 +384,7 @@ export const KedaiKancilPage: React.FC<KedaiKancilPageProps> = ({
                           type="button"
                           onClick={() => void handleBuy(dealItem)}
                           disabled={busyItemId === dealItem.id}
-                          className="rounded-xl border-2 border-[#1d2433] bg-[#f7c948] px-3 py-1 font-display font-extrabold text-xs text-[#1d2433] shadow-[0_2px_0_#1d2433] cursor-pointer hover:bg-[#ffda6e] active:translate-y-[1px]"
+                          className="rounded-xl border border-[#1d2433]/15 bg-[#f7c948] px-3 py-1 font-display font-extrabold text-xs text-[#1d2433] shadow-[0_1px_3px_rgba(29,36,51,0.12)] cursor-pointer hover:bg-[#ffda6e] active:translate-y-[1px]"
                         >
                           {busyItemId === dealItem.id ? 'Buying...' : 'Grab Deal'}
                         </button>
@@ -402,7 +402,7 @@ export const KedaiKancilPage: React.FC<KedaiKancilPageProps> = ({
         </div>
 
         {/* Wooden-Sign Category Tabs */}
-        <div className="px-5 sm:px-7 py-4 border-y-[3px] border-[#1d2433] bg-[#b88652]">
+        <div className="px-5 sm:px-7 py-4 border-y border-[#1d2433]/10 bg-[#b88652]">
           <div
             role="tablist"
             aria-label="Shop item categories"
@@ -420,10 +420,10 @@ export const KedaiKancilPage: React.FC<KedaiKancilPageProps> = ({
                     audioEngine.playClick();
                     setActiveCategory(tab.key);
                   }}
-                  className={`relative rounded-xl border-[2.5px] border-[#1d2433] px-4 py-2 font-display font-extrabold text-sm cursor-pointer transition-all ${
+                  className={`relative rounded-xl border border-[#1d2433]/15 px-4 py-2 font-display font-extrabold text-sm cursor-pointer transition-all ${
                     active
-                      ? 'bg-[#e8a317] text-[#1d2433] shadow-[0_4px_0_#1d2433] -translate-y-0.5'
-                      : 'bg-[#7a4e26] text-[#fff4d6] shadow-[0_3px_0_#1d2433] hover:bg-[#8d5c2f]'
+                      ? 'bg-[#e8a317] text-[#1d2433] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] -translate-y-0.5'
+                      : 'bg-[#7a4e26] text-[#fff4d6] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] hover:bg-[#8d5c2f]'
                   }`}
                 >
                   {/* Tiny nail dots for wooden sign feel */}
@@ -463,14 +463,14 @@ export const KedaiKancilPage: React.FC<KedaiKancilPageProps> = ({
                 return (
                   <div key={item.id} className="flex flex-col">
                     <article
-                      className={`relative flex-1 rounded-2xl border-[3px] border-[#1d2433] p-4 flex flex-col justify-between gap-3 transition-transform ${
+                      className={`relative flex-1 rounded-2xl border border-[#1d2433]/15 p-4 flex flex-col justify-between gap-3 transition-transform ${
                         item.equipped
                           ? 'bg-[#e9f8ee] shadow-[0_5px_0_#2f8f4e]'
-                          : 'bg-[#fffdf7] shadow-[0_5px_0_#1d2433]'
+                          : 'bg-[#fffdf7] shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)]'
                       }`}
                     >
                       {item.isDeal && (
-                        <span className="absolute -top-3 right-3 inline-flex items-center gap-1 rounded-lg border-2 border-[#1d2433] bg-[#e2552d] px-2 py-0.5 text-[10px] font-extrabold text-[#fbf4e4] shadow-[0_2px_0_#1d2433]">
+                        <span className="absolute -top-3 right-3 inline-flex items-center gap-1 rounded-lg border border-[#1d2433]/15 bg-[#e2552d] px-2 py-0.5 text-[10px] font-extrabold text-[#fbf4e4] shadow-[0_1px_3px_rgba(29,36,51,0.12)]">
                           <Sparkles className="w-3 h-3" aria-hidden="true" />
                           20% OFF
                         </span>
@@ -521,7 +521,7 @@ export const KedaiKancilPage: React.FC<KedaiKancilPageProps> = ({
                             type="button"
                             disabled={busy}
                             onClick={() => void handleToggleEquip(item)}
-                            className={`inline-flex items-center gap-1.5 rounded-xl border-[2.5px] border-[#1d2433] px-4 py-1.5 font-display font-extrabold text-xs shadow-[0_3px_0_#1d2433] cursor-pointer active:translate-y-[1px] ${
+                            className={`inline-flex items-center gap-1.5 rounded-xl border border-[#1d2433]/15 px-4 py-1.5 font-display font-extrabold text-xs shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] cursor-pointer active:translate-y-[1px] ${
                               item.equipped
                                 ? 'bg-[#2f8f4e] text-[#fbf4e4]'
                                 : 'bg-[#0f7c8c] text-[#fbf4e4] hover:bg-[#1391a3]'
@@ -543,7 +543,7 @@ export const KedaiKancilPage: React.FC<KedaiKancilPageProps> = ({
                             type="button"
                             disabled={busy}
                             onClick={() => void handleBuy(item)}
-                            className="inline-flex items-center gap-1.5 rounded-xl border-[2.5px] border-[#1d2433] bg-[#f7c948] text-[#1d2433] px-4 py-1.5 font-display font-extrabold text-xs shadow-[0_3px_0_#1d2433] hover:bg-[#ffd866] active:translate-y-[1px] cursor-pointer disabled:opacity-60"
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-[#1d2433]/15 bg-[#f7c948] text-[#1d2433] px-4 py-1.5 font-display font-extrabold text-xs shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] hover:bg-[#ffd866] active:translate-y-[1px] cursor-pointer disabled:opacity-60"
                           >
                             <Coins className="w-3.5 h-3.5" aria-hidden="true" />
                             {busy ? 'Buying...' : 'Buy'}
@@ -555,7 +555,7 @@ export const KedaiKancilPage: React.FC<KedaiKancilPageProps> = ({
                     {/* Wooden shelf ledge underneath each card */}
                     <div
                       aria-hidden="true"
-                      className="h-3 mx-1 rounded-b-lg border-x-[2.5px] border-b-[2.5px] border-[#1d2433] bg-[#8f5b2e]"
+                      className="h-3 mx-1 rounded-b-lg border-x-[2.5px] border-b border-[#1d2433]/10 bg-[#8f5b2e]"
                     />
                   </div>
                 );

@@ -74,10 +74,10 @@ export const PassportStampOverlay: React.FC<PassportStampOverlayProps> = ({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.92 }}
         transition={{ duration: 0.25 }}
-        className={`w-full max-w-2xl rounded-[32px] border-[3px] border-[#1d2433] ${coverBg} p-4 sm:p-6 shadow-[0_12px_0_#1d2433]`}
+        className={`w-full max-w-2xl rounded-[32px] border border-[#1d2433]/15 ${coverBg} p-4 sm:p-6 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)]`}
       >
         {/* Two-Page Open Passport Book */}
-        <div className="relative grid grid-cols-1 sm:grid-cols-2 rounded-3xl border-[3px] border-[#1d2433] paper-grain overflow-hidden shadow-inner">
+        <div className="relative grid grid-cols-1 sm:grid-cols-2 rounded-3xl border border-[#1d2433]/15 paper-grain overflow-hidden shadow-inner">
           {/* Center Passport Spine Shadow */}
           <div
             aria-hidden="true"
@@ -89,7 +89,7 @@ export const PassportStampOverlay: React.FC<PassportStampOverlayProps> = ({
             <p className="text-[11px] font-extrabold tracking-widest text-[#0f7c8c]">
               WANDERQUEST MY · PASSPORT
             </p>
-            <div className="rounded-2xl border-2 border-[#1d2433] bg-[#8fd3f4]/30 p-2.5">
+            <div className="rounded-2xl border border-[#1d2433]/15 bg-[#8fd3f4]/30 p-2.5">
               <PlayerAvatar
                 hatColor={hatColor}
                 shirtColor={shirtColor}

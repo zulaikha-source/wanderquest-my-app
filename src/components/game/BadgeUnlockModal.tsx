@@ -33,9 +33,9 @@ export const BadgeUnlockModal: React.FC<BadgeUnlockModalProps> = ({
         initial={reducedMotion ? undefined : { opacity: 0, scale: 0.88, y: 16 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.22 }}
-        className="w-full max-w-md rounded-[28px] border-[3px] border-[#1d2433] paper-grain p-6 shadow-[0_10px_0_#1d2433] text-center space-y-5"
+        className="w-full max-w-md rounded-[28px] border border-[#1d2433]/15 paper-grain p-6 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] text-center space-y-5"
       >
-        <div className="inline-flex items-center gap-2 rounded-xl border-2 border-[#1d2433] bg-[#e8a317] px-3.5 py-1 font-display font-extrabold text-sm text-[#1d2433] shadow-[0_2px_0_#1d2433]">
+        <div className="inline-flex items-center gap-2 rounded-xl border border-[#1d2433]/15 bg-[#e8a317] px-3.5 py-1 font-display font-extrabold text-sm text-[#1d2433] shadow-[0_1px_3px_rgba(29,36,51,0.12)]">
           <Sparkles className="w-4 h-4" aria-hidden="true" />
           <span>Badge unlocked!</span>
         </div>

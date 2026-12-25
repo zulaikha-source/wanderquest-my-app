@@ -123,7 +123,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="e.g. aina_explorer"
-                    className="w-full rounded-2xl border-[2.5px] border-[#1d2433] bg-white pl-10 pr-4 py-2.5 text-sm font-bold text-[#1d2433] placeholder:text-[#1d2433]/40 focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
+                    className="w-full rounded-2xl border border-[#1d2433]/15 bg-white pl-10 pr-4 py-2.5 text-sm font-bold text-[#1d2433] placeholder:text-[#1d2433]/40 focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
                   />
                 </div>
               </div>
@@ -148,7 +148,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="aina@example.my"
-                    className="w-full rounded-2xl border-[2.5px] border-[#1d2433] bg-white pl-10 pr-4 py-2.5 text-sm font-bold text-[#1d2433] placeholder:text-[#1d2433]/40 focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
+                    className="w-full rounded-2xl border border-[#1d2433]/15 bg-white pl-10 pr-4 py-2.5 text-sm font-bold text-[#1d2433] placeholder:text-[#1d2433]/40 focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
                   />
                 </div>
               </div>
@@ -167,7 +167,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="How Kancil greets you"
-                  className="w-full rounded-2xl border-[2.5px] border-[#1d2433] bg-white px-4 py-2.5 text-sm font-bold text-[#1d2433] placeholder:text-[#1d2433]/40 focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
+                  className="w-full rounded-2xl border border-[#1d2433]/15 bg-white px-4 py-2.5 text-sm font-bold text-[#1d2433] placeholder:text-[#1d2433]/40 focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
                 />
               </div>
 
@@ -191,7 +191,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Minimum 8 chars, letters & numbers"
-                    className="w-full rounded-2xl border-[2.5px] border-[#1d2433] bg-white pl-10 pr-11 py-2.5 text-sm font-bold text-[#1d2433] placeholder:text-[#1d2433]/40 focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
+                    className="w-full rounded-2xl border border-[#1d2433]/15 bg-white pl-10 pr-11 py-2.5 text-sm font-bold text-[#1d2433] placeholder:text-[#1d2433]/40 focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
                   />
                   <button
                     type="button"
@@ -244,7 +244,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Re-enter password"
-                    className="w-full rounded-2xl border-[2.5px] border-[#1d2433] bg-white pl-10 pr-4 py-2.5 text-sm font-bold text-[#1d2433] placeholder:text-[#1d2433]/40 focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
+                    className="w-full rounded-2xl border border-[#1d2433]/15 bg-white pl-10 pr-4 py-2.5 text-sm font-bold text-[#1d2433] placeholder:text-[#1d2433]/40 focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
                   />
                 </div>
               </div>

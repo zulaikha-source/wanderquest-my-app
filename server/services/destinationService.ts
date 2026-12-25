@@ -21,6 +21,36 @@ import {
   type AdaptiveLevelDTO,
 } from './bonusRoundService.ts';
 
+export interface AttractionVisitInfoDTO {
+  openingHours: string | null;
+  entryFee: string | null;
+  gettingThere: string | null;
+  bestTime: string | null;
+  officialUrl: string | null;
+  checkedAt: string | null;
+}
+
+function toVisitInfo(row: {
+  openingHours: string | null;
+  entryFee: string | null;
+  gettingThere: string | null;
+  bestTime: string | null;
+  officialUrl: string | null;
+  visitInfoCheckedAt: string | null;
+}): AttractionVisitInfoDTO | null {
+  if (!row.openingHours && !row.entryFee && !row.gettingThere && !row.bestTime) {
+    return null;
+  }
+  return {
+    openingHours: row.openingHours,
+    entryFee: row.entryFee,
+    gettingThere: row.gettingThere,
+    bestTime: row.bestTime,
+    officialUrl: row.officialUrl,
+    checkedAt: row.visitInfoCheckedAt,
+  };
+}
+
 export interface PublicDestinationSummary {
   id: number;
   name: string;
@@ -80,6 +110,7 @@ export interface DestinationDetailDTO {
     funFact: string;
     panoramaUrl: string | null;
     sortOrder: number;
+    visitInfo: AttractionVisitInfoDTO | null;
     huntCompletion: {
       completed: boolean;
       bestTimeSec: number;
@@ -380,6 +411,12 @@ export async function getDestinationDetailForUser(
       funFact: attractions.funFact,
       panoramaUrl: attractions.panoramaUrl,
       sortOrder: attractions.sortOrder,
+      openingHours: attractions.openingHours,
+      entryFee: attractions.entryFee,
+      gettingThere: attractions.gettingThere,
+      bestTime: attractions.bestTime,
+      officialUrl: attractions.officialUrl,
+      visitInfoCheckedAt: attractions.visitInfoCheckedAt,
     })
     .from(attractions)
     .where(eq(attractions.destinationId, dest.id))
@@ -597,6 +634,7 @@ export async function getDestinationDetailForUser(
       funFact: attr.funFact,
       panoramaUrl: attr.panoramaUrl,
       sortOrder: attr.sortOrder,
+      visitInfo: toVisitInfo(attr),
       huntCompletion: completionByAttr.get(attr.id) ?? null,
       hotspots: hotspotsByAttr.get(attr.id) || [],
       challenges: challengesByAttr.get(attr.id) || [],

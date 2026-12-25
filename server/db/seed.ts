@@ -16,6 +16,7 @@ import {
   users,
 } from '../../src/db/schema.ts';
 import { runAtomic, type Tx } from './atomic.ts';
+import { VISIT_INFO, VISIT_INFO_CHECKED_AT } from './visitInfo.ts';
 
 const BCRYPT_COST = 12;
 
@@ -135,6 +136,19 @@ interface AttractionSeedItem {
   sortOrder: number;
   challenges: ChallengeSeedItem[];
   hotspots: HotspotSeedItem[];
+}
+
+function visitInfoFor(attractionName: string) {
+  const info = VISIT_INFO[attractionName];
+  if (!info) return {};
+  return {
+    openingHours: info.openingHours,
+    entryFee: info.entryFee,
+    gettingThere: info.gettingThere,
+    bestTime: info.bestTime,
+    officialUrl: info.officialUrl,
+    visitInfoCheckedAt: VISIT_INFO_CHECKED_AT,
+  };
 }
 
 interface DestinationSeedItem {
@@ -2205,7 +2219,7 @@ const SHOP_ITEM_SEEDS: Array<{
 let seedPromise: Promise<void> | null = null;
 
 // Bump when seeded content changes so existing databases receive the update.
-const SEED_VERSION = '2026-12-22.d1-1';
+const SEED_VERSION = '2026-12-25.visit-info-1';
 
 async function runSeed(): Promise<void> {
   await prepareDatabase();
@@ -2308,10 +2322,26 @@ async function runContentSeed(tx: Tx): Promise<void> {
             funFact: attr.funFact,
             panoramaUrl: attr.panoramaUrl,
             sortOrder: attr.sortOrder,
+            ...visitInfoFor(attr.name),
           }))
         );
       } else {
         for (const attr of destSeed.attractions) {
+          // Existing databases: fill in "Plan your visit" info only where it is
+          // still empty, so an admin's own edits are never overwritten.
+          const info = visitInfoFor(attr.name);
+          if (info.openingHours) {
+            await tx
+              .update(attractions)
+              .set(info)
+              .where(
+                and(
+                  eq(attractions.destinationId, destRow.id),
+                  eq(attractions.name, attr.name),
+                  isNull(attractions.openingHours)
+                )
+              );
+          }
           if (attr.panoramaUrl) {
             await tx
               .update(attractions)
@@ -2349,6 +2379,7 @@ async function runContentSeed(tx: Tx): Promise<void> {
               description: batuSeed.description,
               funFact: batuSeed.funFact,
               panoramaUrl: batuSeed.panoramaUrl,
+              ...visitInfoFor(batuSeed.name),
             })
             .where(eq(attractions.id, klTowerRow.id));
 

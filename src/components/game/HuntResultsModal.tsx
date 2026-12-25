@@ -130,12 +130,12 @@ export const HuntResultsModal: React.FC<HuntResultsModalProps> = ({
       </div>
 
       {/* Results Modal Card */}
-      <div className="relative z-10 w-full max-w-[560px] rounded-[28px] border-[3px] border-[#1d2433] bg-[#fbf4e4] p-5 sm:p-6 shadow-[0_10px_0_#1d2433] my-auto space-y-5">
+      <div className="relative z-10 w-full max-w-[560px] rounded-[28px] border border-[#1d2433]/15 bg-[#fbf4e4] p-5 sm:p-6 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] my-auto space-y-5">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close results"
-          className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full border-2 border-[#1d2433] bg-[#fffdf7] hover:bg-[#e8a317]/30 flex items-center justify-center cursor-pointer"
+          className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full border border-[#1d2433]/15 bg-[#fffdf7] hover:bg-[#e8a317]/30 flex items-center justify-center cursor-pointer"
         >
           <X className="w-4 h-4 text-[#1d2433]" aria-hidden="true" />
         </button>
@@ -145,7 +145,7 @@ export const HuntResultsModal: React.FC<HuntResultsModalProps> = ({
           <div className="shrink-0 animate-wq-kancil-dance">
             <KancilMascot pose="cheering" size={88} />
           </div>
-          <div className="relative rounded-2xl border-[2.5px] border-[#1d2433] bg-[#fffdf7] px-4 py-2.5 shadow-[0_4px_0_#1d2433] text-center sm:text-left">
+          <div className="relative rounded-2xl border border-[#1d2433]/15 bg-[#fffdf7] px-4 py-2.5 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] text-center sm:text-left">
             <p className="font-display font-extrabold text-lg sm:text-xl text-[#1d2433] leading-tight" id="hunt-results-title">
               {speechText}
             </p>
@@ -164,7 +164,7 @@ export const HuntResultsModal: React.FC<HuntResultsModalProps> = ({
             return (
               <div
                 key={n}
-                className={`w-12 h-12 rounded-2xl border-[2.5px] border-[#1d2433] flex items-center justify-center shadow-[0_3px_0_#1d2433] ${
+                className={`w-12 h-12 rounded-2xl border border-[#1d2433]/15 flex items-center justify-center shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] ${
                   filled ? 'bg-[#e8a317]' : 'bg-[#e9dcc0]/75'
                 }`}
               >
@@ -181,7 +181,7 @@ export const HuntResultsModal: React.FC<HuntResultsModalProps> = ({
 
         {/* Time & Points Breakdown */}
         <div className="grid grid-cols-3 gap-2.5 text-center">
-          <div className="rounded-2xl border-2 border-[#1d2433] bg-[#fffdf7] p-2.5">
+          <div className="rounded-2xl border border-[#1d2433]/15 bg-[#fffdf7] p-2.5">
             <p className="text-[11px] font-extrabold text-[#1d2433]/65 flex items-center justify-center gap-1">
               <Clock className="w-3.5 h-3.5 text-[#0f7c8c]" aria-hidden="true" />
               Time
@@ -196,7 +196,7 @@ export const HuntResultsModal: React.FC<HuntResultsModalProps> = ({
             )}
           </div>
 
-          <div className="rounded-2xl border-2 border-[#1d2433] bg-[#fffdf7] p-2.5">
+          <div className="rounded-2xl border border-[#1d2433]/15 bg-[#fffdf7] p-2.5">
             <p className="text-[11px] font-extrabold text-[#1d2433]/65 flex items-center justify-center gap-1">
               <Sparkles className="w-3.5 h-3.5 text-[#e8a317]" aria-hidden="true" />
               Points
@@ -213,7 +213,7 @@ export const HuntResultsModal: React.FC<HuntResultsModalProps> = ({
             </p>
           </div>
 
-          <div className="rounded-2xl border-2 border-[#1d2433] bg-[#fffdf7] p-2.5">
+          <div className="rounded-2xl border border-[#1d2433]/15 bg-[#fffdf7] p-2.5">
             <p className="text-[11px] font-extrabold text-[#1d2433]/65">
               Decoys Hit
             </p>
@@ -227,8 +227,8 @@ export const HuntResultsModal: React.FC<HuntResultsModalProps> = ({
         </div>
 
         {/* Collectible Souvenir Card Unlocked */}
-        <div className="rounded-2xl border-[2.5px] border-[#1d2433] bg-[#fffdf7] p-3.5 shadow-[0_4px_0_#1d2433] flex flex-col sm:flex-row items-center gap-3.5">
-          <div className="w-full sm:w-36 h-20 rounded-xl border-2 border-[#1d2433] overflow-hidden shrink-0 bg-[#e9dcc0] flex items-center justify-center">
+        <div className="rounded-2xl border border-[#1d2433]/15 bg-[#fffdf7] p-3.5 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] flex flex-col sm:flex-row items-center gap-3.5">
+          <div className="w-full sm:w-36 h-20 rounded-xl border border-[#1d2433]/15 overflow-hidden shrink-0 bg-[#e9dcc0] flex items-center justify-center">
             {sceneKey ? (
               <MelakaSouvenirIllustration
                 sceneKey={sceneKey}
@@ -288,7 +288,7 @@ export const HuntResultsModal: React.FC<HuntResultsModalProps> = ({
 
         {/* Newly Earned Badge Highlight (e.g., Mata Helang) */}
         {newlyEarnedBadges.length > 0 && (
-          <div className="rounded-2xl border-[2.5px] border-[#1d2433] bg-[#e8a317]/20 p-3 flex flex-wrap items-center justify-center gap-3">
+          <div className="rounded-2xl border border-[#1d2433]/15 bg-[#e8a317]/20 p-3 flex flex-wrap items-center justify-center gap-3">
             {newlyEarnedBadges.map((badge) => (
               <div key={badge.id} className="flex items-center gap-2.5">
                 <BadgeMedal

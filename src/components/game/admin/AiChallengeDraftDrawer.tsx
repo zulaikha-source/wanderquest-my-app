@@ -134,7 +134,7 @@ export const AiChallengeDraftDrawer: React.FC<AiChallengeDraftDrawerProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Close AI challenge assistant"
-              className="w-9 h-9 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center cursor-pointer"
+              className="w-9 h-9 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -177,7 +177,7 @@ export const AiChallengeDraftDrawer: React.FC<AiChallengeDraftDrawerProps> = ({
             {drafts.map((draft, index) => (
               <div
                 key={draft.tempId}
-                className="rounded-2xl border-[2.5px] border-[#1d2433] bg-[#fffdf7] p-4 space-y-3.5"
+                className="rounded-2xl border border-[#1d2433]/15 bg-[#fffdf7] p-4 space-y-3.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-display font-extrabold text-sm text-[#0f7c8c]">

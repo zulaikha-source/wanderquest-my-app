@@ -84,14 +84,14 @@ export const QuestModal: React.FC<QuestModalProps> = ({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.94, y: 12 }}
         transition={{ duration: 0.2 }}
-        className="paper-grain w-full max-w-2xl rounded-3xl border-[3px] border-[#1d2433] shadow-[0_8px_0_#1d2433] overflow-hidden max-h-[92vh] flex flex-col"
+        className="paper-grain w-full max-w-2xl rounded-3xl border border-[#1d2433]/15 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] overflow-hidden max-h-[92vh] flex flex-col"
       >
         {/* Striped Awning Top */}
-        <div className="relative border-b-[2.5px] border-[#1d2433]">
+        <div className="relative border-b border-[#1d2433]/10">
           <div className={`h-6 w-full ${awningClass}`} />
           <div className="bg-[#fbf4e4] px-5 py-3 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-12 h-12 rounded-2xl bg-[#8fd3f4]/30 border-2 border-[#1d2433] flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-[#8fd3f4]/30 border border-[#1d2433]/15 flex items-center justify-center shrink-0">
                 <LandmarkIllustration id={stop.id} size={42} />
               </div>
               <div className="min-w-0">
@@ -114,7 +114,7 @@ export const QuestModal: React.FC<QuestModalProps> = ({
                 onClose();
               }}
               aria-label="Close quest dialog"
-              className="w-9 h-9 rounded-full border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+              className="w-9 h-9 rounded-full border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center shrink-0 cursor-pointer transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -185,7 +185,7 @@ export const QuestModal: React.FC<QuestModalProps> = ({
                       type="button"
                       onClick={() => handleChoose(idx)}
                       disabled={isAnsweredCorrectly}
-                      className={`text-left px-4 py-3 rounded-2xl border-[2.5px] border-[#1d2433] font-bold text-sm shadow-[0_3px_0_#1d2433] transition-all cursor-pointer active:translate-y-[2px] active:shadow-[0_1px_0_#1d2433] disabled:cursor-default ${btnStyle}`}
+                      className={`text-left px-4 py-3 rounded-2xl border border-[#1d2433]/15 font-bold text-sm shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] transition-all cursor-pointer active:translate-y-[1px] active:shadow-[0_1px_3px_rgba(29,36,51,0.12)] disabled:cursor-default ${btnStyle}`}
                     >
                       {choice}
                     </button>
@@ -210,7 +210,7 @@ export const QuestModal: React.FC<QuestModalProps> = ({
               )}
             </div>
           ) : (
-            <div className="rounded-3xl border-[2.5px] border-[#1d2433] bg-[#8fd3f4]/25 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="rounded-3xl border border-[#1d2433]/15 bg-[#8fd3f4]/25 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-4">
                 <BadgeMedal
                   title={stop.badgeTitle}

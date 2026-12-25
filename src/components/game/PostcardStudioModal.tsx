@@ -92,7 +92,7 @@ export const PostcardStudioModal: React.FC<PostcardStudioModalProps> = ({
       aria-labelledby="postcard-studio-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1d2433]/80 backdrop-blur-md"
     >
-      <div className="relative w-full max-w-2xl rounded-[30px] border-[3px] border-[#1d2433] bg-[#fbf4e4] p-6 sm:p-7 shadow-[0_12px_0_#1d2433] space-y-5 max-h-[92vh] overflow-y-auto">
+      <div className="relative w-full max-w-2xl rounded-[30px] border border-[#1d2433]/15 bg-[#fbf4e4] p-6 sm:p-7 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] space-y-5 max-h-[92vh] overflow-y-auto">
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1">
             <p className="text-xs font-extrabold tracking-widest text-[#0f7c8c]">
@@ -114,7 +114,7 @@ export const PostcardStudioModal: React.FC<PostcardStudioModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close postcard studio"
-            className="w-10 h-10 rounded-xl border-2 border-[#1d2433] bg-[#fffdf7] flex items-center justify-center hover:bg-[#f2e8cf] cursor-pointer"
+            className="w-10 h-10 rounded-xl border border-[#1d2433]/15 bg-[#fffdf7] flex items-center justify-center hover:bg-[#f2e8cf] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -163,8 +163,8 @@ export const PostcardStudioModal: React.FC<PostcardStudioModalProps> = ({
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="rounded-3xl border-[3px] border-[#1d2433] bg-[#fffdf7] p-4 shadow-[0_5px_0_#1d2433] space-y-3">
-              <div className="relative aspect-[4/3] w-full rounded-2xl border-2 border-[#1d2433] overflow-hidden bg-[#f2e8cf]">
+            <div className="rounded-3xl border border-[#1d2433]/15 bg-[#fffdf7] p-4 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] space-y-3">
+              <div className="relative aspect-[4/3] w-full rounded-2xl border border-[#1d2433]/15 overflow-hidden bg-[#f2e8cf]">
                 <img
                   src={postcard.imageDataUrl}
                   alt={`Illustrated postcard of ${postcard.destinationName}`}

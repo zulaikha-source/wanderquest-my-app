@@ -34,10 +34,10 @@ export const WoodenSignTab: React.FC<WoodenSignTabProps> = ({
       </div>
 
       <div
-        className={`relative flex items-center gap-2 rounded-2xl border-[2.5px] border-[#1d2433] px-4 py-2 transition-transform duration-150 origin-top group-hover:rotate-[1.2deg] group-active:translate-y-[2px] whitespace-nowrap shrink-0 ${
+        className={`relative flex items-center gap-2 rounded-2xl border border-[#1d2433]/15 px-4 py-2 transition-transform duration-150 origin-top group-hover:rotate-[1.2deg] group-active:translate-y-[1px] whitespace-nowrap shrink-0 ${
           active
-            ? 'bg-[#e8a317] text-[#1d2433] shadow-[0_3px_0_#1d2433]'
-            : 'bg-[#e9c893] text-[#1d2433] shadow-[0_3px_0_#1d2433] hover:bg-[#f2d5a4]'
+            ? 'bg-[#e8a317] text-[#1d2433] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)]'
+            : 'bg-[#e9c893] text-[#1d2433] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] hover:bg-[#f2d5a4]'
         }`}
       >
         <span

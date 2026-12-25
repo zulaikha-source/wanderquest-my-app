@@ -49,9 +49,9 @@ export const SignUpModal: React.FC<SignUpModalProps> = ({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.94, y: 12 }}
         transition={{ duration: 0.2 }}
-        className="paper-grain w-full max-w-lg rounded-3xl border-[3px] border-[#1d2433] shadow-[0_8px_0_#1d2433] overflow-hidden"
+        className="paper-grain w-full max-w-lg rounded-3xl border border-[#1d2433]/15 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] overflow-hidden"
       >
-        <div className="border-b-[2.5px] border-[#1d2433]">
+        <div className="border-b border-[#1d2433]/10">
           <div className="h-5 w-full awning-stripes-jungle" />
           <div className="bg-[#fbf4e4] px-5 py-3 flex items-center justify-between gap-3">
             <h2 id="signup-modal-title" className="font-display font-extrabold text-xl text-[#1d2433]">
@@ -64,7 +64,7 @@ export const SignUpModal: React.FC<SignUpModalProps> = ({
                 onClose();
               }}
               aria-label="Close sign up dialog"
-              className="w-8 h-8 rounded-full border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center cursor-pointer"
+              className="w-8 h-8 rounded-full border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -80,7 +80,7 @@ export const SignUpModal: React.FC<SignUpModalProps> = ({
           </div>
 
           <div className="flex flex-col sm:flex-row items-center gap-5">
-            <div className="rounded-3xl border-[2.5px] border-[#1d2433] bg-[#8fd3f4]/30 p-3 shrink-0">
+            <div className="rounded-3xl border border-[#1d2433]/15 bg-[#8fd3f4]/30 p-3 shrink-0">
               <PlayerAvatar hatColor={hatColor} shirtColor={shirtColor} size={100} />
             </div>
 
@@ -98,7 +98,7 @@ export const SignUpModal: React.FC<SignUpModalProps> = ({
                     if (error) setError('');
                   }}
                   placeholder="Enter your name"
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-[#ffffff] px-3 py-2 font-display font-bold text-base text-[#1d2433] focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-[#ffffff] px-3 py-2 font-display font-bold text-base text-[#1d2433] focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
                 />
               </label>
 
@@ -121,7 +121,7 @@ export const SignUpModal: React.FC<SignUpModalProps> = ({
                         setHatColor(s.hex);
                       }}
                       style={{ backgroundColor: s.hex }}
-                      className={`w-7 h-7 rounded-full border-2 border-[#1d2433] cursor-pointer ${
+                      className={`w-7 h-7 rounded-full border border-[#1d2433]/15 cursor-pointer ${
                         hatColor === s.hex ? 'ring-2 ring-[#0f7c8c] scale-110' : ''
                       }`}
                     />
@@ -144,7 +144,7 @@ export const SignUpModal: React.FC<SignUpModalProps> = ({
                         setShirtColor(s.hex);
                       }}
                       style={{ backgroundColor: s.hex }}
-                      className={`w-7 h-7 rounded-full border-2 border-[#1d2433] cursor-pointer ${
+                      className={`w-7 h-7 rounded-full border border-[#1d2433]/15 cursor-pointer ${
                         shirtColor === s.hex ? 'ring-2 ring-[#e2552d] scale-110' : ''
                       }`}
                     />

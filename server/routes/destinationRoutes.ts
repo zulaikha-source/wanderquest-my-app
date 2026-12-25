@@ -6,8 +6,21 @@ import {
   listDestinationsWithProgress,
   listPublicDestinations,
 } from '../services/destinationService.ts';
+import { getPlacePhotos } from '../services/placePhotoService.ts';
 
 export const destinationRouter = express.Router();
+
+// Real, free-licensed photos (Wikimedia Commons) with photographer + licence credits.
+// Public and read-only; the server fetches and caches them so browsers never call Wikipedia.
+destinationRouter.get('/place-photos', async (_req: Request, res: Response, next: NextFunction) => {
+  try {
+    const photos = await getPlacePhotos();
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.json(photos);
+  } catch (err) {
+    next(err);
+  }
+});
 
 destinationRouter.get(
   '/public/destinations',

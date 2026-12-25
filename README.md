@@ -65,6 +65,12 @@ RESET_SEED_PASSWORDS=""
    npm start
    ```
 
+### Realistic content
+
+- **Real photos**: destination and attraction photos are loaded at runtime from Wikimedia Commons (free licences only) by `server/services/placePhotoService.ts`, cached for 24 hours, and shown with the photographer and licence credit. Without internet the original illustrations are used automatically.
+- **Plan your visit**: every attraction has real opening hours, entry fees, transport and best-time-to-visit info (researched December 2026, `server/db/visitInfo.ts`). The page always shows the "checked on" date and a link to the official site. Admins can edit these fields in the Attractions tab.
+- **Photo hidden-object hunt**: the hunt scene uses the real attraction photo as its backdrop (players can switch back to the illustration).
+
 ---
 
 ## Architecture

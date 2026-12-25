@@ -28,7 +28,7 @@ export const RewardItemCard: React.FC<RewardItemCardProps> = ({
   return (
     <PaperCard awningVariant={awningVariant} interactive className="flex flex-col justify-between h-full">
       <div>
-        <div className="flex items-center justify-center h-28 rounded-2xl bg-[#8fd3f4]/25 border-2 border-[#1d2433] mb-3.5 relative overflow-hidden">
+        <div className="flex items-center justify-center h-28 rounded-2xl bg-[#8fd3f4]/25 border border-[#1d2433]/15 mb-3.5 relative overflow-hidden">
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-[#2f8f4e]/15" />
           <div className="relative z-10 transition-transform duration-200 hover:scale-105">
             {icon}
@@ -48,7 +48,7 @@ export const RewardItemCard: React.FC<RewardItemCardProps> = ({
         <div className="flex items-center gap-1.5 font-display font-extrabold text-base text-[#1d2433] tabular-nums">
           <span
             aria-hidden="true"
-            className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#e8a317] border-2 border-[#1d2433] text-[10px]"
+            className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#e8a317] border border-[#1d2433]/15 text-[10px]"
           >
             ★
           </span>

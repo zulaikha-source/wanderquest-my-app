@@ -27,7 +27,32 @@ interface AttractionFormState {
   funFact: string;
   panoramaUrl: string;
   sortOrder: string;
+  openingHours: string;
+  entryFee: string;
+  gettingThere: string;
+  bestTime: string;
+  officialUrl: string;
 }
+
+const EMPTY_VISIT_FIELDS = {
+  openingHours: '',
+  entryFee: '',
+  gettingThere: '',
+  bestTime: '',
+  officialUrl: '',
+};
+
+const VISIT_FIELDS: Array<{
+  key: 'openingHours' | 'entryFee' | 'gettingThere' | 'bestTime' | 'officialUrl';
+  label: string;
+  placeholder: string;
+}> = [
+  { key: 'openingHours', label: 'Opening hours', placeholder: 'Daily, 9am – 6pm' },
+  { key: 'entryFee', label: 'Entry fee', placeholder: 'Free / RM10 adult' },
+  { key: 'gettingThere', label: 'Getting there', placeholder: 'LRT to KLCC station' },
+  { key: 'bestTime', label: 'Best time to visit', placeholder: 'Early morning' },
+  { key: 'officialUrl', label: 'Official website (https://)', placeholder: 'https://…' },
+];
 
 export const AdminAttractionsTab: React.FC<AdminAttractionsTabProps> = ({
   attractions,
@@ -46,6 +71,7 @@ export const AdminAttractionsTab: React.FC<AdminAttractionsTabProps> = ({
     funFact: '',
     panoramaUrl: '',
     sortOrder: '1',
+    ...EMPTY_VISIT_FIELDS,
   });
   const [formError, setFormError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -82,6 +108,7 @@ export const AdminAttractionsTab: React.FC<AdminAttractionsTabProps> = ({
       funFact: '',
       panoramaUrl: '',
       sortOrder: '1',
+      ...EMPTY_VISIT_FIELDS,
     });
     setFormError(null);
     setShowForm(true);
@@ -96,6 +123,11 @@ export const AdminAttractionsTab: React.FC<AdminAttractionsTabProps> = ({
       funFact: attr.funFact,
       panoramaUrl: attr.panoramaUrl ?? '',
       sortOrder: String(attr.sortOrder),
+      openingHours: attr.openingHours ?? '',
+      entryFee: attr.entryFee ?? '',
+      gettingThere: attr.gettingThere ?? '',
+      bestTime: attr.bestTime ?? '',
+      officialUrl: attr.officialUrl ?? '',
     });
     setFormError(null);
     setShowForm(true);
@@ -127,6 +159,10 @@ export const AdminAttractionsTab: React.FC<AdminAttractionsTabProps> = ({
       setFormError('Sort order must be a whole number from 1 to 999.');
       return;
     }
+    if (form.officialUrl.trim() && !form.officialUrl.trim().startsWith('https://')) {
+      setFormError('Official website must start with https://');
+      return;
+    }
 
     setSaving(true);
     try {
@@ -137,6 +173,11 @@ export const AdminAttractionsTab: React.FC<AdminAttractionsTabProps> = ({
         funFact: form.funFact.trim(),
         panoramaUrl: form.panoramaUrl.trim() || null,
         sortOrder,
+        openingHours: form.openingHours.trim() || null,
+        entryFee: form.entryFee.trim() || null,
+        gettingThere: form.gettingThere.trim() || null,
+        bestTime: form.bestTime.trim() || null,
+        officialUrl: form.officialUrl.trim() || null,
       };
       if (editingId !== null) {
         await updateAdminAttractionApi(editingId, payload);
@@ -206,7 +247,7 @@ export const AdminAttractionsTab: React.FC<AdminAttractionsTabProps> = ({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search attractions..."
                 aria-label="Search attractions"
-                className="w-full rounded-xl border-2 border-[#1d2433] bg-white pl-9 pr-3 py-1.5 text-sm font-bold text-[#1d2433]"
+                className="w-full rounded-xl border border-[#1d2433]/15 bg-white pl-9 pr-3 py-1.5 text-sm font-bold text-[#1d2433]"
               />
             </div>
 
@@ -214,7 +255,7 @@ export const AdminAttractionsTab: React.FC<AdminAttractionsTabProps> = ({
               value={destFilter}
               onChange={(e) => setDestFilter(e.target.value)}
               aria-label="Filter by destination"
-              className="rounded-xl border-2 border-[#1d2433] bg-white px-3 py-1.5 text-sm font-bold text-[#1d2433]"
+              className="rounded-xl border border-[#1d2433]/15 bg-white px-3 py-1.5 text-sm font-bold text-[#1d2433]"
             >
               <option value="all">All Destinations</option>
               {destinations.map((d) => (
@@ -274,7 +315,7 @@ export const AdminAttractionsTab: React.FC<AdminAttractionsTabProps> = ({
                 type="button"
                 onClick={() => setShowForm(false)}
                 aria-label="Close attraction form"
-                className="w-8 h-8 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -288,7 +329,7 @@ export const AdminAttractionsTab: React.FC<AdminAttractionsTabProps> = ({
                   onChange={(e) =>
                     setForm((f) => ({ ...f, destinationId: e.target.value }))
                   }
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
                 >
                   {destinations.map((d) => (
                     <option key={d.id} value={String(d.id)}>
@@ -306,7 +347,7 @@ export const AdminAttractionsTab: React.FC<AdminAttractionsTabProps> = ({
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                   placeholder="e.g. Jonker Walk"
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
                 />
               </label>
 
@@ -318,7 +359,7 @@ export const AdminAttractionsTab: React.FC<AdminAttractionsTabProps> = ({
                   max={999}
                   value={form.sortOrder}
                   onChange={(e) => setForm((f) => ({ ...f, sortOrder: e.target.value }))}
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433] tabular-nums"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433] tabular-nums"
                 />
               </label>
             </div>
@@ -330,7 +371,7 @@ export const AdminAttractionsTab: React.FC<AdminAttractionsTabProps> = ({
                 maxLength={1000}
                 value={form.description}
                 onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-                className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-semibold text-[#1d2433]"
+                className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-semibold text-[#1d2433]"
               />
             </label>
 
@@ -341,7 +382,7 @@ export const AdminAttractionsTab: React.FC<AdminAttractionsTabProps> = ({
                 maxLength={600}
                 value={form.funFact}
                 onChange={(e) => setForm((f) => ({ ...f, funFact: e.target.value }))}
-                className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-semibold text-[#1d2433]"
+                className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-semibold text-[#1d2433]"
               />
             </label>
 
@@ -355,9 +396,35 @@ export const AdminAttractionsTab: React.FC<AdminAttractionsTabProps> = ({
                 value={form.panoramaUrl}
                 onChange={(e) => setForm((f) => ({ ...f, panoramaUrl: e.target.value }))}
                 placeholder="/panoramas/penang-hill.jpg"
-                className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
+                className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
               />
             </label>
+
+            <fieldset className="rounded-xl border border-[#1d2433]/10 bg-[#f7f4ec] p-3 space-y-3">
+              <legend className="px-1 text-xs font-extrabold text-[#0f7c8c] uppercase tracking-wide">
+                Plan your visit (real travel info, optional)
+              </legend>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {VISIT_FIELDS.map((field) => (
+                  <label key={field.key} className="block">
+                    <span className="text-xs font-extrabold text-[#1d2433]/80">{field.label}</span>
+                    <input
+                      type={field.key === 'officialUrl' ? 'url' : 'text'}
+                      maxLength={field.key === 'officialUrl' ? 500 : 300}
+                      value={form[field.key]}
+                      onChange={(e) =>
+                        setForm((f) => ({ ...f, [field.key]: e.target.value }))
+                      }
+                      placeholder={field.placeholder}
+                      className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-semibold text-[#1d2433]"
+                    />
+                  </label>
+                ))}
+              </div>
+              <p className="text-[11px] font-semibold text-[#1d2433]/60">
+                Saving changes here stamps today's date as "info checked on".
+              </p>
+            </fieldset>
 
             {formError && (
               <p role="alert" className="text-xs font-extrabold text-[#e2552d]">
@@ -437,7 +504,7 @@ export const AdminAttractionsTab: React.FC<AdminAttractionsTabProps> = ({
                           type="button"
                           onClick={() => void handleDraftWithAi(attr)}
                           disabled={aiLoading && aiTarget?.id === attr.id}
-                          className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#1d2433] bg-[#8fd3f4]/40 hover:bg-[#8fd3f4]/70 px-2.5 py-1.5 text-xs font-extrabold text-[#1d2433] cursor-pointer whitespace-nowrap"
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-[#1d2433]/15 bg-[#8fd3f4]/40 hover:bg-[#8fd3f4]/70 px-2.5 py-1.5 text-xs font-extrabold text-[#1d2433] cursor-pointer whitespace-nowrap"
                         >
                           <Sparkles className="w-3.5 h-3.5 text-[#0f7c8c]" />
                           <span>Draft challenges with AI</span>
@@ -447,7 +514,7 @@ export const AdminAttractionsTab: React.FC<AdminAttractionsTabProps> = ({
                           title="Edit attraction"
                           aria-label={`Edit ${attr.name}`}
                           onClick={() => openEdit(attr)}
-                          className="p-2 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#8fd3f4]/40 cursor-pointer"
+                          className="p-2 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#8fd3f4]/40 cursor-pointer"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                         </button>
@@ -459,7 +526,7 @@ export const AdminAttractionsTab: React.FC<AdminAttractionsTabProps> = ({
                             setDeleteError(null);
                             setDeleteTarget(attr);
                           }}
-                          className="p-2 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#e2552d]/20 cursor-pointer"
+                          className="p-2 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#e2552d]/20 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5 text-[#e2552d]" />
                         </button>

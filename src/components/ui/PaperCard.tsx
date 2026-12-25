@@ -30,22 +30,18 @@ export const PaperCard: React.FC<PaperCardProps> = ({
     <Tag
       type={onClick ? 'button' : undefined}
       onClick={onClick}
-      className={`paper-grain text-left rounded-3xl border-[2.5px] border-[#1d2433] shadow-[0_5px_0_#1d2433] overflow-hidden transition-transform duration-200 ease-out ${
+      className={`paper-grain text-left rounded-3xl border border-[#1d2433]/10 bg-white/70 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] overflow-hidden transition-transform duration-200 ease-out ${
         interactive || onClick
-          ? 'cursor-pointer hover:-translate-y-1 hover:-rotate-[0.6deg] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]'
+          ? 'cursor-pointer hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-18px_rgba(29,36,51,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]'
           : ''
       } ${className}`}
     >
       {awningVariant && (
-        <div className="relative border-b-[2.5px] border-[#1d2433]">
-          <div className={`h-5 w-full ${awningClass}`} />
-          <div
-            aria-hidden="true"
-            className="h-2.5 w-full bg-[#fbf4e4] border-t-2 border-[#1d2433]/20 flex items-center justify-between px-3"
-          />
+        <div className="relative">
+          <div className={`h-1.5 w-full ${awningClass}`} />
           {awningLabel && (
-            <div className="bg-[#fbf4e4] px-4 pb-2 pt-0.5 flex items-center justify-between">
-              <span className="font-display font-bold text-xs tracking-wide text-[#0f7c8c]">
+            <div className="px-4 pt-3 -mb-2 flex items-center justify-between">
+              <span className="font-display font-bold text-[11px] uppercase tracking-[0.12em] text-[#0f7c8c]">
                 {awningLabel}
               </span>
             </div>

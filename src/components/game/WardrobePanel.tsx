@@ -67,13 +67,13 @@ export const WardrobePanel: React.FC<WardrobePanelProps> = ({
     <PaperCard awningVariant="jungle" awningLabel={title}>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Large Avatar + Mini Passport Preview */}
-        <div className="lg:col-span-4 flex flex-col items-center gap-4 rounded-3xl border-[2.5px] border-[#1d2433] bg-gradient-to-b from-[#8fd3f4]/40 via-[#fbf4e4] to-[#e9c893]/45 p-5 shadow-[0_4px_0_#1d2433]">
+        <div className="lg:col-span-4 flex flex-col items-center gap-4 rounded-3xl border border-[#1d2433]/15 bg-gradient-to-b from-[#8fd3f4]/40 via-[#fbf4e4] to-[#e9c893]/45 p-5 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)]">
           <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0f7c8c]">
             <Shirt className="w-4 h-4" aria-hidden="true" />
             <span>{displayName}</span>
           </div>
 
-          <div className="relative flex items-center justify-center rounded-full border-[3px] border-[#1d2433] bg-[#fffdf7] w-44 h-44 shadow-[0_4px_0_#1d2433]">
+          <div className="relative flex items-center justify-center rounded-full border border-[#1d2433]/15 bg-[#fffdf7] w-44 h-44 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)]">
             <PlayerAvatar
               equippedHat={equippedHat}
               equippedOutfit={equippedOutfit}
@@ -82,9 +82,9 @@ export const WardrobePanel: React.FC<WardrobePanelProps> = ({
           </div>
 
           {/* Mini Passport Cover + Stickers Preview */}
-          <div className="w-full rounded-2xl border-2 border-[#1d2433] bg-[#fffdf7] p-3 flex items-center gap-3">
+          <div className="w-full rounded-2xl border border-[#1d2433]/15 bg-[#fffdf7] p-3 flex items-center gap-3">
             <div
-              className={`relative w-12 h-16 rounded-lg border-2 border-[#1d2433] ${coverTheme.outerBg} flex flex-col items-center justify-center shrink-0 shadow-[0_2px_0_#1d2433]`}
+              className={`relative w-12 h-16 rounded-lg border border-[#1d2433]/15 ${coverTheme.outerBg} flex flex-col items-center justify-center shrink-0 shadow-[0_1px_3px_rgba(29,36,51,0.12)]`}
               aria-label={`Equipped passport cover: ${coverTheme.label}`}
             >
               <div className="w-8 h-12 rounded-sm border border-[#e8a317]/80 flex items-center justify-center">
@@ -156,7 +156,7 @@ export const WardrobePanel: React.FC<WardrobePanelProps> = ({
                             className={`rounded-2xl border-[2.5px] p-2.5 flex flex-col items-center gap-1.5 text-center transition-all cursor-pointer disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c] ${
                               item.equipped
                                 ? 'border-[#2f8f4e] bg-[#e9f8ee] shadow-[0_3px_0_#2f8f4e]'
-                                : 'border-[#1d2433] bg-[#fffdf7] shadow-[0_3px_0_#1d2433] hover:-translate-y-0.5 hover:bg-[#fff9ec]'
+                                : 'border-[#1d2433] bg-[#fffdf7] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] hover:-translate-y-0.5 hover:bg-[#fff9ec]'
                             }`}
                           >
                             <div className="w-14 h-14 rounded-xl border-2 border-[#1d2433]/15 bg-[#fbf4e4] flex items-center justify-center">
@@ -166,7 +166,7 @@ export const WardrobePanel: React.FC<WardrobePanelProps> = ({
                               {item.name}
                             </span>
                             <span
-                              className={`inline-flex items-center gap-1 rounded-lg border-[1.5px] border-[#1d2433] px-2 py-0.5 text-[10px] font-extrabold ${
+                              className={`inline-flex items-center gap-1 rounded-lg border border-[#1d2433]/15 px-2 py-0.5 text-[10px] font-extrabold ${
                                 item.equipped
                                   ? 'bg-[#2f8f4e] text-[#fbf4e4]'
                                   : 'bg-[#e9c893] text-[#1d2433]'

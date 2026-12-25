@@ -188,7 +188,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 w-full bg-[#fbf4e4]/96 backdrop-blur-md border-b-[2.5px] border-[#1d2433] shadow-[0_3px_0_rgba(29,36,51,0.12)]"
+      className="sticky top-0 z-40 w-full bg-[#fbf4e4]/85 backdrop-blur-md border-b border-[#1d2433]/10 shadow-[0_6px_20px_-14px_rgba(29,36,51,0.35)]"
     >
       <div className="max-w-[1400px] mx-auto px-3 sm:px-5 h-[66px] flex items-center justify-between gap-2 min-[900px]:gap-3">
         {/* Left: WanderQuest MY Logo */}
@@ -211,10 +211,10 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
               type="button"
               onClick={() => handleNavClick(item.id)}
               aria-current={item.active ? 'page' : undefined}
-              className={`relative inline-flex items-center gap-1.5 rounded-xl border-[2px] border-[#1d2433] px-2.5 min-[1100px]:px-3 py-1.5 font-display font-bold text-xs min-[1100px]:text-[13px] whitespace-nowrap shrink-0 cursor-pointer transition-all active:translate-y-[1px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c] ${
+              className={`relative inline-flex items-center gap-1.5 rounded-full px-2.5 min-[1100px]:px-3.5 py-1.5 font-display font-semibold text-xs min-[1100px]:text-[13px] whitespace-nowrap shrink-0 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c] ${
                 item.active
-                  ? 'bg-[#e8a317] text-[#1d2433] shadow-[0_2px_0_#1d2433]'
-                  : 'bg-[#e9c893] text-[#1d2433] shadow-[0_2px_0_#1d2433] hover:bg-[#f2d5a4]'
+                  ? 'bg-[#0f7c8c] text-white shadow-[0_6px_16px_-8px_rgba(15,124,140,0.8)]'
+                  : 'bg-transparent text-[#1d2433]/75 hover:bg-[#1d2433]/[0.06] hover:text-[#1d2433]'
               }`}
             >
               <span
@@ -243,12 +243,12 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                   setMobileMenuOpen(false);
                   setPlayerMenuOpen((prev) => !prev);
                 }}
-                className={`flex items-center gap-1.5 sm:gap-2 rounded-2xl border-[2.5px] border-[#1d2433] pl-1 pr-2 py-1 shadow-[0_2.5px_0_#1d2433] cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c] ${
+                className={`flex items-center gap-1.5 sm:gap-2 rounded-2xl border border-[#1d2433]/15 pl-1 pr-2 py-1 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c] ${
                   playerMenuOpen ? 'bg-[#f2d5a4]' : 'bg-[#fffdf7] hover:bg-[#f7eed7]'
                 }`}
               >
                 {/* Avatar circle */}
-                <span className="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-[#1d2433] bg-[#8fd3f4]/45 overflow-hidden shrink-0 flex items-center justify-center">
+                <span className="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-[#1d2433]/15 bg-[#8fd3f4]/45 overflow-hidden shrink-0 flex items-center justify-center">
                   <PlayerAvatar
                     size={36}
                     hatColor="#e8a317"
@@ -314,7 +314,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                 <div
                   role="menu"
                   aria-label="Player account menu"
-                  className="absolute right-0 top-[calc(100%+8px)] w-60 rounded-2xl border-[2.5px] border-[#1d2433] bg-[#fbf4e4] p-2 shadow-[0_6px_0_#1d2433] z-50 space-y-1.5"
+                  className="absolute right-0 top-[calc(100%+8px)] w-60 rounded-2xl border border-[#1d2433]/15 bg-[#fbf4e4] p-2 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] z-50 space-y-1.5"
                 >
                   {/* Compact player summary */}
                   <div className="px-2.5 py-2 rounded-xl border-2 border-[#1d2433]/15 bg-[#fffdf7]">
@@ -361,7 +361,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                         <span>Music</span>
                       </span>
                       <span
-                        className={`px-2 py-0.5 rounded-lg border-[1.5px] border-[#1d2433] text-[10px] font-extrabold ${
+                        className={`px-2 py-0.5 rounded-lg border border-[#1d2433]/15 text-[10px] font-extrabold ${
                           musicEnabled
                             ? 'bg-[#2f8f4e] text-[#fbf4e4]'
                             : 'bg-[#e9dcc0] text-[#1d2433]/75'
@@ -387,7 +387,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                         <span>SFX</span>
                       </span>
                       <span
-                        className={`px-2 py-0.5 rounded-lg border-[1.5px] border-[#1d2433] text-[10px] font-extrabold ${
+                        className={`px-2 py-0.5 rounded-lg border border-[#1d2433]/15 text-[10px] font-extrabold ${
                           sfxEnabled
                             ? 'bg-[#e8a317] text-[#1d2433]'
                             : 'bg-[#e9dcc0] text-[#1d2433]/75'
@@ -408,7 +408,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                         setPlayerMenuOpen(false);
                         onLogout();
                       }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl border-[2px] border-[#1d2433] bg-[#e2552d] text-[#fbf4e4] font-display font-bold text-sm shadow-[0_2px_0_#1d2433] hover:bg-[#c94621] active:translate-y-[1px] cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl border border-[#1d2433]/15 bg-[#e2552d] text-[#fbf4e4] font-display font-bold text-sm shadow-[0_1px_3px_rgba(29,36,51,0.12)] hover:bg-[#c94621] active:translate-y-[1px] cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
                     >
                       <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>Log out</span>
@@ -425,7 +425,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                 aria-pressed={musicEnabled}
                 aria-label={musicEnabled ? 'Turn background music off' : 'Turn background music on'}
                 title={musicEnabled ? 'Music On' : 'Music Off'}
-                className={`inline-flex items-center justify-center w-9 h-9 rounded-xl border-[2px] border-[#1d2433] shadow-[0_2px_0_#1d2433] cursor-pointer transition-all active:translate-y-[1px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c] ${
+                className={`inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[#1d2433]/15 shadow-[0_1px_3px_rgba(29,36,51,0.12)] cursor-pointer transition-all active:translate-y-[1px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c] ${
                   musicEnabled
                     ? 'bg-[#2f8f4e] text-[#fbf4e4]'
                     : 'bg-[#fbf4e4] text-[#1d2433] hover:bg-[#f2e8cf]'
@@ -439,7 +439,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                 aria-pressed={sfxEnabled}
                 aria-label={sfxEnabled ? 'Mute sound effects' : 'Enable sound effects'}
                 title={sfxEnabled ? 'SFX On' : 'SFX Off'}
-                className={`inline-flex items-center justify-center w-9 h-9 rounded-xl border-[2px] border-[#1d2433] shadow-[0_2px_0_#1d2433] cursor-pointer transition-all active:translate-y-[1px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c] ${
+                className={`inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[#1d2433]/15 shadow-[0_1px_3px_rgba(29,36,51,0.12)] cursor-pointer transition-all active:translate-y-[1px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c] ${
                   sfxEnabled
                     ? 'bg-[#e8a317] text-[#1d2433]'
                     : 'bg-[#fbf4e4] text-[#1d2433]/70 hover:bg-[#f2e8cf]'
@@ -465,7 +465,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
               setPlayerMenuOpen(false);
               setMobileMenuOpen((prev) => !prev);
             }}
-            className={`min-[900px]:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl border-[2.5px] border-[#1d2433] shadow-[0_2px_0_#1d2433] cursor-pointer transition-colors active:translate-y-[1px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c] ${
+            className={`min-[900px]:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[#1d2433]/15 shadow-[0_1px_3px_rgba(29,36,51,0.12)] cursor-pointer transition-colors active:translate-y-[1px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c] ${
               mobileMenuOpen
                 ? 'bg-[#e8a317] text-[#1d2433]'
                 : 'bg-[#e9c893] text-[#1d2433] hover:bg-[#f2d5a4]'
@@ -490,7 +490,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
         <div className="overflow-hidden">
           <nav
             aria-label={user ? 'Mobile explorer navigation' : 'Mobile guest navigation'}
-            className="border-b-[2.5px] border-[#1d2433] bg-[#f6ecd4] px-3 py-2.5 flex flex-col gap-1.5 shadow-[0_6px_0_rgba(29,36,51,0.18)]"
+            className="border-b border-[#1d2433]/10 bg-[#f6ecd4] px-3 py-2.5 flex flex-col gap-1.5 shadow-[0_6px_0_rgba(29,36,51,0.18)]"
           >
             {navItems.map((item) => (
               <button
@@ -499,10 +499,10 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                 tabIndex={mobileMenuOpen ? 0 : -1}
                 onClick={() => handleNavClick(item.id)}
                 aria-current={item.active ? 'page' : undefined}
-                className={`w-full flex items-center gap-2.5 rounded-xl border-[2px] border-[#1d2433] px-3.5 py-2 font-display font-bold text-sm text-left cursor-pointer transition-colors ${
+                className={`w-full flex items-center gap-2.5 rounded-xl border border-[#1d2433]/15 px-3.5 py-2 font-display font-bold text-sm text-left cursor-pointer transition-colors ${
                   item.active
-                    ? 'bg-[#e8a317] text-[#1d2433] shadow-[0_2px_0_#1d2433]'
-                    : 'bg-[#fffdf7] text-[#1d2433] hover:bg-[#e9c893]/60 shadow-[0_2px_0_rgba(29,36,51,0.2)]'
+                    ? 'bg-[#0f7c8c] text-white'
+                    : 'bg-white text-[#1d2433] hover:bg-[#1d2433]/[0.05]'
                 }`}
               >
                 {item.icon}

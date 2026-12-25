@@ -80,7 +80,7 @@ export const PassportView: React.FC<PassportViewProps> = ({
         <div className="lg:col-span-5 space-y-6">
           <PaperCard awningVariant="orange" awningLabel="Traveller Profile & Outfit">
             <div className="flex flex-col sm:flex-row items-center gap-5">
-              <div className="rounded-3xl border-[2.5px] border-[#1d2433] bg-[#8fd3f4]/30 p-3 shadow-[0_4px_0_#1d2433] shrink-0">
+              <div className="rounded-3xl border border-[#1d2433]/15 bg-[#8fd3f4]/30 p-3 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] shrink-0">
                 <PlayerAvatar
                   hatColor={traveller.hatColor}
                   shirtColor={traveller.shirtColor}
@@ -100,7 +100,7 @@ export const PassportView: React.FC<PassportViewProps> = ({
                     maxLength={24}
                     value={traveller.name}
                     onChange={(e) => onUpdateProfile({ name: e.target.value })}
-                    className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-[#ffffff] px-3 py-1.5 font-display font-bold text-base text-[#1d2433] focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
+                    className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-[#ffffff] px-3 py-1.5 font-display font-bold text-base text-[#1d2433] focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
                   />
                 </label>
 
@@ -137,9 +137,9 @@ export const PassportView: React.FC<PassportViewProps> = ({
                           onUpdateProfile({ hatColor: swatch.hex });
                         }}
                         style={{ backgroundColor: swatch.hex }}
-                        className={`w-9 h-9 rounded-full border-[2.5px] border-[#1d2433] transition-transform cursor-pointer ${
+                        className={`w-9 h-9 rounded-full border border-[#1d2433]/15 transition-transform cursor-pointer ${
                           active
-                            ? 'scale-110 ring-3 ring-[#0f7c8c] shadow-[0_3px_0_#1d2433]'
+                            ? 'scale-110 ring-3 ring-[#0f7c8c] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)]'
                             : 'hover:scale-105'
                         }`}
                       />
@@ -166,9 +166,9 @@ export const PassportView: React.FC<PassportViewProps> = ({
                           onUpdateProfile({ shirtColor: swatch.hex });
                         }}
                         style={{ backgroundColor: swatch.hex }}
-                        className={`w-9 h-9 rounded-full border-[2.5px] border-[#1d2433] transition-transform cursor-pointer ${
+                        className={`w-9 h-9 rounded-full border border-[#1d2433]/15 transition-transform cursor-pointer ${
                           active
-                            ? 'scale-110 ring-3 ring-[#e2552d] shadow-[0_3px_0_#1d2433]'
+                            ? 'scale-110 ring-3 ring-[#e2552d] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)]'
                             : 'hover:scale-105'
                         }`}
                       />
@@ -230,13 +230,13 @@ export const PassportView: React.FC<PassportViewProps> = ({
         <div className="lg:col-span-7 space-y-6">
           {/* Decorated Passport Cover Frame + Stickers */}
           <div
-            className={`relative rounded-[28px] border-[3px] border-[#1d2433] p-4 sm:p-5 shadow-[0_8px_0_#1d2433] ${passportCoverTheme}`}
+            className={`relative rounded-[28px] border border-[#1d2433]/15 p-4 sm:p-5 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] ${passportCoverTheme}`}
           >
             {/* Passport Cover Header Strip */}
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4 px-1">
               <div className="flex items-center gap-3">
                 {equippedCover && (
-                  <div className="rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] p-1">
+                  <div className="rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] p-1">
                     <ShopItemIcon icon={equippedCover} size={38} />
                   </div>
                 )}
@@ -258,7 +258,7 @@ export const PassportView: React.FC<PassportViewProps> = ({
                   equippedStickers.map((s, idx) => (
                     <div
                       key={`${s}-${idx}`}
-                      className={`p-1 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] shadow-[0_2px_0_#1d2433] ${
+                      className={`p-1 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] shadow-[0_1px_3px_rgba(29,36,51,0.12)] ${
                         idx % 2 === 0 ? '-rotate-6' : 'rotate-6'
                       }`}
                       title={`Sticker: ${s.replace(/-/g, ' ')}`}
@@ -270,7 +270,7 @@ export const PassportView: React.FC<PassportViewProps> = ({
                   <button
                     type="button"
                     onClick={onOpenWardrobe}
-                    className="px-3 py-1 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] text-[#1d2433] font-display font-bold text-xs cursor-pointer hover:bg-[#e8a317]"
+                    className="px-3 py-1 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] text-[#1d2433] font-display font-bold text-xs cursor-pointer hover:bg-[#e8a317]"
                   >
                     + Add Stickers
                   </button>
@@ -331,7 +331,7 @@ export const PassportView: React.FC<PassportViewProps> = ({
                 {ownedItems.map((item) => (
                   <div
                     key={item.itemId}
-                    className="rounded-2xl border-2 border-[#1d2433] bg-[#ffffff]/70 p-3 flex flex-col items-center text-center shadow-[0_3px_0_#1d2433]"
+                    className="rounded-2xl border border-[#1d2433]/15 bg-[#ffffff]/70 p-3 flex flex-col items-center text-center shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)]"
                   >
                     <ShopItemIcon icon={item.icon} size={56} />
                     <p className="font-display font-bold text-sm text-[#1d2433] mt-2 leading-tight">

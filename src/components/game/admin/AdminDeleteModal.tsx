@@ -28,10 +28,10 @@ export const AdminDeleteModal: React.FC<AdminDeleteModalProps> = ({
       aria-labelledby="admin-delete-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#1d2433]/65 backdrop-blur-xs p-4"
     >
-      <div className="w-full max-w-md rounded-3xl border-[3px] border-[#1d2433] bg-[#fbf4e4] p-6 shadow-[0_8px_0_#1d2433] space-y-4">
+      <div className="w-full max-w-md rounded-3xl border border-[#1d2433]/15 bg-[#fbf4e4] p-6 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl border-2 border-[#1d2433] bg-[#e2552d]/15 flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-2xl border border-[#1d2433]/15 bg-[#e2552d]/15 flex items-center justify-center shrink-0">
               <AlertTriangle className="w-5 h-5 text-[#e2552d]" aria-hidden="true" />
             </div>
             <div>
@@ -52,7 +52,7 @@ export const AdminDeleteModal: React.FC<AdminDeleteModalProps> = ({
             onClick={onCancel}
             disabled={busy}
             aria-label="Close confirmation dialog"
-            className="w-8 h-8 rounded-xl border-2 border-[#1d2433] bg-white hover:bg-[#f2e8cf] flex items-center justify-center cursor-pointer"
+            className="w-8 h-8 rounded-xl border border-[#1d2433]/15 bg-white hover:bg-[#f2e8cf] flex items-center justify-center cursor-pointer"
           >
             <X className="w-4 h-4 text-[#1d2433]" />
           </button>

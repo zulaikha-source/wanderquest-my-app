@@ -199,7 +199,7 @@ export const TripPlannerSection: React.FC<TripPlannerSectionProps> = ({
               id="planner-days"
               value={days}
               onChange={(e) => setDays(Number(e.target.value))}
-              className="w-full rounded-xl border-2 border-[#1d2433] bg-[#fffdf7] px-3 py-2.5 text-sm font-bold text-[#1d2433] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
+              className="w-full rounded-xl border border-[#1d2433]/15 bg-[#fffdf7] px-3 py-2.5 text-sm font-bold text-[#1d2433] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
             >
               {[1, 2, 3, 4, 5, 6, 7].map((d) => (
                 <option key={d} value={d}>
@@ -226,7 +226,7 @@ export const TripPlannerSection: React.FC<TripPlannerSectionProps> = ({
               required
               value={budgetRm}
               onChange={(e) => setBudgetRm(Number(e.target.value))}
-              className="w-full rounded-xl border-2 border-[#1d2433] bg-[#fffdf7] px-3 py-2.5 text-sm font-bold text-[#1d2433] tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
+              className="w-full rounded-xl border border-[#1d2433]/15 bg-[#fffdf7] px-3 py-2.5 text-sm font-bold text-[#1d2433] tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
             />
           </div>
 
@@ -248,7 +248,7 @@ export const TripPlannerSection: React.FC<TripPlannerSectionProps> = ({
                 value={interests}
                 onChange={(e) => setInterests(e.target.value)}
                 placeholder="e.g. street food, heritage, sunrise views"
-                className="flex-1 rounded-xl border-2 border-[#1d2433] bg-[#fffdf7] px-3 py-2.5 text-sm font-bold text-[#1d2433] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
+                className="flex-1 rounded-xl border border-[#1d2433]/15 bg-[#fffdf7] px-3 py-2.5 text-sm font-bold text-[#1d2433] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
               />
               <ChunkyButton
                 type="submit"
@@ -301,7 +301,7 @@ export const TripPlannerSection: React.FC<TripPlannerSectionProps> = ({
         {/* Day-by-Day Itinerary Display */}
         {plan && (
           <div className="space-y-5 pt-2 border-t-2 border-[#1d2433]/15">
-            <div className="rounded-2xl border-[2.5px] border-[#1d2433] bg-[#fffdf7] p-5 shadow-[0_4px_0_#1d2433] space-y-2">
+            <div className="rounded-2xl border border-[#1d2433]/15 bg-[#fffdf7] p-5 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h4 className="font-display font-extrabold text-xl text-[#1d2433]">
                   {plan.tripTitle}
@@ -322,7 +322,7 @@ export const TripPlannerSection: React.FC<TripPlannerSectionProps> = ({
               {plan.days.map((day) => (
                 <div
                   key={day.dayNumber}
-                  className="rounded-2xl border-[2.5px] border-[#1d2433] bg-[#fffdf7] p-5 shadow-[0_4px_0_#1d2433] space-y-3"
+                  className="rounded-2xl border border-[#1d2433]/15 bg-[#fffdf7] p-5 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] space-y-3"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>

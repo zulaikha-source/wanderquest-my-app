@@ -174,7 +174,7 @@ export const AdminDestinationsTab: React.FC<AdminDestinationsTabProps> = ({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search destinations or states..."
               aria-label="Search destinations"
-              className="w-full rounded-xl border-2 border-[#1d2433] bg-white pl-9 pr-3 py-1.5 text-sm font-bold text-[#1d2433]"
+              className="w-full rounded-xl border border-[#1d2433]/15 bg-white pl-9 pr-3 py-1.5 text-sm font-bold text-[#1d2433]"
             />
           </div>
 
@@ -203,7 +203,7 @@ export const AdminDestinationsTab: React.FC<AdminDestinationsTabProps> = ({
                 type="button"
                 onClick={() => setShowForm(false)}
                 aria-label="Close destination form"
-                className="w-8 h-8 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -218,7 +218,7 @@ export const AdminDestinationsTab: React.FC<AdminDestinationsTabProps> = ({
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                   placeholder="e.g. Kota Kinabalu"
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
                 />
               </label>
 
@@ -230,7 +230,7 @@ export const AdminDestinationsTab: React.FC<AdminDestinationsTabProps> = ({
                   value={form.state}
                   onChange={(e) => setForm((f) => ({ ...f, state: e.target.value }))}
                   placeholder="e.g. Sabah"
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
                 />
               </label>
 
@@ -241,7 +241,7 @@ export const AdminDestinationsTab: React.FC<AdminDestinationsTabProps> = ({
                   step="any"
                   value={form.latitude}
                   onChange={(e) => setForm((f) => ({ ...f, latitude: e.target.value }))}
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433] tabular-nums"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433] tabular-nums"
                 />
               </label>
 
@@ -252,7 +252,7 @@ export const AdminDestinationsTab: React.FC<AdminDestinationsTabProps> = ({
                   step="any"
                   value={form.longitude}
                   onChange={(e) => setForm((f) => ({ ...f, longitude: e.target.value }))}
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433] tabular-nums"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433] tabular-nums"
                 />
               </label>
             </div>
@@ -268,7 +268,7 @@ export const AdminDestinationsTab: React.FC<AdminDestinationsTabProps> = ({
                   value={form.imageUrl}
                   onChange={(e) => setForm((f) => ({ ...f, imageUrl: e.target.value }))}
                   placeholder="/images/kuala-lumpur.svg or https://..."
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
                 />
               </label>
               <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -294,7 +294,7 @@ export const AdminDestinationsTab: React.FC<AdminDestinationsTabProps> = ({
                 value={form.description}
                 onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
                 placeholder="Describe this Malaysian destination for travellers..."
-                className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-semibold text-[#1d2433]"
+                className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-semibold text-[#1d2433]"
               />
             </label>
 
@@ -380,7 +380,7 @@ export const AdminDestinationsTab: React.FC<AdminDestinationsTabProps> = ({
                           title="Edit destination"
                           aria-label={`Edit ${dest.name}`}
                           onClick={() => openEdit(dest)}
-                          className="p-2 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#8fd3f4]/40 cursor-pointer"
+                          className="p-2 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#8fd3f4]/40 cursor-pointer"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                         </button>
@@ -392,7 +392,7 @@ export const AdminDestinationsTab: React.FC<AdminDestinationsTabProps> = ({
                             setDeleteError(null);
                             setDeleteTarget(dest);
                           }}
-                          className="p-2 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#e2552d]/20 cursor-pointer"
+                          className="p-2 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#e2552d]/20 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5 text-[#e2552d]" />
                         </button>

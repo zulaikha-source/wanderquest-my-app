@@ -136,15 +136,15 @@ export const RealLeafletMap: React.FC<RealLeafletMapProps> = ({
           <div role="button" aria-label="${safeName}, ${safeState}, ${ariaState}" style="display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-88%);cursor:pointer;${isLocked ? 'opacity:0.86;' : ''}">
             <div class="${isLocked ? '' : 'wq-pin-float'}" style="position:relative;display:flex;flex-direction:column;align-items:center;">
               ${isLocked ? '' : `<span class="wq-pin-ripple" style="position:absolute;bottom:-4px;width:24px;height:24px;border-radius:999px;background:${rippleColor};pointer-events:none;"></span>`}
-              <div class="${isHighlighted ? 'wq-pin-recommended-pulse' : ''}" style="position:relative;z-index:2;background:${isHighlighted ? '#fff7db' : isLocked ? '#e9e3d5' : '#fbf4e4'};border:2.5px solid ${isHighlighted ? '#e8a317' : '#1d2433'};border-radius:14px;padding:4px 10px;box-shadow:0 3px 0 #1d2433;white-space:nowrap;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:13px;color:${isLocked ? '#4b5563' : '#1d2433'};display:flex;align-items:center;gap:6px;${
+              <div class="${isHighlighted ? 'wq-pin-recommended-pulse' : ''}" style="position:relative;z-index:2;background:${isHighlighted ? '#fff7db' : isLocked ? '#e9e3d5' : '#fbf4e4'};border:1px solid ${isHighlighted ? '#e8a317' : 'rgba(29,36,51,0.14)'};border-radius:999px;padding:4px 11px 4px 5px;box-shadow:0 6px 16px -6px rgba(29,36,51,0.45);white-space:nowrap;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:13px;color:${isLocked ? '#4b5563' : '#1d2433'};display:flex;align-items:center;gap:6px;${
                 isSelected ? 'outline:3px solid #e8a317;' : ''
               }">
-                <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:${pinBg};color:#fbf4e4;font-size:11px;border:2px solid #1d2433;">${badgeSymbol}</span>
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:${pinBg};color:#fbf4e4;font-size:11px;border:2px solid #ffffff;">${badgeSymbol}</span>
                 <span>${safeName}</span>
               </div>
               <div style="position:relative;z-index:2;margin-top:2px;background:${
                 isLocked ? '#d1d5db' : isStamped ? '#e8a317' : '#fbf4e4'
-              };color:#1d2433;border:1.5px solid #1d2433;border-radius:8px;padding:1px 7px;font-family:'Nunito',sans-serif;font-weight:800;font-size:10px;white-space:nowrap;">
+              };color:#1d2433;border:none;border-radius:999px;padding:1px 8px;box-shadow:0 2px 6px -2px rgba(29,36,51,0.35);font-family:'Inter',sans-serif;font-weight:800;font-size:10px;white-space:nowrap;">
                 ${statusLabel}
               </div>
               <div style="width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid #1d2433;margin-top:1px;"></div>
@@ -210,7 +210,7 @@ export const RealLeafletMap: React.FC<RealLeafletMapProps> = ({
               ? 'Fly back to Peninsular Malaysia'
               : 'Fly to Borneo (Sabah and Sarawak)'
           }
-          className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border-[2.5px] border-[#1d2433] bg-[#0f7c8c] text-[#fbf4e4] font-display font-extrabold text-sm shadow-[0_3px_0_#1d2433] hover:bg-[#138fa1] active:translate-y-[2px] active:shadow-[0_1px_0_#1d2433] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e8a317]"
+          className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[#1d2433]/15 bg-[#0f7c8c] text-[#fbf4e4] font-display font-extrabold text-sm shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] hover:bg-[#138fa1] active:translate-y-[1px] active:shadow-[0_1px_3px_rgba(29,36,51,0.12)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e8a317]"
         >
           <Plane className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{viewingBorneo ? 'Back to Peninsula' : 'Fly to Borneo'}</span>
@@ -223,7 +223,7 @@ export const RealLeafletMap: React.FC<RealLeafletMapProps> = ({
           type="button"
           onClick={() => mapRef.current?.zoomIn()}
           aria-label="Zoom in map"
-          className="w-10 h-10 rounded-xl border-[2.5px] border-[#1d2433] bg-[#fbf4e4] text-[#1d2433] shadow-[0_3px_0_#1d2433] hover:bg-[#fff9ec] active:translate-y-[2px] active:shadow-[0_1px_0_#1d2433] flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
+          className="w-10 h-10 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] text-[#1d2433] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] hover:bg-[#fff9ec] active:translate-y-[1px] active:shadow-[0_1px_3px_rgba(29,36,51,0.12)] flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
         >
           <Plus className="w-4 h-4" />
         </button>
@@ -231,7 +231,7 @@ export const RealLeafletMap: React.FC<RealLeafletMapProps> = ({
           type="button"
           onClick={() => mapRef.current?.zoomOut()}
           aria-label="Zoom out map"
-          className="w-10 h-10 rounded-xl border-[2.5px] border-[#1d2433] bg-[#fbf4e4] text-[#1d2433] shadow-[0_3px_0_#1d2433] hover:bg-[#fff9ec] active:translate-y-[2px] active:shadow-[0_1px_0_#1d2433] flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
+          className="w-10 h-10 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] text-[#1d2433] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] hover:bg-[#fff9ec] active:translate-y-[1px] active:shadow-[0_1px_3px_rgba(29,36,51,0.12)] flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
         >
           <Minus className="w-4 h-4" />
         </button>
@@ -240,7 +240,7 @@ export const RealLeafletMap: React.FC<RealLeafletMapProps> = ({
           onClick={handleResetView}
           aria-label="Reset Malaysia map view"
           title="Return to Peninsular Malaysia"
-          className="w-10 h-10 rounded-xl border-[2.5px] border-[#1d2433] bg-[#e8a317] text-[#1d2433] shadow-[0_3px_0_#1d2433] hover:bg-[#f2b22e] active:translate-y-[2px] active:shadow-[0_1px_0_#1d2433] flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
+          className="w-10 h-10 rounded-xl border border-[#1d2433]/15 bg-[#e8a317] text-[#1d2433] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] hover:bg-[#f2b22e] active:translate-y-[1px] active:shadow-[0_1px_3px_rgba(29,36,51,0.12)] flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
         >
           <Compass className="w-4 h-4" />
         </button>

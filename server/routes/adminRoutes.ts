@@ -36,6 +36,7 @@ import {
   listAdminShopItems,
   updateAdminShopItem,
 } from '../services/shopService.ts';
+import { invalidatePlacePhotos } from '../services/placePhotoService.ts';
 
 export const adminRouter = express.Router();
 
@@ -108,6 +109,7 @@ adminRouter.post(
   async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
     try {
       const destination = await createAdminDestination(bodyObj(req));
+      invalidatePlacePhotos();
       res.status(201).json({ destination });
     } catch (err) {
       next(err);
@@ -125,6 +127,7 @@ adminRouter.put(
         return;
       }
       const destination = await updateAdminDestination(id, bodyObj(req));
+      invalidatePlacePhotos();
       res.json({ destination });
     } catch (err) {
       next(err);
@@ -142,6 +145,7 @@ adminRouter.delete(
         return;
       }
       await deleteAdminDestination(id);
+      invalidatePlacePhotos();
       res.json({ ok: true });
     } catch (err) {
       next(err);
@@ -168,6 +172,7 @@ adminRouter.post(
   async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
     try {
       const attraction = await createAdminAttraction(bodyObj(req));
+      invalidatePlacePhotos();
       res.status(201).json({ attraction });
     } catch (err) {
       next(err);
@@ -185,6 +190,7 @@ adminRouter.put(
         return;
       }
       const attraction = await updateAdminAttraction(id, bodyObj(req));
+      invalidatePlacePhotos();
       res.json({ attraction });
     } catch (err) {
       next(err);
@@ -202,6 +208,7 @@ adminRouter.delete(
         return;
       }
       await deleteAdminAttraction(id);
+      invalidatePlacePhotos();
       res.json({ ok: true });
     } catch (err) {
       next(err);

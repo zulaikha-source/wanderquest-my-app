@@ -29,8 +29,10 @@ import {
 } from '../../utils/authApi';
 import { useKancilSpeech } from '../../hooks/useKancilSpeech';
 import { KancilMascot, LandmarkIllustration } from '../art';
-import { ChunkyButton, PaperCard, RibbonHeader } from '../ui';
+import { ChunkyButton, PaperCard, PlacePhotoImage, RibbonHeader } from '../ui';
+import { usePlacePhotos } from '../../hooks/usePlacePhotos';
 import { PannellumViewer } from './PannellumViewer';
+import { PlanYourVisitCard } from './PlanYourVisitCard';
 import { DestinationStampModal } from './DestinationStampModal';
 import { AttractionCompleteCard } from './AttractionCompleteCard';
 import { BadgeUnlockModal } from './BadgeUnlockModal';
@@ -143,6 +145,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
   onErrorToast,
 }) => {
   const sky = useMemo(() => getMalaysiaTimeInfo(), []);
+  const placePhotos = usePlacePhotos();
   const attractions = destination.attractions;
   const [selectedAttractionId, setSelectedAttractionId] = useState<number>(
     () => attractions[0]?.id ?? 0
@@ -214,6 +217,11 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
     () => resolveDestinationArtwork(destination.name),
     [destination.name]
   );
+
+  const destinationPhoto = placePhotos.destinations[String(destination.id)];
+  const selectedAttractionPhoto = selectedAttraction
+    ? placePhotos.attractions[String(selectedAttraction.id)]
+    : undefined;
 
   const handleSelectOption = async (challengeId: number, optionId: number) => {
     if (submittingChallengeId !== null) return;
@@ -605,12 +613,43 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
         </div>
       </div>
 
-      {/* Destination Header Banner with Name & State */}
+      {/* Destination Header: real photo hero (Wikimedia Commons) or illustrated banner offline */}
+      {destinationPhoto ? (
+        <header className="relative rounded-[28px] overflow-hidden min-h-[280px] sm:min-h-[340px] border border-[#1d2433]/10 shadow-[0_18px_40px_-18px_rgba(29,36,51,0.55)] bg-[#1d2433]">
+          <PlacePhotoImage
+            photo={destinationPhoto}
+            alt={`${destination.name}, ${destination.state}`}
+            className="absolute inset-0"
+            imgClassName="scale-[1.02]"
+            eager
+            showCredit
+            creditPosition="top-right"
+            fallback={null}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0d1320]/90 via-[#0d1320]/35 to-transparent" aria-hidden="true" />
+          <div className="relative z-10 flex h-full min-h-[280px] sm:min-h-[340px] flex-col justify-end gap-2 p-6 sm:p-8 text-white">
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-white/80 flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{destination.state}, Malaysia</span>
+              <span aria-hidden="true">·</span>
+              <span className="normal-case tracking-normal font-semibold">
+                {sky.label} ({sky.formattedTime})
+              </span>
+            </p>
+            <h1 className="font-display font-extrabold text-4xl sm:text-5xl leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
+              {destination.name}
+            </h1>
+            <p className="max-w-2xl text-sm sm:text-base font-medium text-white/90 leading-relaxed">
+              {destination.description}
+            </p>
+          </div>
+        </header>
+      ) : (
       <header
-        className={`relative rounded-[28px] border-[3px] border-[#1d2433] shadow-[0_7px_0_#1d2433] overflow-hidden bg-gradient-to-b ${sky.skyGradient} p-6 sm:p-8`}
+        className={`relative rounded-[28px] border border-[#1d2433]/15 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] overflow-hidden bg-gradient-to-b ${sky.skyGradient} p-6 sm:p-8`}
       >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="rounded-2xl border-[2.5px] border-[#1d2433] bg-[#fbf4e4]/94 px-5 py-4 shadow-[0_4px_0_#1d2433] max-w-2xl space-y-1.5">
+          <div className="rounded-2xl border border-[#1d2433]/15 bg-[#fbf4e4]/94 px-5 py-4 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] max-w-2xl space-y-1.5">
             <p className="text-xs font-extrabold text-[#0f7c8c] flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{destination.state}</span>
@@ -628,12 +667,13 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
           </div>
 
           <div className="flex items-center gap-4 self-end md:self-center shrink-0">
-            <div className="rounded-3xl border-[2.5px] border-[#1d2433] bg-[#fbf4e4]/90 p-3 shadow-[0_4px_0_#1d2433]">
+            <div className="rounded-3xl border border-[#1d2433]/15 bg-[#fbf4e4]/90 p-3 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)]">
               <LandmarkIllustration id={destinationArtwork} size={108} />
             </div>
           </div>
         </div>
       </header>
+      )}
 
       {/* Attraction Selector Tabs */}
       {attractions.length > 0 && (
@@ -664,15 +704,15 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
                     audioEngine.playClick();
                     setSelectedAttractionId(attr.id);
                   }}
-                  className={`px-4 py-2.5 rounded-2xl border-[2.5px] border-[#1d2433] font-display font-extrabold text-sm sm:text-base shadow-[0_3px_0_#1d2433] transition-all cursor-pointer active:translate-y-[2px] active:shadow-[0_1px_0_#1d2433] whitespace-nowrap shrink-0 flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c] ${
+                  className={`px-4 py-2 rounded-full border font-display font-semibold text-sm sm:text-[15px] transition-colors cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c] ${
                     active
-                      ? 'bg-[#e8a317] text-[#1d2433]'
-                      : 'bg-[#e9c893] text-[#1d2433] hover:bg-[#f2d5a4]'
+                      ? 'bg-[#0f7c8c] border-[#0f7c8c] text-white shadow-[0_8px_20px_-10px_rgba(15,124,140,0.9)]'
+                      : 'bg-white/80 border-[#1d2433]/12 text-[#1d2433] hover:bg-white hover:border-[#1d2433]/25'
                   }`}
                 >
                   {attrAllDone ? (
                     <CheckCircle2
-                      className="w-4 h-4 text-[#2f8f4e] shrink-0"
+                      className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-[#2f8f4e]'}`}
                       aria-hidden="true"
                     />
                   ) : (
@@ -696,6 +736,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
             attractionName={selectedAttraction.name}
             destinationName={destination.name}
             panoramaUrl={selectedAttraction.panoramaUrl}
+            scenePhoto={selectedAttractionPhoto ?? null}
             hotspots={selectedAttraction.hotspots}
             huntCompletion={selectedAttraction.huntCompletion ?? null}
             replayMode={Boolean(replayModeByAttr[selectedAttraction.id])}
@@ -774,6 +815,13 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
             </div>
           </div>
 
+          {selectedAttraction.visitInfo && (
+            <PlanYourVisitCard
+              attractionName={selectedAttraction.name}
+              visitInfo={selectedAttraction.visitInfo}
+            />
+          )}
+
           {/* Challenges Section */}
           <div id="attraction-challenges" className="space-y-4 pt-2 scroll-mt-24">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -783,7 +831,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
                   Attraction Challenges
                 </h2>
                 <span
-                  className={`inline-flex items-center gap-1 rounded-full border-2 border-[#1d2433] px-2.5 py-0.5 text-xs font-extrabold tabular-nums ${
+                  className={`inline-flex items-center gap-1 rounded-full border border-[#1d2433]/15 px-2.5 py-0.5 text-xs font-extrabold tabular-nums ${
                     comboStreak >= 3
                       ? 'bg-[#e2552d] text-[#fbf4e4]'
                       : 'bg-[#fffdf7] text-[#1d2433]'
@@ -801,9 +849,9 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
             </div>
 
             {/* Adaptive Difficulty Strip + Bonus Round Action */}
-            <div className="rounded-[22px] border-[2.5px] border-[#1d2433] bg-[#fffdf7] px-4 py-3.5 shadow-[0_4px_0_#1d2433] flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="rounded-[22px] border border-[#1d2433]/15 bg-[#fffdf7] px-4 py-3.5 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div className="flex items-start sm:items-center gap-3">
-                <div className="w-10 h-10 rounded-xl border-2 border-[#1d2433] bg-[#e8a317] flex items-center justify-center shrink-0 shadow-[0_2px_0_#1d2433]">
+                <div className="w-10 h-10 rounded-xl border border-[#1d2433]/15 bg-[#e8a317] flex items-center justify-center shrink-0 shadow-[0_1px_3px_rgba(29,36,51,0.12)]">
                   <Wand2 className="w-5 h-5 text-[#1d2433]" aria-hidden="true" />
                 </div>
                 <div className="space-y-0.5">
@@ -886,7 +934,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
                   return (
                     <div
                       key={`${ch.id}-${isWrong ? fb?.animKey : 'stable'}`}
-                      className={`relative rounded-[24px] border-[3px] paper-grain p-5 shadow-[0_6px_0_#1d2433] transition-all flex flex-col justify-between gap-4 ${
+                      className={`relative rounded-[24px] border-[3px] paper-grain p-5 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] transition-all flex flex-col justify-between gap-4 ${
                         isWrong
                           ? 'border-[#e2552d] ring-4 ring-[#e2552d]/30 animate-wq-wrong-shake'
                           : isJustSolved || isSolved
@@ -904,7 +952,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
                           className="pointer-events-none absolute top-3 right-6 z-20 flex items-center gap-2"
                         >
                           {floatBadge.comboMultiplier === 2 && (
-                            <span className="rounded-xl border-2 border-[#1d2433] bg-[#e2552d] px-2.5 py-1 font-display font-extrabold text-xs sm:text-sm text-[#fbf4e4] shadow-[0_3px_0_#1d2433] animate-wq-combo-burst">
+                            <span className="rounded-xl border border-[#1d2433]/15 bg-[#e2552d] px-2.5 py-1 font-display font-extrabold text-xs sm:text-sm text-[#fbf4e4] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] animate-wq-combo-burst">
                               COMBO x2!
                             </span>
                           )}
@@ -931,7 +979,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
                             )}
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#1d2433] bg-[#e8a317] px-2.5 py-0.5 text-xs font-extrabold text-[#1d2433] tabular-nums">
+                            <span className="inline-flex items-center gap-1 rounded-full border border-[#1d2433]/15 bg-[#e8a317] px-2.5 py-0.5 text-xs font-extrabold text-[#1d2433] tabular-nums">
                               <Star className="w-3.5 h-3.5" aria-hidden="true" />
                               +{ch.points} pts
                             </span>
@@ -943,7 +991,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
                               {ch.difficulty}
                             </span>
                             {isSolved && (
-                              <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#1d2433] bg-[#2f8f4e] px-2.5 py-0.5 text-xs font-extrabold text-[#fbf4e4]">
+                              <span className="inline-flex items-center gap-1 rounded-full border border-[#1d2433]/15 bg-[#2f8f4e] px-2.5 py-0.5 text-xs font-extrabold text-[#fbf4e4]">
                                 <Check className="w-3.5 h-3.5" aria-hidden="true" />
                                 Solved
                               </span>
@@ -973,16 +1021,16 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
                               onClick={() => void handleSelectOption(ch.id, opt.id)}
                               className={`w-full text-left rounded-2xl border-[2.5px] px-4 py-3 font-bold text-sm sm:text-base transition-all flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c] ${
                                 isSelectedCorrect
-                                  ? 'border-[#1d2433] bg-[#2f8f4e] text-[#fbf4e4] shadow-[0_3px_0_#1d2433]'
+                                  ? 'border-[#1d2433] bg-[#2f8f4e] text-[#fbf4e4] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)]'
                                   : isSelectedWrong
                                     ? 'border-[#e2552d] bg-[#e2552d]/12 text-[#1d2433] cursor-pointer hover:bg-[#e8a317]/20'
                                     : isSolved
                                       ? 'border-[#1d2433]/25 bg-[#f4ebd4] text-[#1d2433]/65 cursor-default'
-                                      : 'border-[#1d2433] bg-[#fffdf7] text-[#1d2433] shadow-[0_3px_0_#1d2433] hover:bg-[#f7e7be] active:translate-y-[2px] active:shadow-[0_1px_0_#1d2433] cursor-pointer'
+                                      : 'border-[#1d2433] bg-[#fffdf7] text-[#1d2433] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] hover:bg-[#f7e7be] active:translate-y-[1px] active:shadow-[0_1px_3px_rgba(29,36,51,0.12)] cursor-pointer'
                               }`}
                             >
                               <span
-                                className={`w-7 h-7 rounded-xl border-2 border-[#1d2433] flex items-center justify-center font-display font-extrabold text-xs shrink-0 ${
+                                className={`w-7 h-7 rounded-xl border border-[#1d2433]/15 flex items-center justify-center font-display font-extrabold text-xs shrink-0 ${
                                   isSelectedCorrect
                                     ? 'bg-[#fbf4e4] text-[#2f8f4e]'
                                     : 'bg-[#e9c893] text-[#1d2433]'
@@ -1037,7 +1085,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
                               type="button"
                               disabled={loadingHintId !== null}
                               onClick={() => void handleAskHint(ch.id)}
-                              className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#1d2433] bg-[#8fd3f4]/45 px-3 py-1.5 text-xs font-extrabold text-[#1d2433] shadow-[0_2px_0_#1d2433] hover:bg-[#8fd3f4]/75 active:translate-y-[1px] active:shadow-[0_1px_0_#1d2433] disabled:opacity-60 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
+                              className="inline-flex items-center gap-1.5 rounded-xl border border-[#1d2433]/15 bg-[#8fd3f4]/45 px-3 py-1.5 text-xs font-extrabold text-[#1d2433] shadow-[0_1px_3px_rgba(29,36,51,0.12)] hover:bg-[#8fd3f4]/75 active:translate-y-[1px] active:shadow-[0_1px_3px_rgba(29,36,51,0.12)] disabled:opacity-60 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
                             >
                               {loadingHintId === ch.id ? (
                                 <>
@@ -1129,7 +1177,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
               const nextStop = findNextAttraction(attractions, selectedAttraction.id);
               if (!nextStop) return null;
               return (
-                <div className="rounded-[24px] border-[3px] border-[#2f8f4e] bg-[#edf8f0] p-5 shadow-[0_5px_0_#1d2433] flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="rounded-[24px] border-[3px] border-[#2f8f4e] bg-[#edf8f0] p-5 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div className="flex items-center gap-3 text-center sm:text-left">
                     <CheckCircle2 className="w-8 h-8 text-[#2f8f4e] shrink-0" aria-hidden="true" />
                     <div>

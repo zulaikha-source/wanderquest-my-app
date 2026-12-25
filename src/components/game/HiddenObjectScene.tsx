@@ -28,6 +28,8 @@ import {
   EastCoastBorneoSceneForeground,
   resolveEastCoastBorneoSceneKey,
 } from './EastCoastBorneoScenes';
+import type { PlacePhoto } from '../../hooks/usePlacePhotos';
+import { PhotoCredit } from '../ui/PlacePhotoImage';
 
 export const SCENE_WIDTH = 1600;
 export const SCENE_HEIGHT = 400;
@@ -47,6 +49,8 @@ interface HiddenObjectSceneProps {
   disabled?: boolean;
   celebrating?: boolean;
   replayFoundIds?: number[] | null;
+  /** Real photo backdrop (Wikimedia Commons); falls back to the illustrated scene. */
+  scenePhoto?: PlacePhoto | null;
 }
 
 type HiddenObjectKind =
@@ -1060,7 +1064,12 @@ export const HiddenObjectScene: React.FC<HiddenObjectSceneProps> = ({
   disabled = false,
   celebrating = false,
   replayFoundIds = null,
+  scenePhoto = null,
 }) => {
+  const [photoFailed, setPhotoFailed] = useState(false);
+  const [preferIllustration, setPreferIllustration] = useState(false);
+  useEffect(() => setPhotoFailed(false), [scenePhoto?.url]);
+  const usePhotoBackdrop = Boolean(scenePhoto) && !photoFailed && !preferIllustration;
   const melakaSceneKey = useMemo(
     () => resolveMelakaSceneKey(attractionName),
     [attractionName]
@@ -1209,7 +1218,23 @@ export const HiddenObjectScene: React.FC<HiddenObjectSceneProps> = ({
   };
 
   return (
-    <div className="relative rounded-2xl border-[3px] border-[#1d2433] overflow-hidden bg-[#172030] select-none">
+    <div className="relative rounded-2xl border border-[#1d2433]/15 overflow-hidden bg-[#172030] select-none">
+      {/* Photo / Illustration switch + photo credit (only when a real photo exists) */}
+      {scenePhoto && !photoFailed && (
+        <div className="absolute left-2 top-2 z-30 flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setPreferIllustration((v) => !v)}
+            aria-pressed={!preferIllustration}
+            className="rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm hover:bg-black/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            {preferIllustration ? '📷 Real photo' : '🎨 Illustration'}
+          </button>
+        </div>
+      )}
+      {usePhotoBackdrop && scenePhoto && (
+        <PhotoCredit photo={scenePhoto} className="absolute right-2 top-2 z-30" />
+      )}
       {/* Scrollable Wide Viewport */}
       <div
         ref={viewportRef}
@@ -1243,8 +1268,20 @@ export const HiddenObjectScene: React.FC<HiddenObjectSceneProps> = ({
                 : 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)',
           }}
         >
-          {/* Layer 1: Distinct Melaka / George Town / KL Backdrop OR General Malaysian Heritage Scene */}
-          {melakaSceneKey ? (
+          {/* Layer 1: Real photo backdrop OR Distinct Melaka / George Town / KL Backdrop OR General Malaysian Heritage Scene */}
+          {usePhotoBackdrop && scenePhoto ? (
+            <div className="absolute inset-0 pointer-events-none">
+              <img
+                src={scenePhoto.url}
+                alt=""
+                draggable={false}
+                onError={() => setPhotoFailed(true)}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              {/* Light grading so hidden objects sit naturally in the photo */}
+              <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/25" />
+            </div>
+          ) : melakaSceneKey ? (
             <div className="absolute inset-0 pointer-events-none">
               <MelakaSceneBackdrop sceneKey={melakaSceneKey} />
             </div>
@@ -1524,7 +1561,9 @@ export const HiddenObjectScene: React.FC<HiddenObjectSceneProps> = ({
               style={{ left: `${decoy.x}px`, top: `${decoy.y}px` }}
               className="absolute z-10 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center bg-transparent border-0 p-0 cursor-pointer transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fbf4e4]"
             >
-              <DecoyGlyph kind={decoy.kind} />
+              <span className={usePhotoBackdrop ? 'wq-photo-blend' : undefined}>
+                <DecoyGlyph kind={decoy.kind} />
+              </span>
             </button>
           ))}
 
@@ -1551,7 +1590,9 @@ export const HiddenObjectScene: React.FC<HiddenObjectSceneProps> = ({
                 ) : hs.found ? (
                   <Check className="w-4 h-4 text-[#fbf4e4]" aria-hidden="true" />
                 ) : (
-                  <span className="relative flex items-center justify-center">
+                  <span
+                    className={`relative flex items-center justify-center ${usePhotoBackdrop ? 'wq-photo-blend' : ''}`}
+                  >
                     <HiddenObjectGlyph kind={kind} found={false} />
                     <span
                       aria-hidden="true"
@@ -1624,7 +1665,7 @@ export const HiddenObjectScene: React.FC<HiddenObjectSceneProps> = ({
         onClick={() => handlePanBy(-260)}
         disabled={scrollOffset <= 2}
         aria-label="Pan scene left"
-        className="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border-[2.5px] border-[#1d2433] bg-[#fbf4e4]/92 text-[#1d2433] shadow-[0_3px_0_#1d2433] hover:bg-[#fffdf7] disabled:opacity-35 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e8a317]"
+        className="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-[#1d2433]/15 bg-[#fbf4e4]/92 text-[#1d2433] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] hover:bg-[#fffdf7] disabled:opacity-35 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e8a317]"
       >
         <ChevronLeft className="w-5 h-5" aria-hidden="true" />
       </button>
@@ -1633,7 +1674,7 @@ export const HiddenObjectScene: React.FC<HiddenObjectSceneProps> = ({
         onClick={() => handlePanBy(260)}
         disabled={scrollOffset >= maxOffset - 2}
         aria-label="Pan scene right"
-        className="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border-[2.5px] border-[#1d2433] bg-[#fbf4e4]/92 text-[#1d2433] shadow-[0_3px_0_#1d2433] hover:bg-[#fffdf7] disabled:opacity-35 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e8a317]"
+        className="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-[#1d2433]/15 bg-[#fbf4e4]/92 text-[#1d2433] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] hover:bg-[#fffdf7] disabled:opacity-35 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e8a317]"
       >
         <ChevronRight className="w-5 h-5" aria-hidden="true" />
       </button>

@@ -158,7 +158,7 @@ export const DestinationView: React.FC<DestinationViewProps> = ({
       {/* 1. WIDE LIVING SCENE BANNER (Real Malaysian Time-of-Day Sky + Landmark + Kancil Greeting) */}
       <section
         aria-label={`${destination.name} living banner`}
-        className={`relative rounded-[30px] border-[3px] border-[#1d2433] shadow-[0_8px_0_#1d2433] overflow-hidden bg-gradient-to-b ${sky.skyGradient} min-h-[300px] sm:min-h-[330px] flex flex-col justify-between p-5 sm:p-7`}
+        className={`relative rounded-[30px] border border-[#1d2433]/15 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] overflow-hidden bg-gradient-to-b ${sky.skyGradient} min-h-[300px] sm:min-h-[330px] flex flex-col justify-between p-5 sm:p-7`}
       >
         {/* Sky Celestial Body & Atmosphere */}
         <div className="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
@@ -177,7 +177,7 @@ export const DestinationView: React.FC<DestinationViewProps> = ({
           ) : (
             <>
               <div
-                className={`absolute right-12 sm:right-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full border-[2.5px] border-[#1d2433] ${
+                className={`absolute right-12 sm:right-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-[#1d2433]/15 ${
                   sky.phase === 'sunset'
                     ? 'bottom-24 bg-[#e2552d] shadow-[0_0_0_12px_rgba(232,163,23,0.3)]'
                     : 'top-6 bg-[#e8a317] shadow-[0_0_0_12px_rgba(232,163,23,0.22)]'
@@ -226,7 +226,7 @@ export const DestinationView: React.FC<DestinationViewProps> = ({
 
         {/* Top Scene Info (clean unboxed text with high-contrast backdrop) */}
         <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
-          <div className="rounded-2xl border-[2.5px] border-[#1d2433] bg-[#fbf4e4]/92 backdrop-blur-sm px-5 py-3 shadow-[0_4px_0_#1d2433] max-w-xl">
+          <div className="rounded-2xl border border-[#1d2433]/15 bg-[#fbf4e4]/92 backdrop-blur-sm px-5 py-3 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] max-w-xl">
             <p className="text-xs font-extrabold text-[#0f7c8c]">
               Stop #{destination.order} · {destination.state} · {sky.label} ({sky.formattedTime})
             </p>
@@ -322,7 +322,7 @@ export const DestinationView: React.FC<DestinationViewProps> = ({
             >
               {/* Wooden Signpost Plaque */}
               <div
-                className={`relative flex items-center gap-2.5 px-5 py-2.5 rounded-2xl border-[2.5px] border-[#1d2433] shadow-[0_4px_0_#1d2433] transition-transform duration-150 group-hover:-translate-y-1 group-hover:rotate-[1deg] ${
+                className={`relative flex items-center gap-2.5 px-5 py-2.5 rounded-2xl border border-[#1d2433]/15 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] transition-transform duration-150 group-hover:-translate-y-1 group-hover:rotate-[1deg] ${
                   active ? 'bg-[#e8a317] text-[#1d2433]' : 'bg-[#e9c893] text-[#1d2433] hover:bg-[#f2d5a4]'
                 }`}
               >
@@ -341,7 +341,7 @@ export const DestinationView: React.FC<DestinationViewProps> = ({
               {/* Wooden Post Supporting the Sign */}
               <div
                 aria-hidden="true"
-                className="w-3.5 h-5 bg-[#9c6b3b] border-x-[2.5px] border-b-[2.5px] border-[#1d2433] rounded-b-sm"
+                className="w-3.5 h-5 bg-[#9c6b3b] border-x-[2.5px] border-b border-[#1d2433]/10 rounded-b-sm"
               />
             </button>
           );
@@ -366,14 +366,14 @@ export const DestinationView: React.FC<DestinationViewProps> = ({
                 {/* Top Wooden Scroll Roller */}
                 <div
                   aria-hidden="true"
-                  className="w-[103%] h-5 rounded-full border-[2.5px] border-[#1d2433] bg-[#d9b27c] shadow-[0_3px_0_#1d2433] flex items-center justify-between px-1 z-10"
+                  className="w-[103%] h-5 rounded-full border border-[#1d2433]/15 bg-[#d9b27c] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] flex items-center justify-between px-1 z-10"
                 >
-                  <span className="w-3.5 h-3.5 rounded-full bg-[#9c6b3b] border-2 border-[#1d2433]" />
-                  <span className="w-3.5 h-3.5 rounded-full bg-[#9c6b3b] border-2 border-[#1d2433]" />
+                  <span className="w-3.5 h-3.5 rounded-full bg-[#9c6b3b] border border-[#1d2433]/15" />
+                  <span className="w-3.5 h-3.5 rounded-full bg-[#9c6b3b] border border-[#1d2433]/15" />
                 </div>
 
                 {/* Parchment Scroll Body */}
-                <div className="relative w-full -my-2 paper-grain border-x-[2.5px] border-[#1d2433] px-5 sm:px-6 py-6 shadow-[0_6px_0_rgba(29,36,51,0.12)]">
+                <div className="relative w-full -my-2 paper-grain border-x border-[#1d2433]/10 px-5 sm:px-6 py-6 shadow-[0_6px_0_rgba(29,36,51,0.12)]">
                   {/* Confetti Burst on Correct Answer */}
                   {showConfetti && (
                     <div className="pointer-events-none absolute inset-0 flex items-center justify-center z-30 overflow-visible" aria-hidden="true">
@@ -437,7 +437,7 @@ export const DestinationView: React.FC<DestinationViewProps> = ({
                           type="button"
                           disabled={q.solved || submittingId === q.id}
                           onClick={() => void handleAnswer(q.id, cIdx)}
-                          className={`text-left px-4 py-2.5 rounded-2xl border-[2.5px] border-[#1d2433] font-bold text-sm shadow-[0_3px_0_#1d2433] transition-all cursor-pointer active:translate-y-[2px] active:shadow-[0_1px_0_#1d2433] disabled:cursor-default ${cls}`}
+                          className={`text-left px-4 py-2.5 rounded-2xl border border-[#1d2433]/15 font-bold text-sm shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] transition-all cursor-pointer active:translate-y-[1px] active:shadow-[0_1px_3px_rgba(29,36,51,0.12)] disabled:cursor-default ${cls}`}
                         >
                           {choice}
                         </button>
@@ -449,10 +449,10 @@ export const DestinationView: React.FC<DestinationViewProps> = ({
                 {/* Bottom Wooden Scroll Roller */}
                 <div
                   aria-hidden="true"
-                  className="w-[103%] h-5 rounded-full border-[2.5px] border-[#1d2433] bg-[#d9b27c] shadow-[0_4px_0_#1d2433] flex items-center justify-between px-1 z-10"
+                  className="w-[103%] h-5 rounded-full border border-[#1d2433]/15 bg-[#d9b27c] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] flex items-center justify-between px-1 z-10"
                 >
-                  <span className="w-3.5 h-3.5 rounded-full bg-[#9c6b3b] border-2 border-[#1d2433]" />
-                  <span className="w-3.5 h-3.5 rounded-full bg-[#9c6b3b] border-2 border-[#1d2433]" />
+                  <span className="w-3.5 h-3.5 rounded-full bg-[#9c6b3b] border border-[#1d2433]/15" />
+                  <span className="w-3.5 h-3.5 rounded-full bg-[#9c6b3b] border border-[#1d2433]/15" />
                 </div>
               </div>
             );
@@ -475,7 +475,7 @@ export const DestinationView: React.FC<DestinationViewProps> = ({
       {activeAttraction === 'story' && (
         <PaperCard awningVariant={destination.awningVariant} awningLabel={`Field Notes · ${destination.state}`}>
           <div className="flex flex-col md:flex-row items-center gap-6">
-            <div className="w-32 h-32 rounded-3xl border-[2.5px] border-[#1d2433] bg-[#8fd3f4]/25 flex items-center justify-center shrink-0">
+            <div className="w-32 h-32 rounded-3xl border border-[#1d2433]/15 bg-[#8fd3f4]/25 flex items-center justify-center shrink-0">
               <LandmarkIllustration id={destination.id as LandmarkId} size={96} />
             </div>
             <div className="space-y-2.5 flex-1">

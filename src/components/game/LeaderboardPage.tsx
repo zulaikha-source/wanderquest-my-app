@@ -73,7 +73,7 @@ export const LeaderboardPage: React.FC = () => {
   if (loading) {
     return (
       <section className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-        <div className="rounded-3xl border-[2.5px] border-[#1d2433] paper-grain p-8 text-center font-display font-extrabold text-lg shadow-[0_5px_0_#1d2433]">
+        <div className="rounded-3xl border border-[#1d2433]/15 paper-grain p-8 text-center font-display font-extrabold text-lg shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)]">
           Tallying Malaysia Explorer rankings...
         </div>
       </section>
@@ -122,13 +122,13 @@ export const LeaderboardPage: React.FC = () => {
             return (
               <div
                 key={entry.id}
-                className={`rounded-[26px] border-[3px] border-[#1d2433] ${style.bgClass} ${style.heightClass} p-5 shadow-[0_6px_0_#1d2433] flex flex-col items-center justify-between text-center gap-3 ${
+                className={`rounded-[26px] border border-[#1d2433]/15 ${style.bgClass} ${style.heightClass} p-5 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] flex flex-col items-center justify-between text-center gap-3 ${
                   entry.isCurrentUser ? 'ring-4 ring-[#0f7c8c]/55' : ''
                 }`}
               >
                 <div className="flex flex-col items-center gap-2">
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-full border-2 border-[#1d2433] px-3 py-0.5 text-xs font-extrabold ${style.medalBg} ${style.medalText}`}
+                    className={`inline-flex items-center gap-1.5 rounded-full border border-[#1d2433]/15 px-3 py-0.5 text-xs font-extrabold ${style.medalBg} ${style.medalText}`}
                   >
                     {entry.rank === 1 ? (
                       <Crown className="w-3.5 h-3.5" aria-hidden="true" />
@@ -138,7 +138,7 @@ export const LeaderboardPage: React.FC = () => {
                     <span>{style.medalLabel}</span>
                   </span>
 
-                  <div className="rounded-2xl border-2 border-[#1d2433] bg-[#fbf4e4] p-1.5">
+                  <div className="rounded-2xl border border-[#1d2433]/15 bg-[#fbf4e4] p-1.5">
                     <PlayerAvatar
                       hatColor={entry.rank === 1 ? '#e8a317' : '#0f7c8c'}
                       shirtColor={entry.rank === 1 ? '#e2552d' : '#2f8f4e'}
@@ -199,7 +199,7 @@ export const LeaderboardPage: React.FC = () => {
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <span
-                    className={`w-9 h-9 rounded-xl border-2 border-[#1d2433] flex items-center justify-center font-display font-extrabold text-sm shrink-0 tabular-nums ${
+                    className={`w-9 h-9 rounded-xl border border-[#1d2433]/15 flex items-center justify-center font-display font-extrabold text-sm shrink-0 tabular-nums ${
                       entry.rank === 1
                         ? 'bg-[#e8a317] text-[#1d2433]'
                         : entry.rank === 2
@@ -232,7 +232,7 @@ export const LeaderboardPage: React.FC = () => {
                     <Stamp className="w-4 h-4" aria-hidden="true" />
                     {entry.stampCount} stamps
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-xl border-2 border-[#1d2433] bg-[#e8a317]/30 px-3 py-1 text-[#1d2433]">
+                  <span className="inline-flex items-center gap-1 rounded-xl border border-[#1d2433]/15 bg-[#e8a317]/30 px-3 py-1 text-[#1d2433]">
                     <Award className="w-4 h-4 text-[#b37400]" aria-hidden="true" />
                     {entry.totalPoints} pts
                   </span>
@@ -248,7 +248,7 @@ export const LeaderboardPage: React.FC = () => {
               </p>
               <div className="rounded-2xl border-[2.5px] border-[#0f7c8c] bg-[#8fd3f4]/30 px-4 py-3 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="px-2.5 py-1 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] font-display font-extrabold text-sm tabular-nums">
+                  <span className="px-2.5 py-1 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] font-display font-extrabold text-sm tabular-nums">
                     #{userOutsideTop20.rank}
                   </span>
                   <div>

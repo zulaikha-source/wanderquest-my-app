@@ -54,11 +54,11 @@ export const VintageViewfinder: React.FC<VintageViewfinderProps> = ({
   const panPercent = (angleDeg / 360) * 50;
 
   return (
-    <div className="rounded-[28px] border-[3px] border-[#1d2433] bg-[#2a3242] p-3.5 sm:p-5 shadow-[0_8px_0_#1d2433] space-y-3">
+    <div className="rounded-[28px] border border-[#1d2433]/15 bg-[#2a3242] p-3.5 sm:p-5 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] space-y-3">
       {/* Vintage Camera Top Housing: Film Counter, Brand Plate & Shutter Dial */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-1">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-full border-2 border-[#1d2433] bg-[#e8a317] flex items-center justify-center shadow-[0_2px_0_#1d2433]">
+          <div className="w-8 h-8 rounded-full border border-[#1d2433]/15 bg-[#e8a317] flex items-center justify-center shadow-[0_1px_3px_rgba(29,36,51,0.12)]">
             <Camera className="w-4 h-4 text-[#1d2433]" />
           </div>
           <div>
@@ -76,7 +76,7 @@ export const VintageViewfinder: React.FC<VintageViewfinderProps> = ({
           {destination.hiddenObjects.map((obj) => (
             <span
               key={obj.id}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border-2 border-[#1d2433] font-display font-bold text-xs ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border border-[#1d2433]/15 font-display font-bold text-xs ${
                 obj.found
                   ? 'bg-[#2f8f4e] text-[#fbf4e4]'
                   : 'bg-[#fbf4e4] text-[#1d2433]'
@@ -95,7 +95,7 @@ export const VintageViewfinder: React.FC<VintageViewfinderProps> = ({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        className={`relative h-[340px] sm:h-[390px] rounded-2xl border-[3px] border-[#1d2433] overflow-hidden bg-gradient-to-b ${sky.skyGradient} touch-none ${
+        className={`relative h-[340px] sm:h-[390px] rounded-2xl border border-[#1d2433]/15 overflow-hidden bg-gradient-to-b ${sky.skyGradient} touch-none ${
           isDragging ? 'cursor-grabbing' : 'cursor-grab'
         }`}
       >
@@ -123,7 +123,7 @@ export const VintageViewfinder: React.FC<VintageViewfinderProps> = ({
             </div>
           ) : (
             <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-              <div className="absolute top-6 left-[38%] w-14 h-14 rounded-full bg-[#e8a317] border-2 border-[#1d2433] opacity-90" />
+              <div className="absolute top-6 left-[38%] w-14 h-14 rounded-full bg-[#e8a317] border border-[#1d2433]/15 opacity-90" />
             </div>
           )}
 
@@ -195,7 +195,7 @@ export const VintageViewfinder: React.FC<VintageViewfinderProps> = ({
               )}
 
               <span
-                className={`relative z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl border-2 border-[#1d2433] font-display font-extrabold text-xs shadow-[0_3px_0_#1d2433] ${
+                className={`relative z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl border border-[#1d2433]/15 font-display font-extrabold text-xs shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] ${
                   obj.found
                     ? 'bg-[#2f8f4e] text-[#fbf4e4] opacity-90'
                     : 'bg-[#fbf4e4]/90 text-[#1d2433]'

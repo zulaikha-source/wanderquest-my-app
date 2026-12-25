@@ -25,7 +25,7 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
   return (
     <div className="inline-flex flex-col items-center gap-1 shrink-0">
       <div
-        className="relative inline-flex items-center justify-center rounded-full bg-[#fbf4e4] border-2 border-[#1d2433] shadow-[0_2px_0_#1d2433]"
+        className="relative inline-flex items-center justify-center rounded-full bg-[#fbf4e4] border border-[#1d2433]/15 shadow-[0_1px_3px_rgba(29,36,51,0.12)]"
         style={{ width: size, height: size }}
       >
         <svg width={size} height={size} className="-rotate-90" aria-hidden="true">

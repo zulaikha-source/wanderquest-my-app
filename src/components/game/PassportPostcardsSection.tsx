@@ -122,10 +122,10 @@ export const PassportPostcardsSection: React.FC<PassportPostcardsSectionProps> =
             {gallery.postcards.map((card) => (
               <div
                 key={card.id}
-                className="rounded-2xl border-[2.5px] border-[#1d2433] bg-[#fffdf7] p-3.5 shadow-[0_4px_0_#1d2433] flex flex-col justify-between gap-3"
+                className="rounded-2xl border border-[#1d2433]/15 bg-[#fffdf7] p-3.5 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] flex flex-col justify-between gap-3"
               >
                 <div className="space-y-2.5">
-                  <div className="aspect-[4/3] w-full rounded-xl border-2 border-[#1d2433] overflow-hidden bg-[#f2e8cf]">
+                  <div className="aspect-[4/3] w-full rounded-xl border border-[#1d2433]/15 overflow-hidden bg-[#f2e8cf]">
                     <img
                       src={card.imageDataUrl}
                       alt={`AI postcard for ${card.destinationName}`}

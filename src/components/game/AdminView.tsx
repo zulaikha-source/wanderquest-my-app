@@ -320,7 +320,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
               className="space-y-4"
             >
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-2xl border-2 border-[#1d2433] bg-[#e8a317] flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-2xl border border-[#1d2433]/15 bg-[#e8a317] flex items-center justify-center shrink-0">
                   {status?.configured ? (
                     <KeyRound className="w-5 h-5 text-[#1d2433]" />
                   ) : (
@@ -348,7 +348,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                   value={passwordInput}
                   onChange={(e) => setPasswordInput(e.target.value)}
                   placeholder="Enter passcode"
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-[#ffffff] px-3 py-2 text-sm font-bold text-[#1d2433] focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-[#ffffff] px-3 py-2 text-sm font-bold text-[#1d2433] focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
                 />
               </label>
 
@@ -362,7 +362,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                     value={confirmPasswordInput}
                     onChange={(e) => setConfirmPasswordInput(e.target.value)}
                     placeholder="Repeat password"
-                    className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-[#ffffff] px-3 py-2 text-sm font-bold text-[#1d2433] focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
+                    className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-[#ffffff] px-3 py-2 text-sm font-bold text-[#1d2433] focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
                   />
                 </label>
               )}
@@ -428,7 +428,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search items..."
                     aria-label="Search shop items"
-                    className="w-full rounded-xl border-2 border-[#1d2433] bg-[#ffffff] pl-9 pr-3 py-1.5 text-sm font-bold text-[#1d2433] focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
+                    className="w-full rounded-xl border border-[#1d2433]/15 bg-[#ffffff] pl-9 pr-3 py-1.5 text-sm font-bold text-[#1d2433] focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
                   />
                 </div>
 
@@ -436,7 +436,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                   value={categoryFilter}
                   onChange={(e) => setCategoryFilter(e.target.value as 'all' | ShopCategory)}
                   aria-label="Filter by category"
-                  className="rounded-xl border-2 border-[#1d2433] bg-[#ffffff] px-3 py-1.5 text-sm font-bold text-[#1d2433] focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
+                  className="rounded-xl border border-[#1d2433]/15 bg-[#ffffff] px-3 py-1.5 text-sm font-bold text-[#1d2433] focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
                 >
                   <option value="all">All Categories</option>
                   {CATEGORIES.map((c) => (
@@ -483,7 +483,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                     type="button"
                     onClick={() => setShowForm(false)}
                     aria-label="Close item form"
-                    className="w-8 h-8 rounded-full border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center cursor-pointer"
+                    className="w-8 h-8 rounded-full border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -498,7 +498,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                       value={form.name}
                       onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                       placeholder="e.g. Songket Cap"
-                      className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-[#ffffff] px-3 py-2 text-sm font-bold text-[#1d2433]"
+                      className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-[#ffffff] px-3 py-2 text-sm font-bold text-[#1d2433]"
                     />
                   </label>
 
@@ -509,7 +509,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                       onChange={(e) =>
                         setForm((f) => ({ ...f, category: e.target.value as ShopCategory }))
                       }
-                      className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-[#ffffff] px-3 py-2 text-sm font-bold text-[#1d2433]"
+                      className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-[#ffffff] px-3 py-2 text-sm font-bold text-[#1d2433]"
                     >
                       {CATEGORIES.map((c) => (
                         <option key={c.id} value={c.id}>
@@ -527,7 +527,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                       max={9999}
                       value={form.price}
                       onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))}
-                      className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-[#ffffff] px-3 py-2 text-sm font-bold text-[#1d2433] tabular-nums"
+                      className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-[#ffffff] px-3 py-2 text-sm font-bold text-[#1d2433] tabular-nums"
                     />
                   </label>
                 </div>
@@ -545,9 +545,9 @@ export const AdminView: React.FC<AdminViewProps> = ({
                           type="button"
                           title={opt.label}
                           onClick={() => setForm((f) => ({ ...f, icon: opt.key }))}
-                          className={`p-1.5 rounded-2xl border-2 border-[#1d2433] flex items-center justify-center cursor-pointer transition-transform ${
+                          className={`p-1.5 rounded-2xl border border-[#1d2433]/15 flex items-center justify-center cursor-pointer transition-transform ${
                             active
-                              ? 'bg-[#e8a317] scale-105 shadow-[0_3px_0_#1d2433]'
+                              ? 'bg-[#e8a317] scale-105 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)]'
                               : 'bg-[#ffffff] hover:bg-[#fff9ec]'
                           }`}
                         >
@@ -566,7 +566,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                     value={form.description}
                     onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
                     placeholder="Short storybook description for Kedai Kancil shoppers..."
-                    className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-[#ffffff] px-3 py-2 text-sm font-semibold text-[#1d2433]"
+                    className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-[#ffffff] px-3 py-2 text-sm font-semibold text-[#1d2433]"
                   />
                 </label>
 
@@ -646,7 +646,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                       <tr key={item.id} className="hover:bg-[#fff9ec]/60">
                         <td className="py-3 px-3">
                           <div className="flex items-center gap-3">
-                            <div className="w-11 h-11 rounded-xl border-2 border-[#1d2433] bg-[#8fd3f4]/20 flex items-center justify-center shrink-0">
+                            <div className="w-11 h-11 rounded-xl border border-[#1d2433]/15 bg-[#8fd3f4]/20 flex items-center justify-center shrink-0">
                               <ShopItemIcon icon={item.icon} size={34} />
                             </div>
                             <div className="min-w-0">
@@ -693,7 +693,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                               type="button"
                               title="Pin as today's chalkboard deal"
                               onClick={() => void handleQuickSetDeal(item)}
-                              className="p-2 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#e8a317] cursor-pointer"
+                              className="p-2 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#e8a317] cursor-pointer"
                             >
                               <Tag className="w-3.5 h-3.5" />
                             </button>
@@ -701,7 +701,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                               type="button"
                               title={item.isActive ? 'Hide from shelves' : 'Show on shelves'}
                               onClick={() => void handleQuickToggleActive(item)}
-                              className="px-2.5 py-1.5 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#8fd3f4]/40 text-xs font-bold cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#8fd3f4]/40 text-xs font-bold cursor-pointer"
                             >
                               {item.isActive ? 'Hide' : 'Show'}
                             </button>
@@ -709,7 +709,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                               type="button"
                               title="Edit item"
                               onClick={() => openEditForm(item)}
-                              className="p-2 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#8fd3f4]/40 cursor-pointer"
+                              className="p-2 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#8fd3f4]/40 cursor-pointer"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
                             </button>
@@ -718,7 +718,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => void handleDeleteItem(item)}
-                                className="px-2.5 py-1.5 rounded-xl border-2 border-[#1d2433] bg-[#e2552d] text-[#fbf4e4] text-xs font-extrabold cursor-pointer"
+                                className="px-2.5 py-1.5 rounded-xl border border-[#1d2433]/15 bg-[#e2552d] text-[#fbf4e4] text-xs font-extrabold cursor-pointer"
                               >
                                 Confirm
                               </button>
@@ -727,7 +727,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                                 type="button"
                                 title="Delete item"
                                 onClick={() => setConfirmDeleteId(item.id)}
-                                className="p-2 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#e2552d]/20 cursor-pointer"
+                                className="p-2 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#e2552d]/20 cursor-pointer"
                               >
                                 <Trash2 className="w-3.5 h-3.5 text-[#e2552d]" />
                               </button>

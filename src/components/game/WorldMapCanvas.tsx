@@ -107,11 +107,11 @@ export const WorldMapCanvas: React.FC<WorldMapCanvasProps> = ({
   return (
     <div className="max-w-[1380px] mx-auto px-4 sm:px-6 py-5">
       {/* Big Illustrated World Canvas with HUD Panels */}
-      <div className="relative rounded-[28px] border-[3px] border-[#1d2433] shadow-[0_8px_0_#1d2433] overflow-hidden bg-gradient-to-b from-[#8fd3f4] via-[#b8e6fa] to-[#fbf4e4] min-h-[660px] lg:min-h-[700px]">
+      <div className="relative rounded-[28px] border border-[#1d2433]/15 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] overflow-hidden bg-gradient-to-b from-[#8fd3f4] via-[#b8e6fa] to-[#fbf4e4] min-h-[660px] lg:min-h-[700px]">
         {/* Illustrated Sky, Hills, Straits Water & Foliage Backdrop */}
         <div className="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
           {/* Warm Sun */}
-          <div className="absolute top-6 right-16 w-20 h-20 rounded-full bg-[#e8a317] border-[2.5px] border-[#1d2433] opacity-90 shadow-[0_0_0_10px_rgba(232,163,23,0.22)]" />
+          <div className="absolute top-6 right-16 w-20 h-20 rounded-full bg-[#e8a317] border border-[#1d2433]/15 opacity-90 shadow-[0_0_0_10px_rgba(232,163,23,0.22)]" />
 
           {/* Drifting Clouds */}
           <svg
@@ -253,11 +253,11 @@ export const WorldMapCanvas: React.FC<WorldMapCanvasProps> = ({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search Malaysian landmarks or regions..."
               aria-label="Search landmarks"
-              className="w-full rounded-full border-[2.5px] border-[#1d2433] bg-[#fbf4e4]/95 pl-10 pr-4 py-2 text-sm font-bold text-[#1d2433] placeholder:text-[#1d2433]/50 shadow-[0_3px_0_#1d2433] focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
+              className="w-full rounded-full border border-[#1d2433]/15 bg-[#fbf4e4]/95 pl-10 pr-4 py-2 text-sm font-bold text-[#1d2433] placeholder:text-[#1d2433]/50 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
             />
           </div>
 
-          <div className="flex items-center gap-1.5 bg-[#fbf4e4]/90 border-[2.5px] border-[#1d2433] rounded-full p-1 shadow-[0_3px_0_#1d2433] overflow-x-auto max-w-full">
+          <div className="flex items-center gap-1.5 bg-[#fbf4e4]/90 border border-[#1d2433]/15 rounded-full p-1 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] overflow-x-auto max-w-full">
             {REGIONS.map((region) => {
               const active = selectedRegion === region;
               return (
@@ -303,7 +303,7 @@ export const WorldMapCanvas: React.FC<WorldMapCanvasProps> = ({
               >
                 {/* Numbered Waypoint Signpost */}
                 <div
-                  className={`relative flex flex-col items-center p-1.5 rounded-2xl border-[2.5px] border-[#1d2433] shadow-[0_4px_0_#1d2433] transition-transform duration-150 group-hover:-translate-y-1 group-hover:scale-105 ${
+                  className={`relative flex flex-col items-center p-1.5 rounded-2xl border border-[#1d2433]/15 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] transition-transform duration-150 group-hover:-translate-y-1 group-hover:scale-105 ${
                     isCompleted
                       ? 'bg-[#e8a317]'
                       : isNext
@@ -313,7 +313,7 @@ export const WorldMapCanvas: React.FC<WorldMapCanvasProps> = ({
                 >
                   {/* Number badge */}
                   <span
-                    className={`absolute -top-2.5 -left-2.5 w-6 h-6 rounded-full border-2 border-[#1d2433] font-display font-extrabold text-xs flex items-center justify-center tabular-nums shadow-[0_2px_0_#1d2433] ${
+                    className={`absolute -top-2.5 -left-2.5 w-6 h-6 rounded-full border border-[#1d2433]/15 font-display font-extrabold text-xs flex items-center justify-center tabular-nums shadow-[0_1px_3px_rgba(29,36,51,0.12)] ${
                       isCompleted
                         ? 'bg-[#2f8f4e] text-[#fbf4e4]'
                         : 'bg-[#e2552d] text-[#fbf4e4]'
@@ -326,7 +326,7 @@ export const WorldMapCanvas: React.FC<WorldMapCanvasProps> = ({
                 </div>
 
                 {/* Wooden Signpost Label */}
-                <div className="mt-1 px-2.5 py-0.5 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] shadow-[0_2px_0_#1d2433] text-center max-w-[130px]">
+                <div className="mt-1 px-2.5 py-0.5 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] shadow-[0_1px_3px_rgba(29,36,51,0.12)] text-center max-w-[130px]">
                   <p className="font-display font-extrabold text-[11px] sm:text-xs text-[#1d2433] truncate">
                     {stop.name}
                   </p>
@@ -396,7 +396,7 @@ export const WorldMapCanvas: React.FC<WorldMapCanvasProps> = ({
                     onOpenPassport();
                   }}
                   title="Customize traveller in Passport"
-                  className="shrink-0 rounded-2xl bg-[#8fd3f4]/35 border-2 border-[#1d2433] p-1.5 hover:bg-[#8fd3f4]/55 transition-colors cursor-pointer"
+                  className="shrink-0 rounded-2xl bg-[#8fd3f4]/35 border border-[#1d2433]/15 p-1.5 hover:bg-[#8fd3f4]/55 transition-colors cursor-pointer"
                 >
                   <PlayerAvatar hatColor={hatColor} shirtColor={shirtColor} size={68} />
                 </button>
@@ -432,7 +432,7 @@ export const WorldMapCanvas: React.FC<WorldMapCanvasProps> = ({
                       {/* Mini-Map Overview */}
                       <div
                         aria-label="Peninsula mini-map"
-                        className="hidden sm:block relative w-16 h-14 rounded-xl border-2 border-[#1d2433] bg-[#8fd3f4]/50 overflow-hidden"
+                        className="hidden sm:block relative w-16 h-14 rounded-xl border border-[#1d2433]/15 bg-[#8fd3f4]/50 overflow-hidden"
                       >
                         <svg viewBox="0 0 64 56" className="w-full h-full">
                           <path

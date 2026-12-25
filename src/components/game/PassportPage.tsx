@@ -171,7 +171,7 @@ export const PassportPage: React.FC<PassportPageProps> = ({
   if (loading) {
     return (
       <section className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
-        <div className="rounded-3xl border-[2.5px] border-[#1d2433] paper-grain p-8 text-center font-display font-extrabold text-lg shadow-[0_5px_0_#1d2433]">
+        <div className="rounded-3xl border border-[#1d2433]/15 paper-grain p-8 text-center font-display font-extrabold text-lg shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)]">
           Opening your WanderQuest MY passport book...
         </div>
       </section>
@@ -208,8 +208,8 @@ export const PassportPage: React.FC<PassportPageProps> = ({
 
       {/* Top Stats Strip: Points, Rank, Accuracy */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="rounded-[22px] border-[3px] border-[#1d2433] bg-[#fbf4e4] p-5 shadow-[0_5px_0_#1d2433] flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl border-2 border-[#1d2433] bg-[#e8a317] flex items-center justify-center shrink-0">
+        <div className="rounded-[22px] border border-[#1d2433]/15 bg-[#fbf4e4] p-5 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] flex items-center gap-4">
+          <div className="w-12 h-12 rounded-2xl border border-[#1d2433]/15 bg-[#e8a317] flex items-center justify-center shrink-0">
             <Star className="w-6 h-6 text-[#1d2433]" aria-hidden="true" />
           </div>
           <div>
@@ -222,8 +222,8 @@ export const PassportPage: React.FC<PassportPageProps> = ({
           </div>
         </div>
 
-        <div className="rounded-[22px] border-[3px] border-[#1d2433] bg-[#fbf4e4] p-5 shadow-[0_5px_0_#1d2433] flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl border-2 border-[#1d2433] bg-[#8fd3f4] flex items-center justify-center shrink-0">
+        <div className="rounded-[22px] border border-[#1d2433]/15 bg-[#fbf4e4] p-5 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] flex items-center gap-4">
+          <div className="w-12 h-12 rounded-2xl border border-[#1d2433]/15 bg-[#8fd3f4] flex items-center justify-center shrink-0">
             <Medal className="w-6 h-6 text-[#1d2433]" aria-hidden="true" />
           </div>
           <div>
@@ -236,8 +236,8 @@ export const PassportPage: React.FC<PassportPageProps> = ({
           </div>
         </div>
 
-        <div className="rounded-[22px] border-[3px] border-[#1d2433] bg-[#fbf4e4] p-5 shadow-[0_5px_0_#1d2433] flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl border-2 border-[#1d2433] bg-[#2f8f4e] flex items-center justify-center shrink-0">
+        <div className="rounded-[22px] border border-[#1d2433]/15 bg-[#fbf4e4] p-5 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] flex items-center gap-4">
+          <div className="w-12 h-12 rounded-2xl border border-[#1d2433]/15 bg-[#2f8f4e] flex items-center justify-center shrink-0">
             <Percent className="w-6 h-6 text-[#fbf4e4]" aria-hidden="true" />
           </div>
           <div>
@@ -256,10 +256,10 @@ export const PassportPage: React.FC<PassportPageProps> = ({
 
       {/* Two-Page Passport Book: Profile/Name Editor + Ink Stamp Slots */}
       <div
-        className="rounded-[32px] border-[3px] border-[#1d2433] p-4 sm:p-6 shadow-[0_9px_0_#1d2433] transition-colors duration-500"
+        className="rounded-[32px] border border-[#1d2433]/15 p-4 sm:p-6 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] transition-colors duration-500"
         style={{ backgroundColor: COVER_COLOURS[user.equipped?.cover ?? ''] ?? '#0f7c8c' }}
       >
-        <div className="relative grid grid-cols-1 lg:grid-cols-12 rounded-3xl border-[3px] border-[#1d2433] paper-grain overflow-hidden">
+        <div className="relative grid grid-cols-1 lg:grid-cols-12 rounded-3xl border border-[#1d2433]/15 paper-grain overflow-hidden">
           {/* Spine Shadow */}
           <div
             aria-hidden="true"
@@ -274,7 +274,7 @@ export const PassportPage: React.FC<PassportPageProps> = ({
                 MALAYSIA EXPLORER BOOKLET
               </span>
 
-              <div className="relative rounded-3xl border-[2.5px] border-[#1d2433] bg-[#8fd3f4]/35 p-3 shadow-[0_3px_0_#1d2433]">
+              <div className="relative rounded-3xl border border-[#1d2433]/15 bg-[#8fd3f4]/35 p-3 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)]">
                 <PlayerAvatar
                   hatColor="#e8a317"
                   shirtColor="#0f7c8c"
@@ -326,7 +326,7 @@ export const PassportPage: React.FC<PassportPageProps> = ({
                         : `${xpInfo.nextLevelMinXp} XP next`}
                     </span>
                   </div>
-                  <div className="h-2.5 w-full rounded-full border-2 border-[#1d2433] bg-[#e9dcc0] overflow-hidden">
+                  <div className="h-2.5 w-full rounded-full border border-[#1d2433]/15 bg-[#e9dcc0] overflow-hidden">
                     <div
                       className="h-full bg-[#2f8f4e] transition-all duration-300"
                       style={{ width: `${xpInfo.progressPercent}%` }}
@@ -338,7 +338,7 @@ export const PassportPage: React.FC<PassportPageProps> = ({
 
             <form
               onSubmit={(e) => void handleSaveDisplayName(e)}
-              className="rounded-2xl border-2 border-[#1d2433] bg-[#fffdf7] p-4 space-y-3 shadow-[0_3px_0_#1d2433]"
+              className="rounded-2xl border border-[#1d2433]/15 bg-[#fffdf7] p-4 space-y-3 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)]"
             >
               <label
                 htmlFor="passport-display-name"
@@ -356,7 +356,7 @@ export const PassportPage: React.FC<PassportPageProps> = ({
                   minLength={2}
                   maxLength={40}
                   required
-                  className="flex-1 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] px-3 py-2 text-sm font-bold text-[#1d2433] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
+                  className="flex-1 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] px-3 py-2 text-sm font-bold text-[#1d2433] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
                   placeholder="Enter display name"
                 />
                 <ChunkyButton
@@ -465,7 +465,7 @@ export const PassportPage: React.FC<PassportPageProps> = ({
                 key={badge.id}
                 className={`rounded-2xl border-[2.5px] p-4 flex items-center gap-4 transition-colors ${
                   badge.unlocked
-                    ? 'border-[#1d2433] bg-[#fffdf7] shadow-[0_4px_0_#1d2433]'
+                    ? 'border-[#1d2433] bg-[#fffdf7] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)]'
                     : 'border-[#1d2433]/25 bg-[#f1e7cf]/75 opacity-75'
                 }`}
               >
@@ -531,7 +531,7 @@ export const PassportPage: React.FC<PassportPageProps> = ({
                     key={card.attractionId}
                     className={`rounded-2xl border-[2.5px] overflow-hidden flex flex-col transition-all ${
                       card.unlocked
-                        ? 'border-[#1d2433] bg-[#fffdf7] shadow-[0_4px_0_#1d2433]'
+                        ? 'border-[#1d2433] bg-[#fffdf7] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)]'
                         : 'border-[#1d2433]/25 bg-[#ebe2cb] opacity-65 grayscale'
                     }`}
                   >

@@ -53,7 +53,7 @@ export const ChallengeOptionsEditor: React.FC<ChallengeOptionsEditorProps> = ({
           type="button"
           onClick={handleAddOption}
           disabled={options.length >= 6}
-          className="inline-flex items-center gap-1 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] px-2.5 py-1 text-xs font-extrabold text-[#1d2433] hover:bg-[#e8a317] disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] px-2.5 py-1 text-xs font-extrabold text-[#1d2433] hover:bg-[#e8a317] disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
         >
           <Plus className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Add Option ({options.length}/6)</span>

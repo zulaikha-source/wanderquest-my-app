@@ -46,7 +46,7 @@ export const QuestsView: React.FC<QuestsViewProps> = ({
         />
 
         <div className="flex flex-wrap items-center justify-center gap-4">
-          <div className="inline-flex items-center gap-1.5 p-1.5 rounded-2xl border-[2.5px] border-[#1d2433] bg-[#fbf4e4] shadow-[0_3px_0_#1d2433]">
+          <div className="inline-flex items-center gap-1.5 p-1.5 rounded-2xl border border-[#1d2433]/15 bg-[#fbf4e4] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)]">
             {(
               [
                 { id: 'all', label: `All Stops (${destinations.length})` },
@@ -65,7 +65,7 @@ export const QuestsView: React.FC<QuestsViewProps> = ({
                   }}
                   className={`px-3.5 py-1.5 rounded-xl font-display font-bold text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? 'bg-[#e8a317] text-[#1d2433] border-2 border-[#1d2433]'
+                      ? 'bg-[#e8a317] text-[#1d2433] border border-[#1d2433]/15'
                       : 'text-[#1d2433]/75 hover:text-[#1d2433]'
                   }`}
                 >
@@ -100,7 +100,7 @@ export const QuestsView: React.FC<QuestsViewProps> = ({
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
-                  <div className="w-20 h-20 rounded-2xl bg-[#8fd3f4]/25 border-2 border-[#1d2433] flex items-center justify-center shrink-0">
+                  <div className="w-20 h-20 rounded-2xl bg-[#8fd3f4]/25 border border-[#1d2433]/15 flex items-center justify-center shrink-0">
                     <LandmarkIllustration id={dest.id as LandmarkId} size={64} />
                   </div>
                   <ProgressRing

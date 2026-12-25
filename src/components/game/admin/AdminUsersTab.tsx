@@ -213,7 +213,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search username, email, name..."
                 aria-label="Search users"
-                className="w-full rounded-xl border-2 border-[#1d2433] bg-white pl-9 pr-3 py-1.5 text-sm font-bold text-[#1d2433]"
+                className="w-full rounded-xl border border-[#1d2433]/15 bg-white pl-9 pr-3 py-1.5 text-sm font-bold text-[#1d2433]"
               />
             </div>
 
@@ -221,7 +221,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value as 'all' | 'user' | 'admin')}
               aria-label="Filter by role"
-              className="rounded-xl border-2 border-[#1d2433] bg-white px-3 py-1.5 text-sm font-bold text-[#1d2433]"
+              className="rounded-xl border border-[#1d2433]/15 bg-white px-3 py-1.5 text-sm font-bold text-[#1d2433]"
             >
               <option value="all">All Roles</option>
               <option value="user">Players (user)</option>
@@ -255,7 +255,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                 type="button"
                 onClick={() => setShowCreateForm(false)}
                 aria-label="Close create user form"
-                className="w-8 h-8 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -272,7 +272,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                     setCreateForm((f) => ({ ...f, username: e.target.value }))
                   }
                   placeholder="e.g. farah_my"
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
                 />
               </label>
 
@@ -286,7 +286,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                     setCreateForm((f) => ({ ...f, email: e.target.value }))
                   }
                   placeholder="explorer@wanderquest.my"
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
                 />
               </label>
 
@@ -302,7 +302,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                     setCreateForm((f) => ({ ...f, displayName: e.target.value }))
                   }
                   placeholder="Farah Explorer"
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
                 />
               </label>
 
@@ -317,7 +317,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                   onChange={(e) =>
                     setCreateForm((f) => ({ ...f, password: e.target.value }))
                   }
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
                 />
               </label>
 
@@ -331,7 +331,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                       role: e.target.value as 'user' | 'admin',
                     }))
                   }
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
                 >
                   <option value="user">Player (user)</option>
                   <option value="admin">Admin (admin)</option>
@@ -381,7 +381,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                 type="button"
                 onClick={() => setEditingUser(null)}
                 aria-label="Close edit user form"
-                className="w-8 h-8 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -397,7 +397,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                   maxLength={40}
                   value={editDisplayName}
                   onChange={(e) => setEditDisplayName(e.target.value)}
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
                 />
               </label>
 
@@ -406,7 +406,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                 <select
                   value={editRole}
                   onChange={(e) => setEditRole(e.target.value as 'user' | 'admin')}
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
                 >
                   <option value="user">Player (user)</option>
                   <option value="admin">Admin (admin)</option>
@@ -500,7 +500,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                               e.target.value as 'user' | 'admin'
                             )
                           }
-                          className="rounded-xl border-2 border-[#1d2433] bg-white px-2.5 py-1 text-xs font-extrabold text-[#1d2433] disabled:opacity-55 disabled:cursor-not-allowed"
+                          className="rounded-xl border border-[#1d2433]/15 bg-white px-2.5 py-1 text-xs font-extrabold text-[#1d2433] disabled:opacity-55 disabled:cursor-not-allowed"
                         >
                           <option value="user">user</option>
                           <option value="admin">admin</option>
@@ -528,7 +528,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                               title="Edit user"
                               aria-label={`Edit ${u.username}`}
                               onClick={() => openEditUser(u)}
-                              className="p-2 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#8fd3f4]/40 cursor-pointer"
+                              className="p-2 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#8fd3f4]/40 cursor-pointer"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
                             </button>
@@ -540,7 +540,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                                 setDeleteError(null);
                                 setDeleteTarget(u);
                               }}
-                              className="p-2 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#e2552d]/20 cursor-pointer"
+                              className="p-2 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#e2552d]/20 cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5 text-[#e2552d]" />
                             </button>

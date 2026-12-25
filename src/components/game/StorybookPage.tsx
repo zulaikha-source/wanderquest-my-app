@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   BookOpen,
@@ -80,6 +80,11 @@ export const StorybookPage: React.FC<StorybookPageProps> = ({
   const [activeIndex, setActiveIndex] = useState(0);
   const [turnDirection, setTurnDirection] = useState<1 | -1>(1);
 
+  // Keep the latest toast callback in a ref: the storybook must load once per
+  // visit, not every time the parent re-renders with a new function.
+  const onToastRef = useRef(onToast);
+  onToastRef.current = onToast;
+
   const loadStorybook = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -92,7 +97,7 @@ export const StorybookPage: React.FC<StorybookPageProps> = ({
           : Math.min(prev, data.chapters.length - 1)
       );
       if (data.generationWarning) {
-        onToast('Storybook Note', data.generationWarning, 'sunset');
+        onToastRef.current('Storybook Note', data.generationWarning, 'sunset');
       }
     } catch (err) {
       setError(
@@ -103,7 +108,7 @@ export const StorybookPage: React.FC<StorybookPageProps> = ({
     } finally {
       setLoading(false);
     }
-  }, [onToast]);
+  }, []);
 
   useEffect(() => {
     void loadStorybook();
@@ -137,7 +142,7 @@ export const StorybookPage: React.FC<StorybookPageProps> = ({
   if (loading) {
     return (
       <section className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
-        <div className="rounded-[28px] border-[3px] border-[#1d2433] paper-grain p-10 text-center space-y-4 shadow-[0_7px_0_#1d2433]">
+        <div className="rounded-[28px] border border-[#1d2433]/15 paper-grain p-10 text-center space-y-4 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)]">
           <div className="flex justify-center">
             <KancilMascot pose="thinking" size={88} />
           </div>
@@ -193,10 +198,10 @@ export const StorybookPage: React.FC<StorybookPageProps> = ({
             key={ch.id}
             type="button"
             onClick={() => turnToChapter(idx)}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl border-[2.5px] border-[#1d2433] font-display font-extrabold text-xs sm:text-sm whitespace-nowrap shrink-0 cursor-pointer transition-all ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl border border-[#1d2433]/15 font-display font-extrabold text-xs sm:text-sm whitespace-nowrap shrink-0 cursor-pointer transition-all ${
               idx === activeIndex
-                ? 'bg-[#2f8f4e] text-[#fbf4e4] shadow-[0_3px_0_#1d2433] -translate-y-0.5'
-                : 'bg-[#fffdf7] text-[#1d2433] shadow-[0_3px_0_#1d2433] hover:bg-[#f2e8cf]'
+                ? 'bg-[#2f8f4e] text-[#fbf4e4] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] -translate-y-0.5'
+                : 'bg-[#fffdf7] text-[#1d2433] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] hover:bg-[#f2e8cf]'
             }`}
           >
             <ScrollText className="w-3.5 h-3.5" aria-hidden="true" />
@@ -220,8 +225,8 @@ export const StorybookPage: React.FC<StorybookPageProps> = ({
 
       {/* Hardcover Open Storybook Spread with 3D Page-Turn Animation */}
       {chapters.length === 0 ? (
-        <div className="rounded-[34px] border-[3.5px] border-[#1d2433] bg-[#2f8f4e] p-4 sm:p-6 shadow-[0_10px_0_#1d2433]">
-          <div className="grid grid-cols-1 md:grid-cols-2 rounded-3xl border-[3px] border-[#1d2433] paper-grain overflow-hidden">
+        <div className="rounded-[34px] border border-[#1d2433]/15 bg-[#2f8f4e] p-4 sm:p-6 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)]">
+          <div className="grid grid-cols-1 md:grid-cols-2 rounded-3xl border border-[#1d2433]/15 paper-grain overflow-hidden">
             <div className="p-8 flex flex-col items-center justify-center text-center border-b-2 md:border-b-0 md:border-r-2 border-[#1d2433]/20 space-y-4">
               <KerisCrestSVG size={84} />
               <div className="space-y-1">
@@ -261,9 +266,9 @@ export const StorybookPage: React.FC<StorybookPageProps> = ({
       ) : (
         <div
           style={{ perspective: '1600px' }}
-          className="rounded-[34px] border-[3.5px] border-[#1d2433] bg-[#2f8f4e] p-4 sm:p-6 shadow-[0_10px_0_#1d2433]"
+          className="rounded-[34px] border border-[#1d2433]/15 bg-[#2f8f4e] p-4 sm:p-6 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)]"
         >
-          <div className="relative rounded-3xl border-[3px] border-[#1d2433] paper-grain overflow-hidden min-h-[430px]">
+          <div className="relative rounded-3xl border border-[#1d2433]/15 paper-grain overflow-hidden min-h-[430px]">
             {/* Center Book Spine Shadow */}
             <div
               aria-hidden="true"
@@ -314,7 +319,7 @@ export const StorybookPage: React.FC<StorybookPageProps> = ({
                     </div>
 
                     <div className="relative flex flex-col items-center gap-4 py-2">
-                      <div className="rounded-3xl border-[3px] border-[#1d2433] bg-[#8fd3f4]/25 p-5 shadow-[0_5px_0_#1d2433]">
+                      <div className="rounded-3xl border border-[#1d2433]/15 bg-[#8fd3f4]/25 p-5 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)]">
                         <LandmarkIllustration
                           id={resolveChapterArtwork(activeChapter.destinationName)}
                           size={128}

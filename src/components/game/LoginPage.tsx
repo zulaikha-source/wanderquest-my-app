@@ -90,7 +90,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
                     placeholder="explorer or explorer@wanderquest.my"
-                    className="w-full rounded-2xl border-[2.5px] border-[#1d2433] bg-white pl-10 pr-4 py-2.5 text-sm font-bold text-[#1d2433] placeholder:text-[#1d2433]/40 focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
+                    className="w-full rounded-2xl border border-[#1d2433]/15 bg-white pl-10 pr-4 py-2.5 text-sm font-bold text-[#1d2433] placeholder:text-[#1d2433]/40 focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
                   />
                 </div>
               </div>
@@ -115,7 +115,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"
-                    className="w-full rounded-2xl border-[2.5px] border-[#1d2433] bg-white pl-10 pr-11 py-2.5 text-sm font-bold text-[#1d2433] placeholder:text-[#1d2433]/40 focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
+                    className="w-full rounded-2xl border border-[#1d2433]/15 bg-white pl-10 pr-11 py-2.5 text-sm font-bold text-[#1d2433] placeholder:text-[#1d2433]/40 focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
                   />
                   <button
                     type="button"

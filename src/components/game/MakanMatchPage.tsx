@@ -303,7 +303,7 @@ export const MakanMatchPage: React.FC<MakanMatchPageProps> = ({
   if (loading || !overview) {
     return (
       <section className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
-        <div className="rounded-3xl border-[2.5px] border-[#1d2433] paper-grain p-8 text-center font-display font-extrabold text-lg shadow-[0_5px_0_#1d2433]">
+        <div className="rounded-3xl border border-[#1d2433]/15 paper-grain p-8 text-center font-display font-extrabold text-lg shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)]">
           Setting up the Makan Match stall...
         </div>
       </section>
@@ -327,8 +327,8 @@ export const MakanMatchPage: React.FC<MakanMatchPageProps> = ({
 
       {/* Top HUD: Personal Best + Timer */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="rounded-[22px] border-[3px] border-[#1d2433] bg-[#fbf4e4] p-4 shadow-[0_5px_0_#1d2433] flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-2xl border-2 border-[#1d2433] bg-[#e8a317] flex items-center justify-center shrink-0">
+        <div className="rounded-[22px] border border-[#1d2433]/15 bg-[#fbf4e4] p-4 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-2xl border border-[#1d2433]/15 bg-[#e8a317] flex items-center justify-center shrink-0">
             <Trophy className="w-5 h-5 text-[#1d2433]" aria-hidden="true" />
           </div>
           <div>
@@ -341,9 +341,9 @@ export const MakanMatchPage: React.FC<MakanMatchPageProps> = ({
           </div>
         </div>
 
-        <div className="rounded-[22px] border-[3px] border-[#1d2433] bg-[#fbf4e4] p-4 shadow-[0_5px_0_#1d2433] flex items-center gap-3.5">
+        <div className="rounded-[22px] border border-[#1d2433]/15 bg-[#fbf4e4] p-4 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] flex items-center gap-3.5">
           <div
-            className={`w-11 h-11 rounded-2xl border-2 border-[#1d2433] flex items-center justify-center shrink-0 ${
+            className={`w-11 h-11 rounded-2xl border border-[#1d2433]/15 flex items-center justify-center shrink-0 ${
               gameState === 'PLAYING' && secondsLeft <= 15
                 ? 'bg-[#e2552d] text-[#fbf4e4]'
                 : 'bg-[#8fd3f4] text-[#1d2433]'
@@ -367,8 +367,8 @@ export const MakanMatchPage: React.FC<MakanMatchPageProps> = ({
           </div>
         </div>
 
-        <div className="rounded-[22px] border-[3px] border-[#1d2433] bg-[#fbf4e4] p-4 shadow-[0_5px_0_#1d2433] flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-2xl border-2 border-[#1d2433] bg-[#2f8f4e] flex items-center justify-center shrink-0">
+        <div className="rounded-[22px] border border-[#1d2433]/15 bg-[#fbf4e4] p-4 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-2xl border border-[#1d2433]/15 bg-[#2f8f4e] flex items-center justify-center shrink-0">
             <UtensilsCrossed className="w-5 h-5 text-[#fbf4e4]" aria-hidden="true" />
           </div>
           <div>
@@ -439,7 +439,7 @@ export const MakanMatchPage: React.FC<MakanMatchPageProps> = ({
       {gameState === 'PLAYING' && (
         <div className="space-y-5">
           {/* Timer Progress Strip */}
-          <div className="h-3.5 w-full rounded-full border-[2.5px] border-[#1d2433] bg-[#e9dcc0] overflow-hidden shadow-[0_2px_0_#1d2433]">
+          <div className="h-3.5 w-full rounded-full border border-[#1d2433]/15 bg-[#e9dcc0] overflow-hidden shadow-[0_1px_3px_rgba(29,36,51,0.12)]">
             <div
               className={`h-full transition-all duration-300 ${
                 secondsLeft <= 15 ? 'bg-[#e2552d]' : 'bg-[#2f8f4e]'
@@ -490,7 +490,7 @@ export const MakanMatchPage: React.FC<MakanMatchPageProps> = ({
                             ? 'border-[#0f7c8c] bg-[#8fd3f4]/30 ring-3 ring-[#0f7c8c]/35 shadow-[0_4px_0_#0f7c8c] cursor-grab'
                             : isBeingDragged
                               ? 'border-[#e8a317] bg-[#fffdf7] opacity-45 cursor-grabbing'
-                              : 'border-[#1d2433] bg-[#fffdf7] shadow-[0_4px_0_#1d2433] hover:bg-[#f9efd8] cursor-grab active:cursor-grabbing'
+                              : 'border-[#1d2433] bg-[#fffdf7] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] hover:bg-[#f9efd8] cursor-grab active:cursor-grabbing'
                       }`}
                     >
                       <DishSvgIllustration dishId={dish.id} />
@@ -642,7 +642,7 @@ export const MakanMatchPage: React.FC<MakanMatchPageProps> = ({
                     Score: {result.score} pts
                   </h2>
                   {result.isNewBest && (
-                    <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#1d2433] bg-[#e8a317] px-3 py-0.5 text-xs font-extrabold text-[#1d2433]">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[#1d2433]/15 bg-[#e8a317] px-3 py-0.5 text-xs font-extrabold text-[#1d2433]">
                       <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                       NEW BEST!
                     </span>
@@ -706,7 +706,7 @@ export const MakanMatchPage: React.FC<MakanMatchPageProps> = ({
       {/* Floating dragged card following pointer/finger */}
       {draggingDish && dragPos && (
         <div
-          className="fixed z-50 pointer-events-none -translate-x-1/2 -translate-y-1/2 rounded-2xl border-[2.5px] border-[#1d2433] bg-[#fffdf7] px-3.5 py-2.5 shadow-[0_8px_0_rgba(29,36,51,0.3)] flex items-center gap-2.5"
+          className="fixed z-50 pointer-events-none -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-[#1d2433]/15 bg-[#fffdf7] px-3.5 py-2.5 shadow-[0_8px_0_rgba(29,36,51,0.3)] flex items-center gap-2.5"
           style={{ left: dragPos.x, top: dragPos.y }}
         >
           <DishSvgIllustration dishId={draggingDish.id} />

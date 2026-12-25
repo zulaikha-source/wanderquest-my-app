@@ -79,7 +79,7 @@ export const WardrobeView: React.FC<WardrobeViewProps> = ({
         <div className="lg:col-span-5 space-y-5">
           <PaperCard awningVariant="orange" awningLabel="Live Explorer Dressing Room">
             <div className="flex flex-col sm:flex-row items-center gap-5">
-              <div className="w-36 h-36 rounded-3xl border-[2.5px] border-[#1d2433] bg-gradient-to-b from-[#8fd3f4]/40 to-[#d9ecc7]/65 flex items-center justify-center shadow-[0_4px_0_#1d2433] shrink-0">
+              <div className="w-36 h-36 rounded-3xl border border-[#1d2433]/15 bg-gradient-to-b from-[#8fd3f4]/40 to-[#d9ecc7]/65 flex items-center justify-center shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] shrink-0">
                 <PlayerAvatar
                   hatColor={traveller.hatColor}
                   shirtColor={traveller.shirtColor}
@@ -119,7 +119,7 @@ export const WardrobeView: React.FC<WardrobeViewProps> = ({
           {/* Passport Cover & Sticker Preview */}
           <PaperCard awningVariant="jungle" awningLabel="Passport Decoration Preview">
             <div
-              className={`relative rounded-2xl border-[2.5px] border-[#1d2433] p-5 shadow-[0_5px_0_#1d2433] min-h-[168px] flex flex-col items-center justify-center text-center overflow-hidden ${coverStyles}`}
+              className={`relative rounded-2xl border border-[#1d2433]/15 p-5 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] min-h-[168px] flex flex-col items-center justify-center text-center overflow-hidden ${coverStyles}`}
             >
               <div className="flex items-center gap-3">
                 {equippedCover && <ShopItemIcon icon={equippedCover} size={56} />}
@@ -182,7 +182,7 @@ export const WardrobeView: React.FC<WardrobeViewProps> = ({
 
           {ownedItems.length === 0 ? (
             <PaperCard className="py-12 text-center space-y-4">
-              <div className="w-16 h-16 mx-auto rounded-3xl border-[2.5px] border-[#1d2433] bg-[#e8a317]/25 flex items-center justify-center">
+              <div className="w-16 h-16 mx-auto rounded-3xl border border-[#1d2433]/15 bg-[#e8a317]/25 flex items-center justify-center">
                 <Shirt className="w-8 h-8 text-[#1d2433]" />
               </div>
               <div>
@@ -219,7 +219,7 @@ export const WardrobeView: React.FC<WardrobeViewProps> = ({
                   className="flex flex-col justify-between"
                 >
                   <div className="flex items-start gap-3.5">
-                    <div className="w-20 h-20 rounded-2xl border-2 border-[#1d2433] bg-[#8fd3f4]/25 flex items-center justify-center shrink-0">
+                    <div className="w-20 h-20 rounded-2xl border border-[#1d2433]/15 bg-[#8fd3f4]/25 flex items-center justify-center shrink-0">
                       <ShopItemIcon icon={item.icon} size={60} />
                     </div>
                     <div className="flex-1 min-w-0">

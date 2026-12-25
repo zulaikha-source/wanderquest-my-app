@@ -9,3 +9,4 @@ export { BadgeMedal } from './BadgeMedal';
 export { RewardItemCard } from './RewardItemCard';
 export { SpeechBubble } from './SpeechBubble';
 export { Toast, type ToastItem } from './Toast';
+export { PlacePhotoImage, PhotoCredit } from './PlacePhotoImage';

@@ -48,7 +48,7 @@ export const AdminDashboardTab: React.FC<AdminDashboardTabProps> = ({
                 {cards.totalAccounts} accounts total · {cards.adminCount} admin
               </p>
             </div>
-            <div className="w-10 h-10 rounded-2xl border-2 border-[#1d2433] bg-[#8fd3f4]/35 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl border border-[#1d2433]/15 bg-[#8fd3f4]/35 flex items-center justify-center shrink-0">
               <Users className="w-5 h-5 text-[#0f7c8c]" aria-hidden="true" />
             </div>
           </div>
@@ -67,7 +67,7 @@ export const AdminDashboardTab: React.FC<AdminDashboardTabProps> = ({
                 {cards.correctToday} correct today (MYT)
               </p>
             </div>
-            <div className="w-10 h-10 rounded-2xl border-2 border-[#1d2433] bg-[#98dfb0]/45 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl border border-[#1d2433]/15 bg-[#98dfb0]/45 flex items-center justify-center shrink-0">
               <Activity className="w-5 h-5 text-[#2f8f4e]" aria-hidden="true" />
             </div>
           </div>
@@ -101,7 +101,7 @@ export const AdminDashboardTab: React.FC<AdminDashboardTabProps> = ({
                 </>
               )}
             </div>
-            <div className="w-10 h-10 rounded-2xl border-2 border-[#1d2433] bg-[#e8a317]/35 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl border border-[#1d2433]/15 bg-[#e8a317]/35 flex items-center justify-center shrink-0">
               <MapPin className="w-5 h-5 text-[#e2552d]" aria-hidden="true" />
             </div>
           </div>
@@ -138,7 +138,7 @@ export const AdminDashboardTab: React.FC<AdminDashboardTabProps> = ({
                 </>
               )}
             </div>
-            <div className="w-10 h-10 rounded-2xl border-2 border-[#1d2433] bg-[#e2552d]/15 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl border border-[#1d2433]/15 bg-[#e2552d]/15 flex items-center justify-center shrink-0">
               <Flame className="w-5 h-5 text-[#e2552d]" aria-hidden="true" />
             </div>
           </div>

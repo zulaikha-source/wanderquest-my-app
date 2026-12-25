@@ -175,14 +175,14 @@ export const DestinationStampModal: React.FC<DestinationStampModalProps> = ({
         initial={reducedMotion ? undefined : { opacity: 0, scale: 0.9, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.28 }}
-        className="relative w-full max-w-2xl rounded-[32px] border-[3px] border-[#1d2433] bg-[#0f7c8c] p-4 sm:p-6 shadow-[0_12px_0_#1d2433] my-auto space-y-4"
+        className="relative w-full max-w-2xl rounded-[32px] border border-[#1d2433]/15 bg-[#0f7c8c] p-4 sm:p-6 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] my-auto space-y-4"
       >
         {/* Opening Passport Spread */}
         <motion.div
           initial={reducedMotion ? undefined : { scaleX: 0.72, opacity: 0.6 }}
           animate={{ scaleX: 1, opacity: 1 }}
           transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-          className="relative grid grid-cols-1 sm:grid-cols-2 rounded-3xl border-[3px] border-[#1d2433] paper-grain overflow-hidden shadow-inner"
+          className="relative grid grid-cols-1 sm:grid-cols-2 rounded-3xl border border-[#1d2433]/15 paper-grain overflow-hidden shadow-inner"
         >
           <div
             aria-hidden="true"
@@ -194,7 +194,7 @@ export const DestinationStampModal: React.FC<DestinationStampModalProps> = ({
             <p className="text-[11px] font-extrabold tracking-widest text-[#0f7c8c]">
               WANDERQUEST MY · PASSPORT
             </p>
-            <div className="rounded-2xl border-2 border-[#1d2433] bg-[#8fd3f4]/30 p-2">
+            <div className="rounded-2xl border border-[#1d2433]/15 bg-[#8fd3f4]/30 p-2">
               <PlayerAvatar
                 hatColor="#e8a317"
                 shirtColor="#0f7c8c"
@@ -286,7 +286,7 @@ export const DestinationStampModal: React.FC<DestinationStampModalProps> = ({
 
         {/* Badges or Souvenir Earned */}
         {(newlyEarnedBadges.length > 0 || souvenirCard) && (
-          <div className="rounded-2xl border-[2.5px] border-[#1d2433] bg-[#fbf4e4] p-3.5 shadow-[0_4px_0_#1d2433] space-y-3">
+          <div className="rounded-2xl border border-[#1d2433]/15 bg-[#fbf4e4] p-3.5 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] space-y-3">
             {newlyEarnedBadges.length > 0 && (
               <div className="flex flex-wrap items-center justify-center gap-3">
                 {newlyEarnedBadges.map((badge) => (
@@ -313,7 +313,7 @@ export const DestinationStampModal: React.FC<DestinationStampModalProps> = ({
 
             {souvenirCard && (
               <div className="flex items-center gap-3 rounded-xl border-2 border-[#1d2433]/20 bg-[#fffdf7] p-2.5">
-                <div className="w-20 h-14 rounded-lg border-2 border-[#1d2433] overflow-hidden shrink-0 bg-[#e9dcc0] flex items-center justify-center">
+                <div className="w-20 h-14 rounded-lg border border-[#1d2433]/15 overflow-hidden shrink-0 bg-[#e9dcc0] flex items-center justify-center">
                   {souvenirMelakaKey ? (
                     <MelakaSouvenirIllustration
                       sceneKey={souvenirMelakaKey}
@@ -360,11 +360,11 @@ export const DestinationStampModal: React.FC<DestinationStampModalProps> = ({
             initial={reducedMotion ? undefined : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.28 }}
-            className="rounded-2xl border-[2.5px] border-[#1d2433] bg-[#fbf4e4] p-4 shadow-[0_4px_0_#1d2433] space-y-3"
+            className="rounded-2xl border border-[#1d2433]/15 bg-[#fbf4e4] p-4 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] space-y-3"
           >
             {allUnlockedCompleted ? (
               <div className="text-center space-y-3 py-2">
-                <div className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#1d2433] bg-[#e8a317] px-3 py-1 text-xs font-extrabold text-[#1d2433]">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#1d2433]/15 bg-[#e8a317] px-3 py-1 text-xs font-extrabold text-[#1d2433]">
                   <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>
                     {stampProgression?.userStampCount ?? 0} /{' '}
@@ -416,12 +416,12 @@ export const DestinationStampModal: React.FC<DestinationStampModalProps> = ({
                     return (
                       <div
                         key={dest.id}
-                        className={`rounded-2xl border-[2.5px] border-[#1d2433] p-3 flex flex-col justify-between gap-2.5 ${
+                        className={`rounded-2xl border border-[#1d2433]/15 p-3 flex flex-col justify-between gap-2.5 ${
                           dest.justUnlocked ? 'bg-[#fff7db]' : 'bg-[#fffdf7]'
                         }`}
                       >
                         <div className="flex items-start gap-2.5">
-                          <div className="w-12 h-12 rounded-xl border-2 border-[#1d2433] overflow-hidden shrink-0 bg-[#8fd3f4]/25 flex items-center justify-center">
+                          <div className="w-12 h-12 rounded-xl border border-[#1d2433]/15 overflow-hidden shrink-0 bg-[#8fd3f4]/25 flex items-center justify-center">
                             {cardScene ? (
                               <NewCitySouvenirIllustration
                                 sceneKey={cardScene}

@@ -153,10 +153,10 @@ export const AdminOverviewPage: React.FC<AdminOverviewPageProps> = ({
               role="tab"
               aria-selected={active}
               onClick={() => setActiveTab(tab.key)}
-              className={`inline-flex items-center gap-2 rounded-2xl border-[2.5px] border-[#1d2433] px-4 py-2 font-display font-bold text-sm transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`inline-flex items-center gap-2 rounded-2xl border border-[#1d2433]/15 px-4 py-2 font-display font-bold text-sm transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 active
-                  ? 'bg-[#e8a317] text-[#1d2433] shadow-[0_3px_0_#1d2433]'
-                  : 'bg-[#fffdf7] text-[#1d2433]/80 hover:bg-[#f2e8cf] shadow-[0_2px_0_#1d2433]'
+                  ? 'bg-[#e8a317] text-[#1d2433] shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)]'
+                  : 'bg-[#fffdf7] text-[#1d2433]/80 hover:bg-[#f2e8cf] shadow-[0_1px_3px_rgba(29,36,51,0.12)]'
               }`}
             >
               {tab.icon}

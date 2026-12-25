@@ -148,9 +148,9 @@ export const KancilChatWidget: React.FC<KancilChatWidgetProps> = ({
             setIsOpen(true);
           }}
           aria-label="Open Kancil AI Tour Guide chat"
-          className="group flex items-center gap-2.5 rounded-full border-[3px] border-[#1d2433] bg-[#e8a317] pl-2.5 pr-4 py-1.5 shadow-[0_5px_0_#1d2433] hover:bg-[#f2b32f] active:translate-y-[2px] active:shadow-[0_3px_0_#1d2433] transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
+          className="group flex items-center gap-2.5 rounded-full border border-[#1d2433]/15 bg-[#e8a317] pl-2.5 pr-4 py-1.5 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] hover:bg-[#f2b32f] active:translate-y-[1px] active:shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
         >
-          <span className="rounded-full border-2 border-[#1d2433] bg-[#fbf4e4] p-0.5 flex items-center justify-center">
+          <span className="rounded-full border border-[#1d2433]/15 bg-[#fbf4e4] p-0.5 flex items-center justify-center">
             <KancilMascot pose="waving" size={40} />
           </span>
           <span className="text-left">
@@ -169,12 +169,12 @@ export const KancilChatWidget: React.FC<KancilChatWidgetProps> = ({
       ) : (
         <section
           aria-label="Kancil AI Tour Guide"
-          className="w-[calc(100vw-2rem)] sm:w-[400px] max-h-[78vh] flex flex-col rounded-[26px] border-[3px] border-[#1d2433] bg-[#fbf4e4] shadow-[0_10px_0_#1d2433] overflow-hidden"
+          className="w-[calc(100vw-2rem)] sm:w-[400px] max-h-[78vh] flex flex-col rounded-[26px] border border-[#1d2433]/15 bg-[#fbf4e4] shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] overflow-hidden"
         >
           {/* Chat Header */}
-          <div className="bg-[#0f7c8c] text-[#fbf4e4] px-4 py-3 border-b-[3px] border-[#1d2433] flex items-center justify-between gap-3">
+          <div className="bg-[#0f7c8c] text-[#fbf4e4] px-4 py-3 border-b border-[#1d2433]/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="rounded-2xl border-2 border-[#1d2433] bg-[#fbf4e4] p-0.5 shrink-0">
+              <div className="rounded-2xl border border-[#1d2433]/15 bg-[#fbf4e4] p-0.5 shrink-0">
                 <KancilMascot pose={thinking ? 'thinking' : 'waving'} size={40} />
               </div>
               <div className="min-w-0">
@@ -195,7 +195,7 @@ export const KancilChatWidget: React.FC<KancilChatWidgetProps> = ({
                 setIsOpen(false);
               }}
               aria-label="Close Kancil chat"
-              className="w-8 h-8 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] text-[#1d2433] flex items-center justify-center hover:bg-[#ffe3a3] cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e8a317]"
+              className="w-8 h-8 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] text-[#1d2433] flex items-center justify-center hover:bg-[#ffe3a3] cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e8a317]"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -217,7 +217,7 @@ export const KancilChatWidget: React.FC<KancilChatWidgetProps> = ({
                   className={`flex ${isKancil ? 'justify-start' : 'justify-end'}`}
                 >
                   <div
-                    className={`max-w-[86%] rounded-2xl border-2 border-[#1d2433] px-3.5 py-2.5 text-sm leading-relaxed shadow-[0_2px_0_#1d2433] ${
+                    className={`max-w-[86%] rounded-2xl border border-[#1d2433]/15 px-3.5 py-2.5 text-sm leading-relaxed shadow-[0_1px_3px_rgba(29,36,51,0.12)] ${
                       isKancil
                         ? 'bg-[#fffdf7] text-[#1d2433]'
                         : 'bg-[#ffe49e] text-[#1d2433] font-semibold'
@@ -267,7 +267,7 @@ export const KancilChatWidget: React.FC<KancilChatWidgetProps> = ({
             {/* Typing animation while Kancil thinks */}
             {thinking && (
               <div className="flex justify-start" aria-live="polite">
-                <div className="rounded-2xl border-2 border-[#1d2433] bg-[#fffdf7] px-3.5 py-2.5 shadow-[0_2px_0_#1d2433] flex items-center gap-2">
+                <div className="rounded-2xl border border-[#1d2433]/15 bg-[#fffdf7] px-3.5 py-2.5 shadow-[0_1px_3px_rgba(29,36,51,0.12)] flex items-center gap-2">
                   <span className="text-xs font-extrabold text-[#0f7c8c]">
                     Kancil is thinking
                   </span>
@@ -295,7 +295,7 @@ export const KancilChatWidget: React.FC<KancilChatWidgetProps> = ({
                 type="button"
                 disabled={thinking}
                 onClick={() => void sendQuestion(chip)}
-                className="inline-flex items-center gap-1 rounded-full border-2 border-[#1d2433] bg-[#fffdf7] px-2.5 py-1 text-[11px] font-extrabold text-[#1d2433] hover:bg-[#e8a317]/35 disabled:opacity-50 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
+                className="inline-flex items-center gap-1 rounded-full border border-[#1d2433]/15 bg-[#fffdf7] px-2.5 py-1 text-[11px] font-extrabold text-[#1d2433] hover:bg-[#e8a317]/35 disabled:opacity-50 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
               >
                 <Sparkles className="w-3 h-3 text-[#e8a317]" aria-hidden="true" />
                 <span>{chip}</span>
@@ -316,7 +316,7 @@ export const KancilChatWidget: React.FC<KancilChatWidgetProps> = ({
           {/* Input Bar (300 char max) */}
           <form
             onSubmit={handleSubmit}
-            className="p-3 border-t-2 border-[#1d2433] bg-[#fbf4e4] space-y-1.5"
+            className="p-3 border-t border-[#1d2433]/10 bg-[#fbf4e4] space-y-1.5"
           >
             <div className="flex items-center gap-2">
               <input
@@ -327,13 +327,13 @@ export const KancilChatWidget: React.FC<KancilChatWidgetProps> = ({
                 disabled={thinking}
                 placeholder={`Ask Kancil about ${destinationName}...`}
                 aria-label="Ask Kancil a question"
-                className="flex-1 rounded-xl border-2 border-[#1d2433] bg-[#fffdf7] px-3 py-2 text-sm font-semibold text-[#1d2433] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
+                className="flex-1 rounded-xl border border-[#1d2433]/15 bg-[#fffdf7] px-3 py-2 text-sm font-semibold text-[#1d2433] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
               />
               <button
                 type="submit"
                 disabled={thinking || !input.trim()}
                 aria-label="Send message to Kancil"
-                className="w-10 h-10 rounded-xl border-2 border-[#1d2433] bg-[#2f8f4e] text-[#fbf4e4] flex items-center justify-center shadow-[0_2px_0_#1d2433] hover:bg-[#277a42] disabled:opacity-50 cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
+                className="w-10 h-10 rounded-xl border border-[#1d2433]/15 bg-[#2f8f4e] text-[#fbf4e4] flex items-center justify-center shadow-[0_1px_3px_rgba(29,36,51,0.12)] hover:bg-[#277a42] disabled:opacity-50 cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
               >
                 <Send className="w-4 h-4" aria-hidden="true" />
               </button>

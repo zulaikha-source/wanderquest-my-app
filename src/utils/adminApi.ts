@@ -56,6 +56,12 @@ export interface AdminAttractionDTO {
   funFact: string;
   panoramaUrl: string | null;
   sortOrder: number;
+  openingHours: string | null;
+  entryFee: string | null;
+  gettingThere: string | null;
+  bestTime: string | null;
+  officialUrl: string | null;
+  visitInfoCheckedAt: string | null;
   challengeCount: number;
   hotspotCount: number;
 }
@@ -221,6 +227,14 @@ export async function fetchAdminAttractions(): Promise<AdminAttractionDTO[]> {
   return data.attractions;
 }
 
+export interface AdminVisitInfoInput {
+  openingHours: string | null;
+  entryFee: string | null;
+  gettingThere: string | null;
+  bestTime: string | null;
+  officialUrl: string | null;
+}
+
 export async function createAdminAttractionApi(payload: {
   destinationId: number;
   name: string;
@@ -228,7 +242,7 @@ export async function createAdminAttractionApi(payload: {
   funFact: string;
   panoramaUrl: string | null;
   sortOrder: number;
-}): Promise<AdminAttractionDTO> {
+} & AdminVisitInfoInput): Promise<AdminAttractionDTO> {
   const res = await fetch('/api/admin/attractions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -248,7 +262,7 @@ export async function updateAdminAttractionApi(
     funFact: string;
     panoramaUrl: string | null;
     sortOrder: number;
-  }
+  } & AdminVisitInfoInput
 ): Promise<AdminAttractionDTO> {
   const res = await fetch(`/api/admin/attractions/${encodeURIComponent(String(id))}`, {
     method: 'PUT',

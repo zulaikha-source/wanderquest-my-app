@@ -26,6 +26,7 @@ import { getMalaysiaTimeInfo } from '../../utils/malaysiaTime';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { audioEngine } from '../../utils/audio';
 import { HiddenObjectScene } from './HiddenObjectScene';
+import type { PlacePhoto } from '../../hooks/usePlacePhotos';
 
 interface PannellumViewerInstance {
   on(event: 'error' | 'load', listener: (msg?: string) => void): void;
@@ -49,6 +50,8 @@ interface PannellumViewerProps {
   attractionName: string;
   destinationName: string;
   panoramaUrl: string | null;
+  /** Real photo of the attraction (Wikimedia Commons) used as the hunt backdrop. */
+  scenePhoto?: PlacePhoto | null;
   hotspots?: AttractionHotspotDTO[];
   huntCompletion?: AttractionHuntCompletionDTO | null;
   replayMode?: boolean;
@@ -117,6 +120,7 @@ export const PannellumViewer: React.FC<PannellumViewerProps> = ({
   attractionName,
   destinationName,
   panoramaUrl,
+  scenePhoto = null,
   hotspots = [],
   huntCompletion = null,
   replayMode = false,
@@ -429,16 +433,16 @@ export const PannellumViewer: React.FC<PannellumViewerProps> = ({
   const showPlaceholder = !safeUrl || !isEquirectangularValid || viewerError;
 
   return (
-    <div className="rounded-[26px] border-[3px] border-[#1d2433] bg-[#2a3242] p-3.5 sm:p-5 shadow-[0_8px_0_#1d2433] space-y-3">
+    <div className="rounded-[26px] border border-[#1d2433]/15 bg-[#2a3242] p-3.5 sm:p-5 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] space-y-3">
       {/* Camera Housing Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-full border-2 border-[#1d2433] bg-[#e8a317] flex items-center justify-center shadow-[0_2px_0_#1d2433]">
+          <div className="w-8 h-8 rounded-full border border-[#1d2433]/15 bg-[#e8a317] flex items-center justify-center shadow-[0_1px_3px_rgba(29,36,51,0.12)]">
             <Camera className="w-4 h-4 text-[#1d2433]" aria-hidden="true" />
           </div>
           <div>
             <p className="font-display font-extrabold text-sm sm:text-base text-[#fbf4e4] leading-none">
-              {showPlaceholder ? 'Illustrated Hidden-Object Hunt' : '360° Panorama Hunt'} · {attractionName}
+              {showPlaceholder ? (scenePhoto ? 'Photo Hidden-Object Hunt' : 'Illustrated Hidden-Object Hunt') : '360° Panorama Hunt'} · {attractionName}
             </p>
             <p className="text-[11px] font-bold text-[#8fd3f4] mt-0.5">
               {showPlaceholder
@@ -489,9 +493,10 @@ export const PannellumViewer: React.FC<PannellumViewerProps> = ({
             onDecoyClick={() => void handleDecoyClick()}
             celebrating={celebrating}
             replayFoundIds={replayFoundIds}
+            scenePhoto={scenePhoto}
           />
         ) : (
-          <div className="relative h-[340px] sm:h-[420px] rounded-2xl border-[3px] border-[#1d2433] overflow-hidden bg-[#172030]">
+          <div className="relative h-[340px] sm:h-[420px] rounded-2xl border border-[#1d2433]/15 overflow-hidden bg-[#172030]">
             <div
               ref={containerRef}
               className="w-full h-full touch-none overscroll-none"
@@ -505,7 +510,7 @@ export const PannellumViewer: React.FC<PannellumViewerProps> = ({
           <div
             key={decoyBanner.key}
             role="alert"
-            className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 z-40 rounded-xl border-2 border-[#1d2433] bg-[#e2552d] text-[#fbf4e4] px-4 py-1.5 font-display font-extrabold text-sm shadow-[0_3px_0_#1d2433] animate-wq-wrong-shake whitespace-nowrap"
+            className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 z-40 rounded-xl border border-[#1d2433]/15 bg-[#e2552d] text-[#fbf4e4] px-4 py-1.5 font-display font-extrabold text-sm shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] animate-wq-wrong-shake whitespace-nowrap"
           >
             {decoyBanner.text}
           </div>
@@ -514,7 +519,7 @@ export const PannellumViewer: React.FC<PannellumViewerProps> = ({
 
       {/* Hidden-Object Hunt Controls & "Find these" List */}
       {hotspots.length > 0 && (
-        <div className="rounded-2xl border-2 border-[#1d2433] bg-[#fbf4e4] p-3.5 space-y-3">
+        <div className="rounded-2xl border border-[#1d2433]/15 bg-[#fbf4e4] p-3.5 space-y-3">
           {/* Timer + Completed Best Time/Stars + Replay + Hint Bar */}
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2.5">
@@ -548,7 +553,7 @@ export const PannellumViewer: React.FC<PannellumViewerProps> = ({
               {(!allFound || replayMode) && !(allFound && replayMode) ? (
                 <span
                   aria-live="polite"
-                  className={`inline-flex items-center gap-1.5 rounded-full border-2 border-[#1d2433] px-2.5 py-0.5 text-xs font-extrabold tabular-nums ${
+                  className={`inline-flex items-center gap-1.5 rounded-full border border-[#1d2433]/15 px-2.5 py-0.5 text-xs font-extrabold tabular-nums ${
                     replayMode
                       ? 'bg-[#8fd3f4]/25 text-[#1d2433]'
                       : remainingSec > 0
@@ -582,7 +587,7 @@ export const PannellumViewer: React.FC<PannellumViewerProps> = ({
                 <button
                   type="button"
                   onClick={onStartReplay}
-                  className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#1d2433] bg-[#8fd3f4] px-3 py-1.5 text-xs font-display font-extrabold text-[#1d2433] shadow-[0_2px_0_#1d2433] hover:bg-[#a6dff8] active:translate-y-[1px] active:shadow-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#1d2433]/15 bg-[#8fd3f4] px-3 py-1.5 text-xs font-display font-extrabold text-[#1d2433] shadow-[0_1px_3px_rgba(29,36,51,0.12)] hover:bg-[#a6dff8] active:translate-y-[1px] active:shadow-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
                 >
                   <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Replay</span>
@@ -594,7 +599,7 @@ export const PannellumViewer: React.FC<PannellumViewerProps> = ({
                   type="button"
                   disabled={hintLoading}
                   onClick={() => void handleAskHuntHint()}
-                  className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#1d2433] bg-[#e8a317] px-3 py-1.5 text-xs font-display font-extrabold text-[#1d2433] shadow-[0_2px_0_#1d2433] hover:bg-[#f2b22e] active:translate-y-[1px] active:shadow-none disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#1d2433]/15 bg-[#e8a317] px-3 py-1.5 text-xs font-display font-extrabold text-[#1d2433] shadow-[0_1px_3px_rgba(29,36,51,0.12)] hover:bg-[#f2b22e] active:translate-y-[1px] active:shadow-none disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f7c8c]"
                 >
                   {hintLoading ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />

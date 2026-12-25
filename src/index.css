@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Baloo 2", ui-rounded, system-ui, sans-serif;
-  --font-body: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
 
   --color-jungle: #2f8f4e;
   --color-sky: #8fd3f4;
@@ -39,41 +39,26 @@
 .paper-grain {
   background-color: #fbf4e4;
   background-image:
-    radial-gradient(rgba(29, 36, 51, 0.035) 1px, transparent 0),
-    radial-gradient(rgba(232, 163, 23, 0.04) 1px, transparent 0);
+    radial-gradient(rgba(29, 36, 51, 0.018) 1px, transparent 0),
+    radial-gradient(rgba(232, 163, 23, 0.02) 1px, transparent 0);
   background-size: 20px 20px, 31px 31px;
   background-position: 0 0, 10px 14px;
 }
 
 /* Striped shop awning texture */
 .awning-stripes-teal {
-  background-image: repeating-linear-gradient(
-    90deg,
-    #0f7c8c 0px,
-    #0f7c8c 20px,
-    #fbf4e4 20px,
-    #fbf4e4 40px
-  );
+  /* calm accent bar (was circus-style stripes) */
+  background: linear-gradient(90deg, #0f7c8c, #0f7c8ccc);
 }
 
 .awning-stripes-orange {
-  background-image: repeating-linear-gradient(
-    90deg,
-    #e2552d 0px,
-    #e2552d 20px,
-    #fbf4e4 20px,
-    #fbf4e4 40px
-  );
+  /* calm accent bar (was circus-style stripes) */
+  background: linear-gradient(90deg, #e2552d, #e2552dcc);
 }
 
 .awning-stripes-jungle {
-  background-image: repeating-linear-gradient(
-    90deg,
-    #2f8f4e 0px,
-    #2f8f4e 20px,
-    #fbf4e4 20px,
-    #fbf4e4 40px
-  );
+  /* calm accent bar (was circus-style stripes) */
+  background: linear-gradient(90deg, #2f8f4e, #2f8f4ecc);
 }
 
 /* Calm storybook ambient keyframes (GPU transform & opacity only) */
@@ -582,4 +567,13 @@
   .animate-wq-combo-burst {
     animation: none !important;
   }
+}
+
+/* Hidden objects placed on a real photo: muted colours + soft shadow so they
+   blend into the scene like real details (harder, more realistic hunt). */
+.wq-photo-blend {
+  display: inline-flex;
+  filter: saturate(0.72) contrast(0.92) brightness(0.96)
+    drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.45));
+  opacity: 0.9;
 }

@@ -43,13 +43,13 @@ export const LeaderboardView: React.FC = () => {
             {entries.map((entry) => (
               <div
                 key={`${entry.rank}-${entry.name}`}
-                className={`flex items-center justify-between gap-4 rounded-2xl border-2 border-[#1d2433] px-4 py-3 shadow-[0_3px_0_#1d2433] ${
+                className={`flex items-center justify-between gap-4 rounded-2xl border border-[#1d2433]/15 px-4 py-3 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] ${
                   entry.isCurrentPlayer ? 'bg-[#e8a317]/30' : 'bg-[#ffffff]/75'
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <span
-                    className={`w-8 h-8 rounded-full border-2 border-[#1d2433] font-display font-extrabold text-sm flex items-center justify-center tabular-nums shrink-0 ${
+                    className={`w-8 h-8 rounded-full border border-[#1d2433]/15 font-display font-extrabold text-sm flex items-center justify-center tabular-nums shrink-0 ${
                       entry.rank === 1
                         ? 'bg-[#e8a317] text-[#1d2433]'
                         : entry.rank === 2

@@ -21,7 +21,7 @@ export const XPBar: React.FC<XPBarProps> = ({
     <div className="w-full">
       <div className="flex items-center justify-between gap-2 mb-1.5">
         <div className="flex items-center gap-1.5">
-          <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#e8a317] border-2 border-[#1d2433] font-display font-extrabold text-xs text-[#1d2433] shadow-[0_1.5px_0_#1d2433] tabular-nums">
+          <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#e8a317] border border-[#1d2433]/15 font-display font-extrabold text-xs text-[#1d2433] shadow-[0_1px_3px_rgba(29,36,51,0.12)] tabular-nums">
             {level}
           </span>
           <span className="font-display font-bold text-sm text-[#1d2433]">
@@ -39,7 +39,7 @@ export const XPBar: React.FC<XPBarProps> = ({
         aria-valuemin={0}
         aria-valuemax={xpPerLevel}
         aria-label="Experience progress toward next level"
-        className="relative h-4 w-full rounded-full bg-[#e6dcc4] border-2 border-[#1d2433] overflow-hidden shadow-inner"
+        className="relative h-4 w-full rounded-full bg-[#e6dcc4] border border-[#1d2433]/15 overflow-hidden shadow-inner"
       >
         <div
           style={{ width: `${pct}%` }}

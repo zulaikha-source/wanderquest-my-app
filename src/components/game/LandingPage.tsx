@@ -13,6 +13,8 @@ import {
   LandmarkIllustration,
 } from '../art';
 import { audioEngine } from '../../utils/audio';
+import { usePlacePhotos } from '../../hooks/usePlacePhotos';
+import { LandingHeroPhotos, type HeroPhotoSlide } from './LandingHeroPhotos';
 import { fetchPublicDestinations, type PublicDestinationItem } from '../../utils/authApi';
 
 interface LandingPageProps {
@@ -90,6 +92,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   onContinueJourney,
 }) => {
   const [destinations, setDestinations] = useState<PublicDestinationItem[]>([]);
+  const placePhotos = usePlacePhotos();
+  const heroSlides = useMemo<HeroPhotoSlide[]>(
+    () =>
+      destinations.flatMap((dest) => {
+        const photo = placePhotos.destinations[String(dest.id)];
+        return photo ? [{ key: String(dest.id), name: dest.name, state: dest.state, photo }] : [];
+      }),
+    [destinations, placePhotos]
+  );
   const [loadingDestinations, setLoadingDestinations] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
@@ -153,9 +164,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
   return (
     <div className="space-y-14 sm:space-y-16 pb-6">
-      {/* 1. HERO: Wide Parallax Illustrated Panorama of Malaysia */}
-      <section className="relative min-h-[580px] sm:min-h-[630px] flex items-center justify-center px-4 sm:px-6 py-14 border-b-[3px] border-[#1d2433] overflow-hidden">
+      {/* 1. HERO: real destination photo slideshow over the illustrated panorama */}
+      <section className="relative min-h-[580px] sm:min-h-[630px] flex items-center justify-center px-4 sm:px-6 py-14 border-b border-[#1d2433]/10 overflow-hidden">
         <HeroPanorama onKancilClick={() => setKancilWaveNote((prev) => !prev)} />
+        {/* Real destination photos cover the illustration once they load (offline: illustration stays) */}
+        <LandingHeroPhotos
+          slides={heroSlides}
+          onKancilClick={() => setKancilWaveNote((prev) => !prev)}
+        />
 
         {kancilWaveNote && (
           <div className="hidden sm:block absolute bottom-36 right-[14%] z-20 max-w-[220px]">
@@ -166,7 +182,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         )}
 
         <div className="relative z-20 w-full max-w-2xl mx-auto text-center">
-          <div className="paper-grain rounded-[28px] border-[3px] border-[#1d2433] bg-[#fbf4e4]/92 backdrop-blur-md px-6 py-8 sm:px-10 sm:py-9 shadow-[0_8px_0_#1d2433]">
+          <div className="paper-grain rounded-[28px] border border-[#1d2433]/15 bg-[#fbf4e4]/92 backdrop-blur-md px-6 py-8 sm:px-10 sm:py-9 shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)]">
             <h1 className="font-display font-extrabold text-[clamp(2.35rem,4.5vw,3.75rem)] leading-[1.08] tracking-tight text-[#1d2433] text-balance">
               WanderQuest MY
             </h1>
@@ -194,7 +210,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   }}
                   placeholder="Where do you want to go?"
                   aria-label="Where do you want to go?"
-                  className="w-full rounded-full border-[2.5px] border-[#1d2433] bg-[#ffffff] pl-11 pr-5 py-3 text-sm sm:text-base font-bold text-[#1d2433] placeholder:text-[#1d2433]/50 shadow-[0_4px_0_#1d2433] focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
+                  className="w-full rounded-full border border-[#1d2433]/15 bg-[#ffffff] pl-11 pr-5 py-3 text-sm sm:text-base font-bold text-[#1d2433] placeholder:text-[#1d2433]/50 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] focus:outline-none focus:ring-2 focus:ring-[#0f7c8c]"
                 />
               </div>
 
@@ -202,7 +218,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <div
                   role="listbox"
                   aria-label="Destination suggestions"
-                  className="absolute left-0 right-0 mt-2 rounded-2xl border-[2.5px] border-[#1d2433] bg-[#fbf4e4] shadow-[0_6px_0_#1d2433] overflow-hidden z-30"
+                  className="absolute left-0 right-0 mt-2 rounded-2xl border border-[#1d2433]/15 bg-[#fbf4e4] shadow-[0_16px_36px_-16px_rgba(29,36,51,0.40)] overflow-hidden z-30"
                 >
                   {loadingDestinations ? (
                     <p className="px-4 py-3 text-sm font-bold text-[#1d2433]/65">
@@ -345,7 +361,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       carouselRef.current.scrollTo({ left: 0, behavior: 'smooth' });
                     }
                   }}
-                  className={`px-4 py-1.5 rounded-2xl border-[2.5px] border-[#1d2433] font-display font-bold text-sm shadow-[0_3px_0_#1d2433] transition-all cursor-pointer active:translate-y-[2px] active:shadow-[0_1px_0_#1d2433] whitespace-nowrap shrink-0 ${
+                  className={`px-4 py-1.5 rounded-2xl border border-[#1d2433]/15 font-display font-bold text-sm shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] transition-all cursor-pointer active:translate-y-[1px] active:shadow-[0_1px_3px_rgba(29,36,51,0.12)] whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-[#e8a317] text-[#1d2433]'
                       : 'bg-[#fbf4e4] text-[#1d2433] hover:bg-[#fff9ec]'
@@ -413,7 +429,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       className="h-full flex flex-col justify-between"
                     >
                       <div>
-                        <div className="h-28 rounded-2xl bg-[#8fd3f4]/25 border-2 border-[#1d2433] flex items-center justify-center mb-3">
+                        <div className="h-28 rounded-2xl bg-[#8fd3f4]/25 border border-[#1d2433]/15 flex items-center justify-center mb-3">
                           {artworkId ? (
                             <LandmarkIllustration id={artworkId} size={74} />
                           ) : (
@@ -456,7 +472,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           ) : (
             <div className="max-w-lg mx-auto relative">
               <PaperCard awningVariant="jungle" className="relative overflow-visible">
-                <div className="absolute -top-3 -right-3 rotate-6 rounded-2xl border-[2.5px] border-[#1d2433] bg-[#e8a317] px-4 py-1.5 shadow-[0_3px_0_#1d2433] z-10">
+                <div className="absolute -top-3 -right-3 rotate-6 rounded-2xl border border-[#1d2433]/15 bg-[#e8a317] px-4 py-1.5 shadow-[0_6px_16px_-8px_rgba(29,36,51,0.30)] z-10">
                   <span className="font-display font-extrabold text-sm text-[#1d2433]">
                     Coming soon!
                   </span>
@@ -519,7 +535,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           ].map((card) => (
             <PaperCard key={card.step} awningVariant={card.awning} interactive>
               <div className="flex flex-col items-center text-center">
-                <div className="w-32 h-32 rounded-3xl bg-[#8fd3f4]/25 border-2 border-[#1d2433] flex items-center justify-center mb-4">
+                <div className="w-32 h-32 rounded-3xl bg-[#8fd3f4]/25 border border-[#1d2433]/15 flex items-center justify-center mb-4">
                   <KancilMascot pose={card.pose} size={114} />
                 </div>
                 <p className="text-xs font-extrabold text-[#0f7c8c]">{card.step}</p>

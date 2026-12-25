@@ -220,7 +220,7 @@ export const AdminChallengesTab: React.FC<AdminChallengesTabProps> = ({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search challenge questions..."
                 aria-label="Search challenges"
-                className="w-full rounded-xl border-2 border-[#1d2433] bg-white pl-9 pr-3 py-1.5 text-sm font-bold text-[#1d2433]"
+                className="w-full rounded-xl border border-[#1d2433]/15 bg-white pl-9 pr-3 py-1.5 text-sm font-bold text-[#1d2433]"
               />
             </div>
 
@@ -228,7 +228,7 @@ export const AdminChallengesTab: React.FC<AdminChallengesTabProps> = ({
               value={attrFilter}
               onChange={(e) => setAttrFilter(e.target.value)}
               aria-label="Filter by attraction"
-              className="rounded-xl border-2 border-[#1d2433] bg-white px-3 py-1.5 text-sm font-bold text-[#1d2433]"
+              className="rounded-xl border border-[#1d2433]/15 bg-white px-3 py-1.5 text-sm font-bold text-[#1d2433]"
             >
               <option value="all">All Attractions</option>
               {attractions.map((a) => (
@@ -242,7 +242,7 @@ export const AdminChallengesTab: React.FC<AdminChallengesTabProps> = ({
               value={diffFilter}
               onChange={(e) => setDiffFilter(e.target.value)}
               aria-label="Filter by difficulty"
-              className="rounded-xl border-2 border-[#1d2433] bg-white px-3 py-1.5 text-sm font-bold text-[#1d2433]"
+              className="rounded-xl border border-[#1d2433]/15 bg-white px-3 py-1.5 text-sm font-bold text-[#1d2433]"
             >
               <option value="all">All Difficulties</option>
               <option value="easy">Easy</option>
@@ -277,7 +277,7 @@ export const AdminChallengesTab: React.FC<AdminChallengesTabProps> = ({
                 type="button"
                 onClick={() => setShowForm(false)}
                 aria-label="Close challenge form"
-                className="w-8 h-8 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#e8a317] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -291,7 +291,7 @@ export const AdminChallengesTab: React.FC<AdminChallengesTabProps> = ({
                   onChange={(e) =>
                     setForm((f) => ({ ...f, attractionId: e.target.value }))
                   }
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
                 >
                   {attractions.map((a) => (
                     <option key={a.id} value={String(a.id)}>
@@ -306,7 +306,7 @@ export const AdminChallengesTab: React.FC<AdminChallengesTabProps> = ({
                 <select
                   value={['trivia', 'food', 'heritage', 'culture', 'nature', 'landmark'].includes(form.type) ? form.type : 'trivia'}
                   onChange={(e) => setForm((f) => ({ ...f, type: e.target.value }))}
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
                 >
                   <option value="trivia">Trivia</option>
                   <option value="heritage">Heritage</option>
@@ -328,7 +328,7 @@ export const AdminChallengesTab: React.FC<AdminChallengesTabProps> = ({
                         difficulty: e.target.value as 'easy' | 'medium' | 'hard',
                       }))
                     }
-                    className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-2.5 py-2 text-sm font-bold text-[#1d2433]"
+                    className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-2.5 py-2 text-sm font-bold text-[#1d2433]"
                   >
                     <option value="easy">Easy</option>
                     <option value="medium">Medium</option>
@@ -344,7 +344,7 @@ export const AdminChallengesTab: React.FC<AdminChallengesTabProps> = ({
                     max={500}
                     value={form.points}
                     onChange={(e) => setForm((f) => ({ ...f, points: e.target.value }))}
-                    className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-2.5 py-2 text-sm font-bold text-[#1d2433] tabular-nums"
+                    className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-2.5 py-2 text-sm font-bold text-[#1d2433] tabular-nums"
                   />
                 </label>
               </div>
@@ -358,7 +358,7 @@ export const AdminChallengesTab: React.FC<AdminChallengesTabProps> = ({
                 value={form.question}
                 onChange={(e) => setForm((f) => ({ ...f, question: e.target.value }))}
                 placeholder="Write a clear question about this Malaysian attraction..."
-                className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
+                className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-bold text-[#1d2433]"
               />
             </label>
 
@@ -383,7 +383,7 @@ export const AdminChallengesTab: React.FC<AdminChallengesTabProps> = ({
                     setForm((f) => ({ ...f, explanation: e.target.value }))
                   }
                   placeholder="Short educational fact..."
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-semibold text-[#1d2433]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-semibold text-[#1d2433]"
                 />
               </label>
 
@@ -397,7 +397,7 @@ export const AdminChallengesTab: React.FC<AdminChallengesTabProps> = ({
                   value={form.imageUrl}
                   onChange={(e) => setForm((f) => ({ ...f, imageUrl: e.target.value }))}
                   placeholder="https://... or /images/..."
-                  className="mt-1 w-full rounded-xl border-2 border-[#1d2433] bg-white px-3 py-2 text-sm font-semibold text-[#1d2433]"
+                  className="mt-1 w-full rounded-xl border border-[#1d2433]/15 bg-white px-3 py-2 text-sm font-semibold text-[#1d2433]"
                 />
               </label>
             </div>
@@ -488,7 +488,7 @@ export const AdminChallengesTab: React.FC<AdminChallengesTabProps> = ({
                             title="Edit challenge"
                             aria-label={`Edit challenge ${ch.id}`}
                             onClick={() => openEdit(ch)}
-                            className="p-2 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#8fd3f4]/40 cursor-pointer"
+                            className="p-2 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#8fd3f4]/40 cursor-pointer"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
                           </button>
@@ -500,7 +500,7 @@ export const AdminChallengesTab: React.FC<AdminChallengesTabProps> = ({
                               setDeleteError(null);
                               setDeleteTarget(ch);
                             }}
-                            className="p-2 rounded-xl border-2 border-[#1d2433] bg-[#fbf4e4] hover:bg-[#e2552d]/20 cursor-pointer"
+                            className="p-2 rounded-xl border border-[#1d2433]/15 bg-[#fbf4e4] hover:bg-[#e2552d]/20 cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5 text-[#e2552d]" />
                           </button>
