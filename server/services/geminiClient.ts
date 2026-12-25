@@ -7,7 +7,7 @@ export function getGeminiApiKey(): string {
   const key = process.env['GEMINI_API_KEY']?.trim();
   if (!key || key === 'MY_GEMINI_API_KEY') {
     throw new GeminiConfigError(
-      'GEMINI_API_KEY is not configured yet. Please add it in Settings > Secrets.'
+      'GEMINI_API_KEY is not configured yet. Please add it in the .env file (then restart npm run dev).'
     );
   }
   return key;

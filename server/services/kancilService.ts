@@ -104,7 +104,7 @@ function mapGeminiError(err: unknown): never {
     msg.includes('API key not valid')
   ) {
     throw new GeminiConfigError(
-      'Gemini API key could not be verified. Please check GEMINI_API_KEY in Settings > Secrets.',
+      'Gemini API key could not be verified. Please check GEMINI_API_KEY in the .env file (then restart npm run dev).',
       403
     );
   }

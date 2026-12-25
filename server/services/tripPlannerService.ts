@@ -298,7 +298,7 @@ export async function generateRealTripPlan(input: {
     const msg = err instanceof Error ? err.message.toLowerCase() : '';
     if (msg.includes('429') || msg.includes('rate limit') || msg.includes('too_many_requests') || msg.includes('quota')) {
       throw new GeminiConfigError(
-        'Gemini rate limit reached. Please wait a moment or upgrade your API key in Settings > Secrets.',
+        'Gemini rate limit reached. Please wait a moment or upgrade your API key in the .env file (then restart npm run dev).',
         429
       );
     }

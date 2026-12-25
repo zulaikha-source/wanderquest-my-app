@@ -94,7 +94,7 @@ function mapGeminiImageError(err: unknown): GeminiConfigError {
     lower.includes('403')
   ) {
     return new GeminiConfigError(
-      'AI Postcard image generation requires a billing-enabled Gemini API key in Settings > Secrets.',
+      'AI Postcard image generation requires a billing-enabled Gemini API key in the .env file (then restart npm run dev).',
       429
     );
   }
